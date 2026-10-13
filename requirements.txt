@@ -1,0 +1,10 @@
+# Simulation, optimizer, controller, harness (Python 3.8+; tested with the pinned versions)
+numpy==1.22.4
+pandas==1.2.4
+scipy==1.10.1
+pyarrow==17.0.0
+pyshp==2.4.2
+matplotlib>=3.3          # only for src/draw_flowchart.py
+# Optional, only for the Anthropic backend in src/llm_backend.py (needs Python 3.10+):
+# anthropic
+# The local-model backend (Ollama / vLLM) needs nothing beyond the standard library.

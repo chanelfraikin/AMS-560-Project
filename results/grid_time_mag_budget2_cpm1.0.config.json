@@ -1,0 +1,112 @@
+{
+ "written": "2026-10-13T04:00:33.848270",
+ "grid": {
+  "attrs": [
+   "end_time",
+   "magnitude"
+  ],
+  "sizes": [
+   "large"
+  ],
+  "conditions": [
+   "contradictory",
+   "stale"
+  ],
+  "policies": [
+   "none",
+   "generic",
+   "confidence",
+   "decision_aware"
+  ],
+  "seeds": [
+   0
+  ],
+  "workers": 4
+ },
+ "scenario": {
+  "name": "msg-15000",
+  "start": "2026-03-10T18:00:00",
+  "end": "2026-03-10T21:00:00",
+  "month": "2026-03",
+  "fleet_scale": 1.25,
+  "true_event": {
+   "event_id": "msg-show",
+   "event_type": "concert",
+   "location": 186,
+   "end_time": "2026-03-10T19:30:00",
+   "magnitude": 15000,
+   "status": "scheduled"
+  }
+ },
+ "config": {
+  "gen": {
+   "reports_per_step": 6,
+   "pre_window_hours": 2.0,
+   "pre_window_share": 0.3,
+   "source_mix": {
+    "twitter": 0.6,
+    "news": 0.25,
+    "feed": 0.15
+   },
+   "p_misinfo": 0.0,
+   "p_malicious": 0.0,
+   "duplication_factor": 4,
+   "stale_share": 0.4,
+   "error_position": 0.25,
+   "n_trusted_per_verify": 2,
+   "text_backend": "template",
+   "bank_path": ""
+  },
+  "ing": {
+   "source_reliability": {
+    "twitter": 0.55,
+    "news": 0.85,
+    "feed": 0.9,
+    "trusted": 0.98
+   },
+   "recency_half_life_min": 90.0,
+   "dup_similarity": 0.7,
+   "dup_discount": 0.2,
+   "same_source_discount": 0.5,
+   "prior_alpha": 0.5,
+   "exists_scale": 2.0,
+   "expand_candidates": true,
+   "extractor": "mock"
+  },
+  "ctrl": {
+   "policy": "decision_aware",
+   "K": 5,
+   "budget_per_step": 1,
+   "budget_total": 2,
+   "tau": 0.0,
+   "verify_cost": {
+    "location": 1.0,
+    "end_time": 1.0,
+    "magnitude": 1.0
+   }
+  },
+  "cost": {
+   "cost_per_minute": 1.0
+  },
+  "demand": {},
+  "replan_after_verify": true,
+  "claims_cache": "",
+  "bank": ""
+ },
+ "cost_model": {
+  "cost_per_minute": 1.0,
+  "idle_penalty": 0.0,
+  "max_move_minutes": 20.0
+ },
+ "demand_model": {
+  "taxi_share": 0.15,
+  "kernel": [
+   0.45,
+   0.35,
+   0.2
+  ],
+  "spread": 0.3
+ },
+ "extractor": "regex (MockExtractor)",
+ "report_text": "templates"
+}

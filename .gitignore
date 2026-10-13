@@ -1,0 +1,20 @@
+# raw TLC downloads (public, ~130 MB; re-download, see data/README.txt). data/processed IS committed.
+data/*.parquet
+data/taxi_zones.zip
+# large / regenerable experiment artifacts (small result CSVs and their .config.json ARE committed)
+results/messages*.jsonl
+results/*cache*.json
+results/*_test*
+results/*.meta.json
+results/*.accuracy.json
+# environments, caches, OS files
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+# secrets
+.env
+*.key
+# PDFs (proposal, meeting notes) stay out of the repo
+*.pdf

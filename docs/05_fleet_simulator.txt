@@ -1,0 +1,54 @@
+COMPONENT 05 - FLEET + SCENARIO SIMULATOR        file: src/fleet_simulator.py
+side: system (pink)
+
+PURPOSE
+Hold the ground truth (true event, true demand), advance time in 15-minute steps, apply the
+controller's plan and report realized cost and the next fleet state.
+
+FUNCTIONS
+  Scenario(name, start, end, true_event, month="2026-03", fleet_scale=1.25); .times(), .n_steps
+  FleetSimulator(zones, cost_model, demand_model, scenario, seed)
+  .reset() -> SimState          fleet = dropoffs in the slot before start x fleet_scale
+  .true_demand(t) -> (Z,)       historical pickups in slot t (replay) + TRUE event effect
+  .step(plan) -> (SimState | None, info)
+      moves < 15 min arrive now, 15-20 min arrive next step (CostModel.delay_steps)
+      served = min(available, demand); unmet pays the fare penalty; surplus stays
+      served taxis reappear next step at zones drawn from that slot's historical dropoffs
+      realized_cost = move cost + unmet penalty (+ idle penalty), same CostModel as the optimizer
+  .cumulative_cost, .cum_unmet, .history (per-step dicts)
+
+INPUTS
+  plan (Z,Z) whose rows sum to the available fleet; data/processed demand + dropoffs for the month
+
+OUTPUTS
+  SimState for the controller (step, time, fleet, travel_min, in_transit); realized cost,
+  demand, served, unmet, moved per step; cumulative cost to the harness
+
+DESIGN DECISIONS
+  1. Zone-level, not trip-level: no passenger queues or patience; unmet pickups are the loss.
+     Enough for the main experiment; a trip-level simulator is an extension.
+  2. Closed fleet of constant size. fleet_scale 1.25 chosen so the oracle serves 98% of demand
+     (1.0: 89%, 1.5: 99%) - remaining regret is then due to wrong beliefs, not taxi shortage.
+  3. Historical dropoffs only INITIALISE the fleet; after that taxis are tracked explicitly,
+     including delayed arrivals, so repositioning has a lasting effect.
+  4. Same cost function as the optimizer, so predicted and true costs are comparable.
+  5. Build vs off-the-shelf: built (zone-level is ~120 lines); the off-the-shelf tool from the
+     meeting can replace it later if it accepts an external plan per step.
+
+MEASURED (MSG scenario, 12 steps, seed 0)
+  fleet_scale 1.0 : stay put $134k (39% unmet) | oracle $55k (11% unmet)
+  fleet_scale 1.25: stay put $114k (33% unmet) | oracle $31k ( 2% unmet)   <- default
+  fleet_scale 1.5 : stay put $105k (30% unmet) | oracle $23k ( 1% unmet)
+  Absolute costs are not realistic (unmet is an artifact of zone-level matching); compare policies.
+
+INTERFACES
+  driven by the harness; sim_state to the controller (NOT the demand predictor); cost to harness;
+  uses demand_predictor.event_effect with the true values; travel times from CostModel.
+
+OPEN QUESTIONS
+  - Mid-trip taxis: currently a served taxi is busy exactly one step. Use real trip durations?
+  - Dropoff-zone sampling vs. origin-destination matrix for returning taxis.
+  - Demand noise: sample Poisson around the replay instead of exact replay?
+
+STATUS / NEXT
+  DONE.  NEXT: calibration of return dynamics; optional trip-level upgrade.
