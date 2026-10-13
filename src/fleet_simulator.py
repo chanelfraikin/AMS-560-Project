@@ -54,6 +54,12 @@ class FleetSimulator:
         self.reset()
 
     # ------------------------------------------------------------ API
+    @property
+    def true_event(self) -> Event:
+        """The ground truth. The simulator (not the harness or the controller) is the source of the
+        true event state; the event stream generator reads it from here (meeting correction)."""
+        return self.sc.true_event
+
     def reset(self) -> SimState:
         i = self.slot_index[self.sc.start]
         fleet = np.rint(self.dropoffs[i - 1] * self.sc.fleet_scale)       # taxis that just dropped off

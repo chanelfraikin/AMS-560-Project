@@ -17,7 +17,9 @@ FUNCTIONS
   ErrorSpec(attr, size, condition)          one cell of the 3 x 3 x 4 grid
 
 INPUTS
-  true_event (Event); window start/end; ErrorSpec or None (clean stream)
+  true_event (Event) from the simulator, which holds the ground truth (meeting correction:
+    the simulator, not the controller or harness, outputs the true event state)
+  window start/end; ErrorSpec or None (clean stream); seed  -- these come from the harness
   GeneratorConfig: reports_per_step 6, pre_window_hours 2, pre_window_share 0.3,
     source_mix {twitter .6, news .25, feed .15}, p_misinfo 0, p_malicious 0,
     duplication_factor 4, stale_share 0.4, error_position 0.25, n_trusted_per_verify 2,
@@ -49,7 +51,8 @@ DESIGN DECISIONS
      that is slower and not reproducible; the bank is the recommended path.
 
 INTERFACES
-  called by  experiment harness (generate, trusted_reports via the ingestor's trusted channel)
+  called by  experiment harness (generate with simulator.true_event + the harness's error spec
+             and seed; trusted_reports via the ingestor's trusted channel)
   feeds      event ingestor
 
 OPEN QUESTIONS

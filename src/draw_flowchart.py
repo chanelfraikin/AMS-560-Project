@@ -19,11 +19,11 @@ boxes = {
     "opt":   (L, R3, GREEN, "06  Optimizer",                "transportation LP over 66 zones\nsolve / evaluate / solve_batch"),
     "ctrl":  (M, R3, GREEN, "07  Fleet + Verification\n     Controller", "re-solve top-K alternatives\n-> R / D / VOI per attribute;\npolicy picks what to verify"),
     "harn":  (L, R4, BLUE,  "02  Experiment Harness",       "scenario, error spec, seed, policy\nregret = true cost - oracle cost"),
-    "sim":   (M, R4, PINK,  "05  Fleet + Scenario Simulator", "15-min steps, replay + TRUE event\nrealized cost, next fleet state"),
+    "sim":   (M, R4, PINK,  "05  Fleet + Scenario Simulator", "holds the TRUE event; 15-min steps,\nreplay + event; realized cost,\nnext fleet state"),
 }
 
-fig, ax = plt.subplots(figsize=(17, 11.5))
-ax.set_xlim(-0.6, 16.5); ax.set_ylim(-0.2, 11.2); ax.axis("off")
+fig, ax = plt.subplots(figsize=(17.5, 11.8))
+ax.set_xlim(-1.1, 16.5); ax.set_ylim(-0.5, 11.2); ax.axis("off")
 TEXTS = []   # (text artist, owning box key or None) for the overlap check
 
 for key, (x, y, col, title, sub) in boxes.items():
@@ -53,9 +53,13 @@ def elbow(points, text=None, at=None, rot=0, ha="center", va="center"):
 # --- top row: generator -> ingestor
 straight((L + W, R1 + H / 2), (R, R1 + H / 2), "report stream (text, source, timestamp)", ly=0.28)
 
-# --- harness -> generator, along the far-left edge
+# --- harness -> generator, along the far-left edge (inner line)
 elbow([(L, R4 + 0.45), (-0.25, R4 + 0.45), (-0.25, R1 + 0.45), (L, R1 + 0.45)],
-      "true event + error spec + seed", at=(-0.42, (R4 + R1) / 2 + 0.45), rot=90)
+      "error spec + seed", at=(-0.08, (R4 + R1) / 2 + 0.45), rot=90)
+
+# --- simulator -> generator: the simulator holds the true event (outer line, under the harness)
+elbow([(M + W / 2 + 1.2, R4), (M + W / 2 + 1.2, R4 - 0.3), (-0.6, R4 - 0.3), (-0.6, R1 + 1.0), (L, R1 + 1.0)],
+      "true event state", at=(-0.78, (R4 + R1) / 2 + 0.45), rot=90)
 
 # --- ingestor -> predictor (belief MAP), via the gap between rows 1 and 2
 elbow([(R + 0.9, R1), (R + 0.9, R2 + H / 2), (M + W, R2 + H / 2)],
@@ -96,7 +100,7 @@ for i, (col, txt) in enumerate([(BLUE, "experiment side"), (PINK, "system we bui
     ax.add_patch(FancyBboxPatch((R, R4 + 1.05 - i * 0.45), 0.35, 0.28, boxstyle="round,pad=0.01",
                                 facecolor=col, edgecolor=EDGE[col]))
     ax.text(R + 0.5, R4 + 1.19 - i * 0.45, txt, va="center", fontsize=9)
-ax.text(L, 0.45, "One 15-minute step:   1  ingest reports -> belief      2  controller: plan + sensitivities + verify request\n"
+ax.text(L, 0.3, "One 15-minute step:   1  ingest reports -> belief      2  controller: plan + sensitivities + verify request\n"
                  "                      3  ingestor verifies -> controller re-plans      4  simulator applies the plan -> realized cost",
         va="top", fontsize=9, color="#222222")
 ax.text(8.0, 10.85, "Reliable LLM Event Interpretation for Dynamic Fleet Optimization  -  system flow (AMS 560 Group 8)",

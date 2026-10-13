@@ -21,6 +21,8 @@ INPUTS
   plan (Z,Z) whose rows sum to the available fleet; data/processed demand + dropoffs for the month
 
 OUTPUTS
+  true event state (.true_event) to the event stream generator: the simulator, not the
+  controller or the harness, is the source of the ground truth (meeting correction)
   SimState for the controller (step, time, fleet, travel_min, in_transit); realized cost,
   demand, served, unmet, moved per step; cumulative cost to the harness
 
@@ -42,7 +44,8 @@ MEASURED (MSG scenario, 12 steps, seed 0)
   Absolute costs are not realistic (unmet is an artifact of zone-level matching); compare policies.
 
 INTERFACES
-  driven by the harness; sim_state to the controller (NOT the demand predictor); cost to harness;
+  scenario set by the harness; true event to the generator; sim_state to the controller (NOT the
+  demand predictor); cost to harness;
   uses demand_predictor.event_effect with the true values; travel times from CostModel.
 
 OPEN QUESTIONS

@@ -40,7 +40,9 @@ MEASURED (hand-made belief at 19:30, 1,500-person event, 60/40 MSG vs Garment Di
   R location $338, magnitude $315, end_time $43 -> decision_aware verifies location.
 
 INTERFACES
-  called by the harness each step; calls demand predictor and optimizer; requests go to the ingestor.
+  called by the harness each step; calls demand predictor and optimizer; verify requests go back
+  to the ingestor and name which attribute to update the belief on (meeting correction). The
+  controller never sees or outputs the true event; the simulator holds it.
 
 OPEN QUESTIONS
   - tau: verify whenever R > 0 (current) or only above a $ threshold / verification cost?

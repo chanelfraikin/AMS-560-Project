@@ -43,7 +43,9 @@ DESIGN DECISIONS
      (12 steps x ~16 LP solves + ingestion), so 5 seeds is about one hour.
 
 INTERFACES
-  calls generator, ingestor, controller, simulator; reads controller logs and simulator history.
+  sets the scenario on the simulator; calls the generator with the simulator's true event plus
+  the error spec and seed (the harness does not hand the true event around itself); routes the
+  controller's verify requests to ingestor.verify(attr); reads controller logs and simulator history.
 
 OPEN QUESTIONS
   - How many seeds (LLM extraction makes runs slower and costlier than the mock)?

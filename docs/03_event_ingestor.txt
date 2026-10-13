@@ -51,7 +51,8 @@ DESIGN DECISIONS
 
 INTERFACES
   input from generator; belief to demand predictor (MAP + P(exists)) and controller (full);
-  verify() called by the harness on the controller's behalf; trusted channel = generator.trusted_reports
+  verify(attr) called by the harness on the controller's behalf: the controller's feedback names which
+  dimension of the event state to update the belief on; trusted channel = generator.trusted_reports
 
 OPEN QUESTIONS
   - Trusted channel semantics: instant (current), delayed one step, or occasionally unavailable?

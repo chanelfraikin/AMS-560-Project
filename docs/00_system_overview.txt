@@ -6,36 +6,46 @@ Date: 2026-10-13   Code: src/   Data: data/processed/   Docs: docs/   Flow chart
 1. DATA FLOW (one 15-minute step)
 =====================================================================
 
-                 true event + error spec + seed
-   EXPERIMENT ───────────────────────────────────► EVENT STREAM GENERATOR
-   HARNESS                                           │ reports (text, source, timestamp)
-   (02)                                              ▼
-     │                                 EVENT INGESTOR + STATE PREDICTOR (03)
-     │                                   │ belief: P(location), P(end_time),
-     │                                   │         P(magnitude), P(exists)
-     │          verify_request(attr) ◄───┼──────────────────────┐
-     │                                   ▼                      │
-     │                            DEMAND PREDICTOR (04) ◄── counterfactual event values
-     │                              baseline + event effect     │
-     │                                   │ demand by zone       │
-     │                                   ▼                      │
-     │  sim_state ──────────► FLEET + VERIFICATION CONTROLLER (07)
-     │  (fleet per zone,        │  base plan + sensitivities R/D/VOI per attribute
-     │   time, travel times)    │  policy picks what to verify
-     │                          │  solve / evaluate / solve_batch
-     │                          ▼
-     │                     OPTIMIZER (06)  transportation LP
-     │                          │ plan x_ij, predicted cost
-     │                          ▼
-     └────────────► FLEET + SCENARIO SIMULATOR (05) ──► realized cost, next sim_state
-        scenario      true demand = historical replay + TRUE event effect
+                 error spec + seed
+   EXPERIMENT ───────────────────────────────────► EVENT STREAM GENERATOR (01) ◄───────────────┐
+   HARNESS                                           │ reports (text, source, timestamp)        │
+   (02)                                              ▼                                          │
+     │                                 EVENT INGESTOR + STATE PREDICTOR (03)                    │
+     │                                   │ belief: P(location), P(end_time),                    │
+     │                                   │         P(magnitude), P(exists)                      │
+     │          verify_request(attr) ◄───┼──────────────────────┐                               │
+     │          = which attribute to     ▼                      │                               │
+     │            update the belief on                          │                               │
+     │                            DEMAND PREDICTOR (04) ◄── counterfactual event values         │
+     │                              baseline + event effect     │                               │
+     │                                   │ demand by zone       │                               │
+     │                                   ▼                      │                               │
+     │  sim_state ──────────► FLEET + VERIFICATION CONTROLLER (07)                              │
+     │  (fleet per zone,        │  base plan + sensitivities R/D/VOI per attribute              │
+     │   time, travel times)    │  policy picks what to verify                                  │
+     │                          │  solve / evaluate / solve_batch                               │
+     │                          ▼                                                               │
+     │                     OPTIMIZER (06)  transportation LP                                    │
+     │                          │ plan x_ij, predicted cost                                     │
+     │                          ▼                                                               │
+     └────────────► FLEET + SCENARIO SIMULATOR (05) ──► realized cost, next sim_state           │
+        scenario      holds the TRUE event; true demand = historical replay + TRUE event effect │
+        (window,                      │                                                         │
+         true event)                  └──────────── true event state ───────────────────────────┘
 
    Meeting-diagram colours: blue = 01 generator, 02 harness; pink = 03, 04, 05; green = 06, 07.
-   Diagram correction applied: sim_state goes to the CONTROLLER, not the demand predictor.
+   Diagram corrections from the 2026-10-12 meeting notes, all applied:
+     1. sim_state goes to the CONTROLLER, not the demand predictor.
+     2. The controller has an output back to the ingestor: verify_request(attr) says which
+        dimension of the event state to update the belief on.
+     3. The SIMULATOR holds and outputs the true event state (not the controller, and not the
+        harness as earlier drawn); the generator reads it from there. The harness only sets the
+        scenario on the simulator and gives the generator the error spec and seed.
 
 =====================================================================
 2. RUN ORDER INSIDE ONE STEP  (experiment_harness.System.run)
 =====================================================================
+   0. once per run: reports = generator.generate(simulator.true_event, window, error_spec)
    1. ingestor.ingest(reports with timestamp <= now);  belief = ingestor.get_belief(now)
       (oracle run: belief = Belief.point(true_event), no stream)
    2. plan, requests, log = controller.step(sim_state, belief)

@@ -3,7 +3,7 @@ Experiment harness (component 2, experiment side): wires every component togethe
 for one scenario run, and runs the RQ1 / RQ2 grids.
 
 One run (System.run):
-    generator  -> reports (with injected errors)                     [skipped for the oracle]
+    simulator.true_event -> generator -> reports (with injected errors) [skipped for the oracle]
     each 15-min step:
         ingestor.ingest(reports that have arrived)  -> belief         [oracle: belief = truth]
         controller.step(sim_state, belief)          -> plan, verify requests, sensitivities
@@ -111,8 +111,8 @@ class System:
     def __init__(self, sh: Shared, scenario: Scenario, policy: str, error_spec: Optional[ErrorSpec],
                  seed: int, cfg: SystemConfig, oracle: bool = False):
         self.sh, self.sc, self.policy, self.spec, self.seed, self.cfg, self.oracle = sh, scenario, policy, error_spec, seed, cfg, oracle
-        ev = scenario.true_event
         self.sim = FleetSimulator(sh.zones, sh.cm, sh.dm, scenario, seed=seed)
+        ev = self.sim.true_event          # the simulator holds the ground truth; the harness only passes it on
         ctrl_cfg = ControllerConfig(**{**cfg.ctrl.__dict__, "policy": "none" if oracle else policy})
         self.ctrl = FleetController(sh.zones, sh.opt, sh.dm, ctrl_cfg)
         if not oracle:
@@ -129,7 +129,7 @@ class System:
 
     def run(self) -> ScenarioResult:
         t0 = time.perf_counter()
-        ev, zones = self.sc.true_event, self.sh.zones
+        ev, zones = self.sim.true_event, self.sh.zones
         state = self.sim.reset()
         logs, demand_errs, pending = [], [], list(self.reports)
         while state is not None:
