@@ -1449,6 +1449,7 @@ class EventIngestor:
 
 
 if __name__ == "__main__":
+    '''
     from event_stream_generator import ErrorSpec, EventStreamGenerator
     from contracts import Event, fmt_time
     zones = Zones()
@@ -1482,3 +1483,66 @@ if __name__ == "__main__":
         print("  sqlite rows: events", ing.sink.query("SELECT COUNT(*) FROM events")[0][0],
               "claims", ing.sink.query("SELECT COUNT(*) FROM claims")[0][0],
               "dropped_reports", ing.sink.query("SELECT COUNT(*) FROM dropped_reports")[0][0])
+'''
+    from generator_controller import ConfigParser, GeneratorController, _load_zones_with_fallback
+
+    script_dir = Path(__file__).resolve().parent
+    cfg_path = script_dir / "config.txt"
+    if not cfg_path.exists():
+        cfg_path = script_dir / "Config.txt"
+
+    ctrl_cfg = ConfigParser.load(cfg_path)
+    controller = GeneratorController(
+        config_path=cfg_path,
+        text_backend="template",
+        base_seed=42,
+        max_items=10,
+        echo_stdout=False,
+    )
+    raw_messages = [item.to_dict() for item in controller.stream()]
+    print(f"Generated {len(raw_messages)} raw messages from {cfg_path.name}.")
+
+    zones = _load_zones_with_fallback()
+    ingestor = EventIngestor(
+        zones=zones,
+        config=IngestorConfig(
+            use_llm=False,
+            llm_usage_scale=ctrl_cfg.llm_usage_scale,
+            debug=True,
+            db_path=":memory:",
+        ),
+    )
+    ingested_records = ingestor.run(stream=raw_messages)
+    out_by_id = {rec["message_id"]: rec for rec in ingested_records}
+
+    print(f"\nIngestor stats (kept vs. dropped): {ingestor.summary()}")
+    print("Showing INPUT -> OUTPUT for the first 5 messages:\n")
+
+    for idx, raw in enumerate(raw_messages[:5], start=1):
+        mid = raw["message_id"]
+        in_p = raw["payload"]
+        err_type = raw.get("debug", {}).get("error_info", {}).get("error_type")
+
+        print(f"=== [{idx}] message_id={mid[:8]}... | source={raw['source']} ({in_p.get('source_id')}) ===")
+        print(f"  INPUT  | ts={in_p.get('ts')} | injected_error={err_type or 'none'}")
+        print(f"         | text={in_p.get('text')!r}")
+
+        if mid in out_by_id:
+            out_p = out_by_id[mid]["payload"]
+            print(
+                f"  OUTPUT | KEPT -> location={out_p.get('location_name')} (zone {out_p.get('location')}) | "
+                f"start={out_p.get('start_time')} | end={out_p.get('end_time')} | "
+                f"people={out_p.get('number_of_people')} | confidence={out_p.get('confidence')}\n"
+            )
+        else:
+            dbg = ingestor.debug_db.get(mid) if ingestor.debug_db else {}
+            reason = (dbg or {}).get("outcome", "dropped")
+            print(f"  OUTPUT | DROPPED (reason={reason})\n")
+
+    active_events = ingestor.store.snapshot()
+    print(f"Active aggregated events ({len(active_events)}):")
+    for ev in active_events[:5]:
+        print(
+            f"  - {ev['event_id']} ({ev['event_type']}) @ zone {ev['location']} | "
+            f"end={ev['time_end']} | mag={ev['magnitude']} | confidence_level={ev['confidence_level']}"
+        )
