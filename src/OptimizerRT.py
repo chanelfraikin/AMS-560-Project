@@ -1,4 +1,5 @@
-!pip install pulp ortools
+#make sure that ortools is installed
+#!pip install pulp ortools
 import cvxpy as cp
 import pandas as pd
 import numpy as np
