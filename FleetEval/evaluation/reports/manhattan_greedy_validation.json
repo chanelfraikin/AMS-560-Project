@@ -1,0 +1,82 @@
+{
+  "checks": {
+    "matching_simulation_windows": true,
+    "matching_post_warmup_requests": true,
+    "exact_15minute_decisions": true,
+    "movement_step_30seconds": true,
+    "unique_dispatch_per_vehicle_and_decision": true,
+    "moves_at_decision_times": true,
+    "dispatch_count_matches_log": true,
+    "moves_within_horizon": true,
+    "target_nodes_match_zones": true,
+    "stops_unlocked": true,
+    "actual_repositioning_executed": true,
+    "repositioning_has_no_passengers": true,
+    "requests_match": true,
+    "pickup_after_request": true,
+    "dropoff_after_pickup": true,
+    "capacity_valid": true,
+    "nonnegative_durations": true,
+    "nonnegative_distance": true,
+    "no_task_overlap": true,
+    "no_unresolved_assignments": true,
+    "deterministic_repeat": true
+  },
+  "repeat_files": {
+    "1_user-stats.csv": true,
+    "2-0_op-stats.csv": true,
+    "final_state.csv": true,
+    "standard_eval.csv": true,
+    "4-0_greedy_decisions.csv": true,
+    "4-0_greedy_moves.csv": true
+  },
+  "evaluation": {
+    "simulation_start": 25200,
+    "warmup_end": 28800,
+    "warmup_seconds": 3600,
+    "request_window_start": 28800,
+    "request_window_end_exclusive": 36000,
+    "cohort": "Request arrival time; eventual completion including post-cutoff drain",
+    "primary_metrics": "greedy and baseline exclude the warm-up hour"
+  },
+  "greedy": {
+    "requests": 1187,
+    "completed": 816,
+    "completion_percent": 68.74,
+    "mean_wait_seconds": 309.8
+  },
+  "baseline": {
+    "requests": 1187,
+    "completed": 749,
+    "completion_percent": 63.1,
+    "mean_wait_seconds": 322.62
+  },
+  "whole_window": {
+    "greedy": {
+      "requests": 1661,
+      "completed": 1177,
+      "completion_percent": 70.86,
+      "mean_wait_seconds": 305.1
+    },
+    "baseline": {
+      "requests": 1661,
+      "completed": 1083,
+      "completion_percent": 65.2,
+      "mean_wait_seconds": 312.21
+    }
+  },
+  "dispatched_moves": 49,
+  "executed_reposition_legs": 49,
+  "reposition_distance_meters": 72669.69624514648,
+  "activity_metrics_window": "Whole simulation including warm-up and drain; request outcomes above use their stated cohorts",
+  "warnings": [
+    "ZONE SYSTEM /Users/talhakhan/Documents/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!",
+    "inform_network_travel_time_update not implemented for this operator",
+    "First node in position (335, 4301, np.float64(0.9752010759000257)) not found in currently assigned route []!",
+    "First node in position (1333, 2952, np.float64(0.44670864783844144)) not found in currently assigned route []!",
+    "First node in position (129, 3429, np.float64(0.4374586202823563)) not found in currently assigned route []!",
+    "First node in position (3329, 3963, np.float64(0.12803391800404743)) not found in currently assigned route []!",
+    "First node in position (1825, 2278, np.float64(0.9357192509647055)) not found in currently assigned route []!"
+  ],
+  "limitation": "Single seed, uncalibrated forecast-to-supply weight; not evidence of general policy superiority"
+}

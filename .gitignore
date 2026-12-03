@@ -18,3 +18,5 @@ __pycache__/
 *.key
 # PDFs (proposal, meeting notes) stay out of the repo
 *.pdf
+
+/FleetEval/downloads/

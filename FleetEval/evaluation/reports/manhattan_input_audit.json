@@ -1,0 +1,35 @@
+{
+  "sample_percent": 5,
+  "sampling_seed": 1,
+  "sample_day_rows": 10700,
+  "window_rows": 1661,
+  "same_node_removed": 0,
+  "expected_requests": 1661,
+  "node_count": 4411,
+  "node_columns": [
+    "node_index",
+    "is_stop_only",
+    "pos_x",
+    "pos_y"
+  ],
+  "duplicate_ids": 0,
+  "node_bounds_valid": true,
+  "matrices": {
+    "nn_fastest_distance.npy": {
+      "shape": [
+        4411,
+        4411
+      ],
+      "finite": true,
+      "nonnegative": true
+    },
+    "nn_fastest_tt.npy": {
+      "shape": [
+        4411,
+        4411
+      ],
+      "finite": true,
+      "nonnegative": true
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "scenario": "manhattan_terminal_summary_check_v1",
+  "baseline": "manhattan_basic_seed0",
+  "warmup_seconds": 3600,
+  "request_metrics": {
+    "post_warmup": {
+      "start": 28800,
+      "end_exclusive": 36000,
+      "current": {
+        "requests": 1187,
+        "completed": 816,
+        "completion_percent": 68.74473462510531,
+        "rejected": 371,
+        "other_unfinished": 0,
+        "mean_wait_seconds": 309.79550245098045,
+        "median_wait_seconds": 331.78499999999985,
+        "p95_wait_seconds": 468.75500000000284,
+        "mean_ride_seconds": 754.414276960784
+      },
+      "baseline": {
+        "requests": 1187,
+        "completed": 749,
+        "completion_percent": 63.10025273799494,
+        "rejected": 438,
+        "other_unfinished": 0,
+        "mean_wait_seconds": 322.6185580774366,
+        "median_wait_seconds": 345.6600000000035,
+        "p95_wait_seconds": 471.0040000000008,
+        "mean_ride_seconds": 764.0224966622161
+      }
+    },
+    "whole_window": {
+      "start": 25200,
+      "end_exclusive": 36000,
+      "current": {
+        "requests": 1661,
+        "completed": 1177,
+        "completion_percent": 70.86092715231788,
+        "rejected": 484,
+        "other_unfinished": 0,
+        "mean_wait_seconds": 305.1046134239592,
+        "median_wait_seconds": 323.97999999999956,
+        "p95_wait_seconds": 467.9499999999993,
+        "mean_ride_seconds": 766.1185556499574
+      },
+      "baseline": {
+        "requests": 1661,
+        "completed": 1083,
+        "completion_percent": 65.20168573148706,
+        "rejected": 578,
+        "other_unfinished": 0,
+        "mean_wait_seconds": 312.21165281625116,
+        "median_wait_seconds": 331.9499999999971,
+        "p95_wait_seconds": 469.3059999999993,
+        "mean_ride_seconds": 773.9347460757155
+      }
+    }
+  },
+  "activity": {
+    "current": {
+      "vehicle_km": 3240.101569,
+      "empty_km": 557.3247849999999,
+      "reposition_km": 72.66969624514648,
+      "reposition_legs": 49,
+      "reposition_dispatches": 49
+    },
+    "baseline": {
+      "vehicle_km": 2940.0549510000005,
+      "empty_km": 455.63449199999997,
+      "reposition_km": 0.0,
+      "reposition_legs": 0,
+      "reposition_dispatches": 0
+    }
+  },
+  "notes": []
+}

@@ -1,0 +1,2 @@
+usage: run.py [-h] [--repeat]
+run.py: error: Missing Manhattan benchmark data; install the verified Zenodo archive into FleetPy/data. Missing: /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected, /Users/talhakhan/Documents/FleetEval/FleetPy/data/demand/Manhattan_2018/matched/Manhattan_2019_corrected/2018-11-12_sample_5_1.csv

@@ -1,0 +1,12 @@
+{
+  "zone_system": "Manhattan_corrected_8min_max",
+  "shape": [
+    14,
+    14
+  ],
+  "simulation_time": 25200,
+  "travel_time_factor": 2.532810987436982,
+  "method": "Directed centroid-to-centroid node-router queries; not zonal means",
+  "node_count": 4411,
+  "finite_nonnegative": true
+}

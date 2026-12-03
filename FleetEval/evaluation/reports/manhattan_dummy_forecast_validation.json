@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "correct_forecaster": true,
+    "all_decision_times": true,
+    "exactly_63_zones_per_inference": true,
+    "unique_zone_forecasts": true,
+    "correct_history_counts": true,
+    "conservative_od_totals": true,
+    "nonnegative_predictions": true,
+    "greedy_received_forecasts": true,
+    "empty_repositioning": true,
+    "deterministic_repeat": true,
+    "expected_parity_with_myopic": true
+  },
+  "repeat": {
+    "dummy_forecast.csv": true,
+    "4-0_greedy_decisions.csv": true,
+    "4-0_greedy_moves.csv": true,
+    "1_user-stats.csv": true,
+    "2-0_op-stats.csv": true,
+    "final_state.csv": true,
+    "standard_eval.csv": true
+  },
+  "myopic_parity": {
+    "4-0_greedy_decisions.csv": true,
+    "4-0_greedy_moves.csv": true,
+    "1_user-stats.csv": true,
+    "2-0_op-stats.csv": true,
+    "final_state.csv": true,
+    "standard_eval.csv": true
+  },
+  "model": "Dummy OD persistence; not trained ML",
+  "inference_count": 12,
+  "completed": 1177,
+  "requests": 1661,
+  "scope": "Validates adapter behavior; does not establish predictive accuracy"
+}

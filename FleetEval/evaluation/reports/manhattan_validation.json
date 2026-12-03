@@ -1,0 +1,45 @@
+{
+  "checks": {
+    "request_ids_match_input": true,
+    "unique_output_ids": true,
+    "pickup_after_request": true,
+    "dropoff_after_pickup": true,
+    "nonnegative_task_durations": true,
+    "capacity_valid": true,
+    "nonnegative_distance": true,
+    "no_vehicle_task_overlap": true
+  },
+  "task_overlaps": 0,
+  "repeat_byte_identical": {
+    "1_user-stats.csv": true,
+    "2-0_op-stats.csv": true,
+    "final_state.csv": true,
+    "standard_eval.csv": true
+  },
+  "whole_run": {
+    "requests": 1661,
+    "completed_including_drain": 1083,
+    "completed_percent": 65.2,
+    "explicitly_rejected": 578,
+    "mean_wait_seconds": 312.21,
+    "median_wait_seconds": 331.95,
+    "p95_wait_seconds": 469.31,
+    "mean_ride_seconds": 773.93
+  },
+  "post_warmup_requests": {
+    "requests": 1187,
+    "completed_including_drain": 749,
+    "completed_percent": 63.1,
+    "explicitly_rejected": 438,
+    "mean_wait_seconds": 322.62,
+    "median_wait_seconds": 345.66,
+    "p95_wait_seconds": 471.0,
+    "mean_ride_seconds": 764.02
+  },
+  "completed_before_10am": 973,
+  "assigned_outstanding_at_10am": 110,
+  "unresolved_after_drain": 0,
+  "other_unserved": 0,
+  "latest_dropoff_seconds": 37698.98,
+  "max_occupancy": 4
+}

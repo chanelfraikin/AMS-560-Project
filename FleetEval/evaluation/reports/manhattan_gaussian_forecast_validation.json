@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "truth_matches_loaded_demand": true,
+    "predictions_match_seeded_model": true,
+    "zero_noise_recovers_truth": true,
+    "exact_15minute_calls": true,
+    "exactly_63_rows_per_call": true,
+    "no_duplicate_inference_rows": true,
+    "finite_nonnegative": true,
+    "greedy_consumed_forecast": true,
+    "all_requests_present": true,
+    "capacity_valid": true,
+    "empty_repositioning": true,
+    "no_unresolved_assignments": true,
+    "deterministic_repeat": true
+  },
+  "repeat": {
+    "gaussian_forecast.csv": true,
+    "4-0_greedy_decisions.csv": true,
+    "4-0_greedy_moves.csv": true,
+    "1_user-stats.csv": true,
+    "2-0_op-stats.csv": true,
+    "final_state.csv": true,
+    "standard_eval.csv": true
+  },
+  "noise": {
+    "mean": 0.0,
+    "std": 0.2,
+    "mode": "relative",
+    "seed": 0
+  },
+  "requests": 1661,
+  "completed": 1162,
+  "warning": "Oracle future-demand experiment, not an operational forecasting accuracy claim"
+}

@@ -1,0 +1,107 @@
+49351-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+49351-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+49351-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+49351-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+49351-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+49351-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+49351-src.FleetSimulationBase-INFO-Initialization of travelers...
+49351-src.demand.demand-INFO-init(): 9039/10700 requests removed (rq_time not in simulation time)
+49351-src.demand.demand-INFO-init(): 0/1661 requests removed (start == end)
+49351-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+49351-src.fleetctrl.FleetControlBase-INFO-Scenario manhattan_repo_greedy_tlc_15min_seed0
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: GreedyZoneRepositioning
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+49351-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+49351-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+49351-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+49351-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+49351-src.FleetSimulationBase-INFO-Initialization of scenario manhattan_repo_greedy_tlc_15min_seed0 successful.
+49351-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+49351-src.routing.road.NetworkTTMatrix-INFO-update network at 25200
+49351-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.simulation.Vehicles-WARNING-First node in position (335, 4301, np.float64(0.9752010759000257)) not found in currently assigned route []!
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.simulation.Vehicles-WARNING-First node in position (1333, 2952, np.float64(0.44670864783844144)) not found in currently assigned route []!
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.simulation.Vehicles-WARNING-First node in position (129, 3429, np.float64(0.4374586202823563)) not found in currently assigned route []!
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.simulation.Vehicles-WARNING-First node in position (3329, 3963, np.float64(0.12803391800404743)) not found in currently assigned route []!
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.simulation.Vehicles-WARNING-First node in position (1825, 2278, np.float64(0.9357192509647055)) not found in currently assigned route []!
+49351-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+49351-src.FleetSimulationBase-INFO-Saving final simulation state.
+49351-src.FleetSimulationBase-INFO-record_remaining_assignments()
+49351-src.FleetSimulationBase-INFO-	 time 36000, remaining tasks 300
+49351-src.FleetSimulationBase-INFO-	 time 36030, remaining tasks 285
+49351-src.FleetSimulationBase-INFO-	 time 36060, remaining tasks 269
+49351-src.FleetSimulationBase-INFO-	 time 36090, remaining tasks 252
+49351-src.FleetSimulationBase-INFO-	 time 36120, remaining tasks 236
+49351-src.FleetSimulationBase-INFO-	 time 36150, remaining tasks 225
+49351-src.FleetSimulationBase-INFO-	 time 36180, remaining tasks 216
+49351-src.FleetSimulationBase-INFO-	 time 36210, remaining tasks 201
+49351-src.FleetSimulationBase-INFO-	 time 36240, remaining tasks 190
+49351-src.FleetSimulationBase-INFO-	 time 36270, remaining tasks 181
+49351-src.FleetSimulationBase-INFO-	 time 36300, remaining tasks 170
+49351-src.FleetSimulationBase-INFO-	 time 36330, remaining tasks 162
+49351-src.FleetSimulationBase-INFO-	 time 36360, remaining tasks 155
+49351-src.FleetSimulationBase-INFO-	 time 36390, remaining tasks 148
+49351-src.FleetSimulationBase-INFO-	 time 36420, remaining tasks 137
+49351-src.FleetSimulationBase-INFO-	 time 36450, remaining tasks 127
+49351-src.FleetSimulationBase-INFO-	 time 36480, remaining tasks 122
+49351-src.FleetSimulationBase-INFO-	 time 36510, remaining tasks 116
+49351-src.FleetSimulationBase-INFO-	 time 36540, remaining tasks 110
+49351-src.FleetSimulationBase-INFO-	 time 36570, remaining tasks 104
+49351-src.FleetSimulationBase-INFO-	 time 36600, remaining tasks 97
+49351-src.FleetSimulationBase-INFO-	 time 36630, remaining tasks 92
+49351-src.FleetSimulationBase-INFO-	 time 36660, remaining tasks 88
+49351-src.FleetSimulationBase-INFO-	 time 36690, remaining tasks 84
+49351-src.FleetSimulationBase-INFO-	 time 36720, remaining tasks 81
+49351-src.FleetSimulationBase-INFO-	 time 36750, remaining tasks 80
+49351-src.FleetSimulationBase-INFO-	 time 36780, remaining tasks 79
+49351-src.FleetSimulationBase-INFO-	 time 36810, remaining tasks 77
+49351-src.FleetSimulationBase-INFO-	 time 36840, remaining tasks 71
+49351-src.FleetSimulationBase-INFO-	 time 36870, remaining tasks 63
+49351-src.FleetSimulationBase-INFO-	 time 36900, remaining tasks 56
+49351-src.FleetSimulationBase-INFO-	 time 36930, remaining tasks 51
+49351-src.FleetSimulationBase-INFO-	 time 36960, remaining tasks 50
+49351-src.FleetSimulationBase-INFO-	 time 36990, remaining tasks 48
+49351-src.FleetSimulationBase-INFO-	 time 37020, remaining tasks 44
+49351-src.FleetSimulationBase-INFO-	 time 37050, remaining tasks 42
+49351-src.FleetSimulationBase-INFO-	 time 37080, remaining tasks 41
+49351-src.FleetSimulationBase-INFO-	 time 37110, remaining tasks 39
+49351-src.FleetSimulationBase-INFO-	 time 37140, remaining tasks 37
+49351-src.FleetSimulationBase-INFO-	 time 37170, remaining tasks 34
+49351-src.FleetSimulationBase-INFO-	 time 37200, remaining tasks 31
+49351-src.FleetSimulationBase-INFO-	 time 37230, remaining tasks 30
+49351-src.FleetSimulationBase-INFO-	 time 37260, remaining tasks 25
+49351-src.FleetSimulationBase-INFO-	 time 37290, remaining tasks 20
+49351-src.FleetSimulationBase-INFO-	 time 37320, remaining tasks 18
+49351-src.FleetSimulationBase-INFO-	 time 37350, remaining tasks 13
+49351-src.FleetSimulationBase-INFO-	 time 37380, remaining tasks 8
+49351-src.FleetSimulationBase-INFO-	 time 37410, remaining tasks 5
+49351-src.FleetSimulationBase-INFO-	 time 37440, remaining tasks 4
+49351-src.FleetSimulationBase-INFO-	 time 37470, remaining tasks 3
+49351-src.FleetSimulationBase-INFO-	 time 37500, remaining tasks 2
+49351-src.FleetSimulationBase-INFO-	 time 37530, remaining tasks 1
+49351-src.FleetSimulationBase-INFO-	 time 37560, remaining tasks 0
+49351-src.FleetSimulationBase-INFO-Scenario manhattan_repo_greedy_tlc_15min_seed0 finished:
+      initialization : 0:00:03 h
+          simulation : 0:00:05 h
+          evaluation : 0:00:00 h
+

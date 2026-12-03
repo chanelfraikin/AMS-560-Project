@@ -1,0 +1,101 @@
+77081-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+77081-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+77081-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+77081-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+77081-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+77081-src.FleetSimulationBase-INFO-Initialization of travelers...
+77081-src.demand.demand-INFO-init(): 9039/10700 requests removed (rq_time not in simulation time)
+77081-src.demand.demand-INFO-init(): 0/1661 requests removed (start == end)
+77081-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+77081-src.fleetctrl.FleetControlBase-INFO-Scenario manhattan_basic_seed0_repeat
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: None
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+77081-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+77081-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+77081-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+77081-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+77081-src.FleetSimulationBase-INFO-Initialization of scenario manhattan_basic_seed0_repeat successful.
+77081-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+77081-src.routing.road.NetworkTTMatrix-INFO-update network at 25200
+77081-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+77081-src.simulation.Vehicles-WARNING-First node in position (335, 4301, np.float64(0.9752010759000257)) not found in currently assigned route []!
+77081-src.simulation.Vehicles-WARNING-First node in position (3739, 3741, np.float64(0.46983371672926993)) not found in currently assigned route []!
+77081-src.simulation.Vehicles-WARNING-First node in position (873, 2855, np.float64(0.33243696595452127)) not found in currently assigned route []!
+77081-src.simulation.Vehicles-WARNING-First node in position (1468, 3658, np.float64(0.9541441026012585)) not found in currently assigned route []!
+77081-src.simulation.Vehicles-WARNING-First node in position (956, 2931, np.float64(0.8366856734189752)) not found in currently assigned route []!
+77081-src.simulation.Vehicles-WARNING-First node in position (214, 215, np.float64(0.3879089299886094)) not found in currently assigned route []!
+77081-src.FleetSimulationBase-INFO-Saving final simulation state.
+77081-src.FleetSimulationBase-INFO-record_remaining_assignments()
+77081-src.FleetSimulationBase-INFO-	 time 36000, remaining tasks 275
+77081-src.FleetSimulationBase-INFO-	 time 36030, remaining tasks 263
+77081-src.FleetSimulationBase-INFO-	 time 36060, remaining tasks 244
+77081-src.FleetSimulationBase-INFO-	 time 36090, remaining tasks 224
+77081-src.FleetSimulationBase-INFO-	 time 36120, remaining tasks 216
+77081-src.FleetSimulationBase-INFO-	 time 36150, remaining tasks 208
+77081-src.FleetSimulationBase-INFO-	 time 36180, remaining tasks 196
+77081-src.FleetSimulationBase-INFO-	 time 36210, remaining tasks 190
+77081-src.FleetSimulationBase-INFO-	 time 36240, remaining tasks 185
+77081-src.FleetSimulationBase-INFO-	 time 36270, remaining tasks 180
+77081-src.FleetSimulationBase-INFO-	 time 36300, remaining tasks 174
+77081-src.FleetSimulationBase-INFO-	 time 36330, remaining tasks 165
+77081-src.FleetSimulationBase-INFO-	 time 36360, remaining tasks 152
+77081-src.FleetSimulationBase-INFO-	 time 36390, remaining tasks 143
+77081-src.FleetSimulationBase-INFO-	 time 36420, remaining tasks 136
+77081-src.FleetSimulationBase-INFO-	 time 36450, remaining tasks 125
+77081-src.FleetSimulationBase-INFO-	 time 36480, remaining tasks 117
+77081-src.FleetSimulationBase-INFO-	 time 36510, remaining tasks 113
+77081-src.FleetSimulationBase-INFO-	 time 36540, remaining tasks 109
+77081-src.FleetSimulationBase-INFO-	 time 36570, remaining tasks 104
+77081-src.FleetSimulationBase-INFO-	 time 36600, remaining tasks 98
+77081-src.FleetSimulationBase-INFO-	 time 36630, remaining tasks 93
+77081-src.FleetSimulationBase-INFO-	 time 36660, remaining tasks 90
+77081-src.FleetSimulationBase-INFO-	 time 36690, remaining tasks 85
+77081-src.FleetSimulationBase-INFO-	 time 36720, remaining tasks 79
+77081-src.FleetSimulationBase-INFO-	 time 36750, remaining tasks 71
+77081-src.FleetSimulationBase-INFO-	 time 36780, remaining tasks 66
+77081-src.FleetSimulationBase-INFO-	 time 36810, remaining tasks 64
+77081-src.FleetSimulationBase-INFO-	 time 36840, remaining tasks 60
+77081-src.FleetSimulationBase-INFO-	 time 36870, remaining tasks 56
+77081-src.FleetSimulationBase-INFO-	 time 36900, remaining tasks 52
+77081-src.FleetSimulationBase-INFO-	 time 36930, remaining tasks 47
+77081-src.FleetSimulationBase-INFO-	 time 36960, remaining tasks 43
+77081-src.FleetSimulationBase-INFO-	 time 36990, remaining tasks 41
+77081-src.FleetSimulationBase-INFO-	 time 37020, remaining tasks 38
+77081-src.FleetSimulationBase-INFO-	 time 37050, remaining tasks 35
+77081-src.FleetSimulationBase-INFO-	 time 37080, remaining tasks 33
+77081-src.FleetSimulationBase-INFO-	 time 37110, remaining tasks 31
+77081-src.FleetSimulationBase-INFO-	 time 37140, remaining tasks 27
+77081-src.FleetSimulationBase-INFO-	 time 37170, remaining tasks 23
+77081-src.FleetSimulationBase-INFO-	 time 37200, remaining tasks 21
+77081-src.FleetSimulationBase-INFO-	 time 37230, remaining tasks 19
+77081-src.FleetSimulationBase-INFO-	 time 37260, remaining tasks 16
+77081-src.FleetSimulationBase-INFO-	 time 37290, remaining tasks 13
+77081-src.FleetSimulationBase-INFO-	 time 37320, remaining tasks 12
+77081-src.FleetSimulationBase-INFO-	 time 37350, remaining tasks 12
+77081-src.FleetSimulationBase-INFO-	 time 37380, remaining tasks 11
+77081-src.FleetSimulationBase-INFO-	 time 37410, remaining tasks 10
+77081-src.FleetSimulationBase-INFO-	 time 37440, remaining tasks 9
+77081-src.FleetSimulationBase-INFO-	 time 37470, remaining tasks 6
+77081-src.FleetSimulationBase-INFO-	 time 37500, remaining tasks 3
+77081-src.FleetSimulationBase-INFO-	 time 37530, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37560, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37590, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37620, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37650, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37680, remaining tasks 2
+77081-src.FleetSimulationBase-INFO-	 time 37710, remaining tasks 1
+77081-src.FleetSimulationBase-INFO-	 time 37740, remaining tasks 0
+77081-src.FleetSimulationBase-INFO-Scenario manhattan_basic_seed0_repeat finished:
+      initialization : 0:00:02 h
+          simulation : 0:00:06 h
+          evaluation : 0:00:01 h
+

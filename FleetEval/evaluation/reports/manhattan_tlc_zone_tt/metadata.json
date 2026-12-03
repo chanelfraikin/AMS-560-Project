@@ -1,0 +1,16 @@
+{
+  "zone_system": "Manhattan_Taxi_Zones_repositioning",
+  "source": "Manhattan_Taxi_Zones",
+  "node_count": 4411,
+  "zone_count": 63,
+  "shape": [
+    63,
+    63
+  ],
+  "representative_method": "Minimum mean inbound + outbound intra-zone base travel time; ties by node ID",
+  "matrix_method": "Directed representative-node router queries; not zonal average trip times",
+  "simulation_time": 25200,
+  "travel_time_factor": 2.532810987436982,
+  "membership_preserved": true,
+  "finite_nonnegative": true
+}

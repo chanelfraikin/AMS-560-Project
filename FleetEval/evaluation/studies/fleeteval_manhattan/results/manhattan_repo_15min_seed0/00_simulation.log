@@ -1,0 +1,31 @@
+47378-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/FleetEval/FleetPy/data/zones/Manhattan_corrected_8min_max/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+47378-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+47378-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+47378-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+47378-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+47378-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+47378-src.FleetSimulationBase-INFO-Initialization of travelers...
+47378-src.demand.demand-INFO-init(): 9039/10700 requests removed (rq_time not in simulation time)
+47378-src.demand.demand-INFO-init(): 0/1661 requests removed (start == end)
+47378-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+47378-src.fleetctrl.FleetControlBase-INFO-Scenario manhattan_repo_15min_seed0
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: PavoneHailingV2RepositioningFC
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+47378-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+47378-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+47378-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+47378-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+47378-src.FleetSimulationBase-INFO-Initialization of scenario manhattan_repo_15min_seed0 successful.
+47378-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+47378-src.routing.road.NetworkTTMatrix-INFO-update network at 25200
+47378-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+47378-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
