@@ -1,0 +1,604 @@
+# Updates
+# 1. Plans ahead: optimizes over the next 60 minutes, carries out the first 15, then re-plans.
+# 2. Several events at once: one belief per event; their extra riders are added together.
+# 3. Talks to the event reader: sends focus, verify, accept, drop and request_missing signals,
+#    chosen by how much money is at stake compared with set thresholds.
+# 4. Missing facts: a missing end time or crowd size is filled with likely values and requested.
+# 5. dropped events are left out, so demand is the normal no-event forecast.
+
+from __future__ import annotations
+
+import os as _os, sys as _sys; _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+import copy
+import hashlib
+import importlib.util
+from dataclasses import dataclass, field
+from types import SimpleNamespace
+from typing import Any, Dict, List, Optional, Tuple, Union
+
+import numpy as np
+import pandas as pd
+from scipy.optimize import linprog
+from scipy.sparse import coo_matrix
+
+from contracts import ATTRS, PROC, ROOT, SLOT_MIN, Belief, CostModel, Event, SimState, Zones
+from fleet_simulator import FleetSimulator
+
+POLICIES = ("none", "generic", "confidence", "decision_aware")
+SIGNALS = ("focus", "verify", "accept", "drop", "request_missing")
+SLOTS_PER_HOUR = 60 // SLOT_MIN
+STEP = pd.Timedelta(minutes=SLOT_MIN)
+DEFAULT_MODEL_DIR = str(ROOT / "Demand_Predictor" / "saved_models")
+
+
+@dataclass
+class ControllerConfig:
+    policy: str = "decision_aware"
+    K: int = 3
+    budget_per_step: int = 1
+    budget_total: Optional[int] = None
+    verify_cost: Dict[str, float] = field(default_factory=lambda: {a: 1.0 for a in ATTRS})
+
+    horizon_min: int = 60
+    max_move_min: float = 45.0
+    dropoff_month: str = "2026-04"
+
+    tau_verify: float = 25.0
+    tau_focus: float = 50.0
+    tau_drop: float = 25.0
+    drop_exists: float = 0.3
+    accept_exists: float = 0.7
+    resend_every: int = 4
+
+    prior_minutes_to_end: Tuple[int, ...] = (60, 120, 180)
+    prior_magnitude: Tuple[int, ...] = (1000, 5000, 15000)
+
+    model_dir: str = DEFAULT_MODEL_DIR
+    quantile: str = "median"
+    event_duration_h: float = 2.0
+    blend_rho: float = 0.7
+    blend_alpha: float = 1.0
+
+    @property
+    def H(self) -> int:
+        return max(1, int(round(self.horizon_min / SLOT_MIN)))
+
+
+@dataclass
+class Signal:
+    kind: str
+    event_id: str
+    attr: Optional[str] = None
+    value: Any = None
+    stake: float = 0.0
+    priority: int = 0
+    reason: str = ""
+    time: Optional[pd.Timestamp] = None
+
+    def __str__(self) -> str:
+        what = f" {self.attr}" if self.attr else ""
+        return f"{self.kind}({self.event_id}{what}, ${self.stake:,.0f}{', ' + self.reason if self.reason else ''})"
+
+
+@dataclass
+class ControllerLog:
+    step: int
+    time: pd.Timestamp
+    events: Dict[str, dict]
+    signals: List[Signal]
+    predicted_cost: float
+    predicted_demand: np.ndarray
+
+
+def load_demand_predictor(model_dir: str = DEFAULT_MODEL_DIR):
+    path = ROOT / "Demand_Predictor" / "demand_predictor.py"
+    spec = importlib.util.spec_from_file_location("xgb_demand_predictor", str(path))
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    p = mod.DemandPredictor()
+    p.load_models(model_dir)
+    return p
+
+
+EventsArg = List[Tuple[Dict[str, Any], float]]
+
+
+class DemandForecaster:
+
+    def __init__(self, zones: Zones, model, quantile: str = "median", event_duration_h: float = 2.0,
+                 rho: float = 0.7, alpha: float = 1.0):
+        assert quantile in ("lower", "median", "upper"), quantile
+        self.zones, self.model = zones, model
+        self.col = f"predicted_demand_{quantile}"
+        self.duration = pd.Timedelta(hours=event_duration_h)
+        self.rho, self.alpha = float(rho), float(alpha)
+        self.resid = np.zeros(zones.Z)
+        self._observed_step: Optional[int] = None
+        self._cache: Dict[Tuple, np.ndarray] = {}
+
+    @staticmethod
+    def _hour(t: pd.Timestamp) -> pd.Timestamp:
+        return pd.Timestamp(t).replace(minute=0, second=0, microsecond=0, nanosecond=0)
+
+    def event_state(self, values: Dict[str, Any], hour: pd.Timestamp) -> Optional[Dict[str, Any]]:
+        loc, end, mag = values.get("location"), values.get("end_time"), values.get("magnitude")
+        if loc is None or end is None or mag is None:
+            return None
+        start_hour = self._hour(pd.Timestamp(end) - self.duration)
+        k = int(round((hour - start_hour) / pd.Timedelta(hours=1)))
+        if k not in (-2, -1, 0, 1, 2):
+            return None
+        att = float(mag)
+        return {"location_id": int(loc), "expected_attendance": att if k == 0 else 0,
+                "lead_2h": att if k == -2 else 0, "lead_1h": att if k == -1 else 0,
+                "lag_1h": att if k == 1 else 0, "lag_2h": att if k == 2 else 0}
+
+    def _hourly(self, hour: pd.Timestamp, es: Optional[Dict[str, Any]]) -> np.ndarray:
+        key = (hour, None if es is None else tuple(sorted(es.items())))
+        if key not in self._cache:
+            df = self.model.predict_demand_by_zones(hour, es)
+            s = pd.Series(df[self.col].to_numpy(dtype=float), index=df["pickup_location_id"].astype(int).to_numpy())
+            self._cache[key] = s.reindex(self.zones.ids).fillna(0.0).to_numpy()
+        return self._cache[key]
+
+    def baseline(self, t: pd.Timestamp) -> np.ndarray:
+        return self._hourly(self._hour(t), None) / SLOTS_PER_HOUR
+
+    def uplift(self, values: Dict[str, Any], t: pd.Timestamp) -> np.ndarray:
+        t = pd.Timestamp(t); hour = self._hour(t)
+        es = self.event_state(values, hour)
+        if es is None:
+            return np.zeros(self.zones.Z)
+        extra = self._hourly(hour, es) - self._hourly(hour, None)
+        end = pd.Timestamp(values["end_time"])
+        after = [s for s in (hour + STEP * j for j in range(SLOTS_PER_HOUR)) if s >= end]
+        if not after:
+            return extra / SLOTS_PER_HOUR
+        return extra / len(after) if t >= end else np.zeros_like(extra)
+
+    def model_forecast(self, events: EventsArg, t: pd.Timestamp) -> np.ndarray:
+        out = self.baseline(t).copy()
+        for values, exists in events:
+            out += float(exists) * self.uplift(values, t)
+        return out
+
+    def observe(self, state, events: EventsArg) -> None:
+        obs = getattr(state, "observed_demand", None)
+        if obs is None or self._observed_step == state.step:
+            return
+        r = np.asarray(obs, dtype=float) - self.model_forecast(events, state.observed_time)
+        self.resid = self.alpha * r + (1.0 - self.alpha) * self.resid
+        self._observed_step = state.step
+
+    def forecast(self, events: EventsArg, t: pd.Timestamp, lead: int = 0) -> np.ndarray:
+        return np.maximum(self.model_forecast(events, t) + self.rho ** (lead + 1) * self.resid, 0.0)
+
+    def horizon(self, events: EventsArg, t0: pd.Timestamp, H: int) -> np.ndarray:
+        return np.stack([self.forecast(events, t0 + STEP * k, k) for k in range(H)])
+
+
+def fit_blend(forecaster: DemandForecaster, month: str = "2026-03") -> Dict[str, float]:
+    d = np.load(PROC / f"demand_{month}.npz")
+    obs = d["counts"].astype(float); slots = pd.to_datetime(d["slots"])
+    model = np.stack([forecaster.model_forecast([], t) for t in slots])
+    r = obs - model
+    x, y = r[:-1].ravel(), r[1:].ravel()
+    rho = float((x * y).sum() / (x * x).sum())
+    blend = np.maximum(model[1:] + rho * r[:-1], 0.0)
+    mae = lambda f: float(np.abs(f - obs[1:]).mean())
+    return {"rho": rho, "mae_model": mae(model[1:]), "mae_blend": mae(blend), "mae_persistence": mae(obs[:-1]),
+            "mean_demand": float(obs.mean())}
+
+
+class LookaheadOptimizer:
+
+    def __init__(self, cm: CostModel, H: int, max_move_min: float = 45.0, dropoff_month: str = "2026-04"):
+        self.Z, self.H = cm.Z, int(H)
+        travel = cm.travel_min
+        ii, jj = np.nonzero((travel <= max_move_min) | np.eye(self.Z, dtype=bool))
+        self.ai, self.aj = ii, jj
+        self.ac = travel[ii, jj] * cm.cost_per_minute
+        self.ac[ii == jj] = 0.0
+        self.ad = np.floor(travel[ii, jj] / SLOT_MIN).astype(int)
+        self.ad[ii == jj] = 0
+        self.nA = len(ii)
+        self.p = np.asarray(cm.unmet_penalty, dtype=float)
+        d = np.load(PROC / f"dropoffs_{dropoff_month}.npz")
+        slots = pd.to_datetime(d["slots"]); cnt = d["counts"].astype(float)
+        tod = (slots.hour * 60 + slots.minute) // SLOT_MIN
+        share = np.stack([cnt[tod == k].sum(0) for k in range(24 * SLOTS_PER_HOUR)])
+        self.share_tod = share / np.maximum(share.sum(1, keepdims=True), 1e-9)
+        self._cache: Dict[str, Tuple[np.ndarray, float]] = {}
+
+    def _share(self, t: pd.Timestamp) -> np.ndarray:
+        return self.share_tod[(t.hour * 60 + t.minute) // SLOT_MIN]
+
+    def _lp(self, n0: np.ndarray, D: np.ndarray, t0: pd.Timestamp, fixed0: Optional[np.ndarray]):
+        Z, H, nA = self.Z, D.shape[0], self.nA
+        nx = H * nA
+        X = lambda t, a: t * nA + a
+        S = lambda t, j: nx + t * Z + j
+        rows, cols, vals = [], [], []
+        b_eq = np.zeros(H * Z)
+        ar = np.arange(nA)
+        for t in range(H):
+
+            rows += list(t * Z + self.ai); cols += list(X(t, ar)); vals += [1.0] * nA
+            if t == 0:
+                b_eq[:Z] = n0
+                continue
+
+            m = self.ad == 0
+            rows += list(t * Z + self.aj[m]); cols += list(X(t - 1, ar[m])); vals += [-1.0] * int(m.sum())
+            rows += list(t * Z + np.arange(Z)); cols += list(S(t - 1, np.arange(Z))); vals += [1.0] * Z
+            sh = self._share(t0 + STEP * t)
+            rr, cc = np.meshgrid(np.arange(Z), np.arange(Z), indexing="ij")
+            rows += list(t * Z + rr.ravel()); cols += list(S(t - 1, cc.ravel())); vals += list(-np.repeat(sh, Z))
+            for dly in range(1, t + 1):
+                m2 = self.ad == dly
+                if m2.any():
+                    rows += list(t * Z + self.aj[m2]); cols += list(X(t - dly, ar[m2])); vals += [-1.0] * int(m2.sum())
+        A_eq = coo_matrix((vals, (rows, cols)), shape=(H * Z, nx + H * Z)).tocsr()
+
+        rows, cols, vals = [], [], []
+        m = self.ad == 0
+        for t in range(H):
+            rows += list(t * Z + np.arange(Z)); cols += list(S(t, np.arange(Z))); vals += [1.0] * Z
+            rows += list(t * Z + self.aj[m]); cols += list(X(t, ar[m])); vals += [-1.0] * int(m.sum())
+        A_ub = coo_matrix((vals, (rows, cols)), shape=(H * Z, nx + H * Z)).tocsr()
+        c = np.concatenate([np.tile(self.ac, H), -np.tile(self.p, H)])
+        lo = np.zeros(nx + H * Z); hi = np.concatenate([np.full(nx, np.inf), D.ravel()])
+        if fixed0 is not None:
+            v = fixed0[self.ai, self.aj]
+            lo[:nA] = v; hi[:nA] = v
+        res = linprog(c, A_ub=A_ub, b_ub=np.zeros(H * Z), A_eq=A_eq, b_eq=b_eq,
+                      bounds=np.stack([lo, hi], 1), method="highs")
+        if res.status != 0:
+            raise RuntimeError(f"look-ahead LP failed: {res.message}")
+        cost = float(res.fun + (self.p * D).sum())
+        return res.x, cost
+
+    def _key(self, *arrs) -> str:
+        h = hashlib.md5()
+        for a in arrs:
+            h.update(b"|" if a is None else np.ascontiguousarray(a, dtype=float).tobytes())
+        return h.hexdigest()
+
+    def solve(self, n0, D, t0: pd.Timestamp) -> Tuple[np.ndarray, float]:
+        n0 = np.rint(np.asarray(n0, dtype=float)); D = np.rint(np.asarray(D, dtype=float))
+        k = self._key(n0, D, np.array([t0.value]))
+        if k not in self._cache:
+            x, cost = self._lp(n0, D, t0, None)
+            plan = np.zeros((self.Z, self.Z)); plan[self.ai, self.aj] = x[:self.nA]
+            self._cache[k] = (self._round(plan, n0), cost)
+        return self._cache[k]
+
+    def evaluate(self, plan0: np.ndarray, D, t0: pd.Timestamp, n0) -> float:
+        n0 = np.rint(np.asarray(n0, dtype=float)); D = np.rint(np.asarray(D, dtype=float))
+        k = self._key(n0, D, np.array([t0.value]), plan0)
+        if k not in self._cache:
+            self._cache[k] = (plan0, self._lp(n0, D, t0, plan0)[1])
+        return self._cache[k][1]
+
+    @staticmethod
+    def _round(plan: np.ndarray, n0: np.ndarray) -> np.ndarray:
+        x = np.rint(plan)
+        for i in range(len(n0)):
+            diff = n0[i] - x[i].sum()
+            x[i, i] += diff
+            while x[i, i] < 0:
+                j = int(np.argmax(np.where(np.arange(len(n0)) == i, -1, x[i])))
+                take = min(x[i, j], -x[i, i]); x[i, j] -= take; x[i, i] += take
+        return x
+
+    @staticmethod
+    def plan_divergence(x_a: np.ndarray, x_b: np.ndarray) -> float:
+        tot = x_a.sum()
+        return 0.0 if tot == 0 else float(np.abs(x_a - x_b).sum() / (2 * tot))
+
+
+class IngestorLink:
+
+    def __init__(self, ingestor):
+        self.ing = ingestor
+        self.outbox: List[Signal] = []
+
+    def beliefs(self, now: pd.Timestamp) -> Dict[str, Belief]:
+        if hasattr(self.ing, "get_beliefs"):
+            return dict(self.ing.get_beliefs(now))
+        b = self.ing.get_belief(now)
+        empty = b.exists <= 0 and not any(b.dist(a) for a in ATTRS)
+        return {} if empty else {b.event_key: b}
+
+    def send(self, signals: List[Signal], now: pd.Timestamp) -> Dict[str, Belief]:
+        if not signals:
+            return self.beliefs(now)
+        if hasattr(self.ing, "handle_signals"):
+            out = self.ing.handle_signals(signals, now)
+            return dict(out) if out is not None else self.beliefs(now)
+        for s in signals:
+            if s.kind == "verify":
+                try:
+                    self.ing.verify(s.attr, now, event_id=s.event_id)
+                except TypeError:
+                    self.ing.verify(s.attr, now)
+            else:
+                self.outbox.append(s)
+        return self.beliefs(now)
+
+
+class FixedBeliefs:
+
+    def __init__(self, beliefs: Dict[str, Belief], truth: Optional[Dict[str, Event]] = None):
+        self.b, self.truth, self.received = {k: copy.deepcopy(v) for k, v in beliefs.items()}, truth or {}, []
+
+    def get_beliefs(self, now):
+        return self.b
+
+    def handle_signals(self, signals, now):
+        self.received += signals
+        for s in signals:
+            ev = self.truth.get(s.event_id)
+            if s.kind == "verify" and ev is not None and s.event_id in self.b:
+                setattr(self.b[s.event_id], s.attr, {ev.values()[s.attr]: 1.0})
+        return self.b
+
+
+class CurrentDemandSimulator(FleetSimulator):
+
+    def __init__(self, *args, extra_events: Optional[List[Event]] = None, **kw):
+        self.extra_events = list(extra_events or [])
+        super().__init__(*args, **kw)
+
+    def true_demand(self, t: pd.Timestamp) -> np.ndarray:
+        d = super().true_demand(t)
+        for ev in self.extra_events:
+            d = d + np.rint(self.dm.event_effect(ev.values(), t))
+        return d
+
+    def reset(self) -> SimState:
+        st = super().reset()
+        prev = self.sc.start - STEP
+        st.observed_demand, st.observed_time = self.true_demand(prev), prev
+        return st
+
+    def step(self, plan):
+        t = self.state.time
+        st, info = super().step(plan)
+        if st is not None:
+            st.observed_demand, st.observed_time = info["demand"].copy(), t
+        return st, info
+
+
+class FleetController:
+    def __init__(self, zones: Zones, cost_model: CostModel, demand_model=None, config: ControllerConfig = None):
+        self.zones, self.cm = zones, cost_model
+        self.cfg = config or ControllerConfig()
+        assert self.cfg.policy in POLICIES, self.cfg.policy
+        model = demand_model if demand_model is not None else load_demand_predictor(self.cfg.model_dir)
+        self.fc = DemandForecaster(zones, model, self.cfg.quantile, self.cfg.event_duration_h,
+                                   self.cfg.blend_rho, self.cfg.blend_alpha)
+        self.opt = LookaheadOptimizer(cost_model, self.cfg.H, self.cfg.max_move_min, self.cfg.dropoff_month)
+        self.used = 0
+        self.status: Dict[str, str] = {}
+        self.drop_reason: Dict[str, str] = {}
+        self._sent: Dict[Tuple, int] = {}
+        self._rr = 0
+
+
+    @staticmethod
+    def as_dict(beliefs: Union[Belief, Dict[str, Belief], None]) -> Dict[str, Belief]:
+        if beliefs is None:
+            return {}
+        return {beliefs.event_key: beliefs} if isinstance(beliefs, Belief) else dict(beliefs)
+
+    def fill_missing(self, b: Belief, now: pd.Timestamp) -> Tuple[Belief, List[str]]:
+        missing = [a for a in ATTRS if not b.dist(a)]
+        if not missing:
+            return b, []
+        b = copy.deepcopy(b)
+        base = pd.Timestamp(now).floor(f"{SLOT_MIN}min")
+        if "end_time" in missing:
+            vals = [base + pd.Timedelta(minutes=m) for m in self.cfg.prior_minutes_to_end]
+            b.end_time = {v: 1.0 / len(vals) for v in vals}
+        if "magnitude" in missing:
+            b.magnitude = {v: 1.0 / len(self.cfg.prior_magnitude) for v in self.cfg.prior_magnitude}
+        return b, missing
+
+
+    def demand(self, events: EventsArg, state) -> np.ndarray:
+        return self.fc.horizon(events, state.time, self.cfg.H)
+
+    def plan(self, events: EventsArg, state) -> Tuple[np.ndarray, float, np.ndarray]:
+        D = self.demand(events, state)
+        x, cost = self.opt.solve(state.fleet, D, state.time)
+        return x, cost, D
+
+    def regret(self, base_plan, D_alt, state) -> float:
+        best = self.opt.solve(state.fleet, D_alt, state.time)[1]
+        return max(0.0, self.opt.evaluate(base_plan, D_alt, state.time, state.fleet) - best)
+
+    def what_if(self, eid: str, b: Belief, planned: Dict[str, Tuple[dict, float]], base_plan, D_base, state):
+        others = [v for k, v in planned.items() if k != eid]
+        vals, ex = planned[eid]
+        out = {"facts": {}, "exists": 0.0, "ignore": 0.0, "relevant": False}
+        D_with = self.demand(others + [(vals, 1.0)], state)
+        D_without = self.demand(others, state)
+        if np.allclose(np.rint(D_with), np.rint(D_without)):
+            return out
+        out["relevant"] = True
+        out["exists"] = ex * self.regret(base_plan, D_with, state) + (1 - ex) * self.regret(base_plan, D_without, state)
+        plan_without = self.opt.solve(state.fleet, D_without, state.time)[0]
+        out["ignore"] = ex * self.regret(plan_without, D_with, state)
+        for a in ATTRS:
+            cands = b.topk(a, self.cfg.K)
+            if len(cands) < 2:
+                out["facts"][a] = 0.0
+                continue
+            probs = np.array([p for _, p in cands]); probs /= probs.sum()
+            R = 0.0
+            for (v, _), p in zip(cands, probs):
+                D_v = self.demand(others + [({**vals, a: v}, ex)], state)
+                if not np.allclose(np.rint(D_v), np.rint(D_base)):
+                    R += p * self.regret(base_plan, D_v, state)
+            out["facts"][a] = float(R)
+        return out
+
+    def _once(self, kind, eid, attr, step, every=None) -> bool:
+        last = self._sent.get((kind, eid, attr))
+        if last is not None and (every is None or step - last < every):
+            return False
+        self._sent[(kind, eid, attr)] = step
+        return True
+
+
+    def step(self, state, beliefs) -> Tuple[np.ndarray, List[Signal], ControllerLog]:
+        cfg, now = self.cfg, state.time
+        bel = self.as_dict(beliefs)
+        filled, missing, planned, pending_over = {}, {}, {}, []
+        for eid, b in bel.items():
+            fb, miss = self.fill_missing(b, now)
+            filled[eid], missing[eid] = fb, miss
+            st = self.status.get(eid, "active")
+            if "location" in miss:
+                self.status[eid] = "unplaceable"
+                continue
+            if st == "unplaceable":
+                self.status[eid] = st = "active"
+            if st == "dropped" and self.drop_reason.get(eid) == "unlikely" and fb.exists >= cfg.accept_exists:
+                self.status[eid] = st = "active"
+            end = fb.map_value("end_time")
+            if st != "dropped" and end is not None and now > pd.Timestamp(end) + pd.Timedelta(hours=1):
+                self.status[eid] = st = "dropped"
+                self.drop_reason[eid] = "over"
+                if cfg.policy == "decision_aware":
+                    pending_over.append(eid)
+            if st != "dropped":
+                planned[eid] = (fb.map_values(), fb.exists)
+        events = list(planned.values())
+        self.fc.observe(state, events)
+        base_plan, cost, D = self.plan(events, state)
+
+        signals: List[Signal] = []
+        info = {eid: {"values": filled[eid].map_values(), "exists": filled[eid].exists, "missing": missing[eid],
+                      "status": self.status.get(eid, "active"), "stake": {}} for eid in bel}
+        if cfg.policy == "decision_aware":
+            signals += [Signal("drop", eid, time=now, reason="event is over") for eid in pending_over]
+            stakes = {eid: self.what_if(eid, filled[eid], planned, base_plan, D, state) for eid in planned}
+            for eid, s in stakes.items():
+                info[eid]["stake"] = {"facts": s["facts"], "exists": s["exists"], "ignore": s["ignore"], "relevant": s["relevant"]}
+            signals += self._status_signals(filled, planned, stakes, state, missing)
+            live = {eid: v for eid, v in planned.items() if self.status.get(eid) != "dropped"}
+            signals += self._verify_signals(filled, live, stakes, state)
+            for eid, miss in missing.items():
+                if self.status.get(eid) == "dropped":
+                    continue
+                for a in miss:
+                    if self._once("request_missing", eid, a, state.step, cfg.resend_every):
+                        signals.append(Signal("request_missing", eid, a, time=now,
+                                              reason="cannot place the event" if a == "location" else "hedged with likely values"))
+        elif cfg.policy != "none":
+            signals += self._verify_signals(filled, planned, {}, state)
+        for eid in info:
+            info[eid]["status"] = self.status.get(eid, "active")
+        log = ControllerLog(state.step, now, info, signals, cost, D[0])
+        return base_plan, signals, log
+
+    def _verify_signals(self, filled, planned, stakes, state) -> List[Signal]:
+        cfg = self.cfg
+        budget = cfg.budget_per_step
+        if cfg.budget_total is not None:
+            budget = min(budget, cfg.budget_total - self.used)
+        cands = [(eid, a) for eid in planned for a in ATTRS if len(filled[eid].dist(a)) > 1]
+        if budget <= 0 or not cands:
+            return []
+        if cfg.policy == "generic":
+            cands.sort(key=lambda ea: (ea[0], ATTRS.index(ea[1])))
+            picks = [cands[(self._rr + k) % len(cands)] for k in range(min(budget, len(cands)))]
+            self._rr += len(picks)
+        elif cfg.policy == "confidence":
+            picks = sorted(cands, key=lambda ea: -filled[ea[0]].entropy(ea[1]))[:budget]
+        else:
+            scored = [(stakes[eid]["facts"].get(a, 0.0) / cfg.verify_cost.get(a, 1.0), eid, a) for eid, a in cands]
+            picks = [(eid, a) for r, eid, a in sorted(scored, reverse=True) if r > cfg.tau_verify][:budget]
+        self.used += len(picks)
+        return [Signal("verify", eid, a, filled[eid].map_value(a),
+                       stakes.get(eid, {}).get("facts", {}).get(a, 0.0), time=state.time) for eid, a in picks]
+
+    def _status_signals(self, filled, planned, stakes, state, missing=None) -> List[Signal]:
+        cfg, out, now = self.cfg, [], state.time
+        missing = missing or {}
+        ranked = sorted(((max([s["exists"]] + list(s["facts"].values())), eid) for eid, s in stakes.items()
+                         if s["relevant"]), reverse=True)
+        prio = 0
+        for stake, eid in ranked:
+            s, b = stakes[eid], filled[eid]
+            if b.exists < cfg.drop_exists and s["ignore"] < cfg.tau_drop:
+                self.status[eid], self.drop_reason[eid] = "dropped", "unlikely"
+                out.append(Signal("drop", eid, stake=s["ignore"], time=now,
+                                  reason=f"P(exists) {b.exists:.2f}, ignoring it costs ${s['ignore']:,.0f}"))
+                continue
+            focused = self.status.get(eid) == "focus"
+            if stake >= cfg.tau_focus or (focused and stake >= cfg.tau_focus / 2):
+                prio += 1
+                if not focused:
+                    out.append(Signal("focus", eid, stake=stake, priority=prio, time=now))
+                self.status[eid] = "focus"
+            elif (b.exists >= cfg.accept_exists and not missing.get(eid)
+                  and all(v <= cfg.tau_verify for v in s["facts"].values())
+                  and pd.Timestamp(b.map_value("end_time")) <= now + STEP * cfg.H):
+                if self.status.get(eid) != "accepted":
+                    out.append(Signal("accept", eid, stake=stake, time=now, reason="confidence good enough for the plan"))
+                self.status[eid] = "accepted"
+            elif focused:
+                self.status[eid] = "active"
+        return out
+
+    def run_step(self, state, link: IngestorLink) -> Tuple[np.ndarray, List[Signal], ControllerLog]:
+        beliefs = link.beliefs(state.time)
+        plan, signals, log = self.step(state, beliefs)
+        if signals:
+            new = link.send(signals, state.time)
+            if any(s.kind == "verify" for s in signals):
+                used, cfg_pol = self.used, self.cfg.policy
+                self.cfg.policy = "none"
+                plan, _, log2 = self.step(state, new)
+                self.cfg.policy, self.used = cfg_pol, used
+                log.predicted_cost, log.predicted_demand = log2.predicted_cost, log2.predicted_demand
+        return plan, signals, log
+
+
+if __name__ == "__main__":
+    import argparse, time
+    from demand_predictor import DemandPredictor as WorldModel
+    from fleet_simulator import Scenario
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-dir", default=DEFAULT_MODEL_DIR)
+    ap.add_argument("--fit-blend", action="store_true", help="fit rho on March and print forecast errors")
+    args = ap.parse_args()
+    zones = Zones(); cm = CostModel.from_processed()
+    xgb_model = load_demand_predictor(args.model_dir)
+    if args.fit_blend:
+        f = fit_blend(DemandForecaster(zones, xgb_model))
+        print(f"rho = {f['rho']:.3f}; MAE model {f['mae_model']:.2f} | blend {f['mae_blend']:.2f} | persistence {f['mae_persistence']:.2f}")
+        raise SystemExit
+    world = WorldModel(zones)
+    big = Event("msg", "basketball game", 186, pd.Timestamp("2026-03-10 19:30"), 15000)
+    small = Event("small", "concert", 161, pd.Timestamp("2026-03-10 17:00"), 3000)
+    sc = Scenario("two-events", pd.Timestamp("2026-03-10 16:00"), pd.Timestamp("2026-03-10 21:00"), big)
+    beliefs = {
+        "msg": Belief("msg", {186: 0.6, 100: 0.4}, {big.end_time: 0.7, big.end_time + pd.Timedelta(minutes=30): 0.3},
+                      {15000: 0.6, 10000: 0.4}, exists=0.9),
+        "small": Belief("small", {161: 0.9, 162: 0.1}, {small.end_time: 1.0}, {3000: 1.0}, exists=0.9),
+        "rumor": Belief("rumor", {230: 1.0}, {}, {}, exists=0.1),
+    }
+    reader = FixedBeliefs(beliefs, truth={"msg": big, "small": small})
+    sim = CurrentDemandSimulator(zones, cm, world, sc, extra_events=[small]); st = sim.reset()
+    ctrl = FleetController(zones, cm, xgb_model, ControllerConfig(budget_total=3))
+    link = IngestorLink(reader); t0 = time.perf_counter()
+    while st is not None:
+        plan, sigs, log = ctrl.run_step(st, link)
+        for s in sigs:
+            print(f"{st.time:%H:%M}  {s}")
+        st, _ = sim.step(plan)
+    print(f"evening cost ${sim.cumulative_cost:,.0f}, unserved {sim.cum_unmet}, {time.perf_counter()-t0:.0f}s; "
+          f"final status {ctrl.status}")
