@@ -5,7 +5,7 @@
     "Event Feeds",
     "Official Feeds"
   ],
-  "output_rate": 3.00,
+  "output_rate": 120.0,
   "error_distribution": {
     "value_errors": {
       "single_wrong": 5.0,

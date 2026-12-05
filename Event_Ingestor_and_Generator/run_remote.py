@@ -12,6 +12,7 @@ import argparse
 import ast
 import json
 import re
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -29,7 +30,7 @@ DEFAULT_INGESTOR_CONFIG = "file_event_ingestor_config.json"
 class ColabHTTPBackend:
     """HTTP client that auto-discovers the active model on any OpenAI-compatible or Ollama endpoint."""
 
-    def __init__(self, base_url: str, model: Optional[str] = None, timeout: float = 90.0):
+    def __init__(self, base_url: str, model: Optional[str] = None, timeout: float = 30.0):
         raw_url = base_url.strip().rstrip("/")
         if raw_url.endswith("/chat/completions"):
             raw_url = raw_url[: -len("/chat/completions")]
@@ -37,6 +38,7 @@ class ColabHTTPBackend:
             raw_url = raw_url[: -len("/v1")]
         self.base_url = raw_url.rstrip("/")
         self.timeout = timeout
+        self._count_lock = threading.Lock()
         self.call_count = 0
         self.success_count = 0
         self.error_count = 0
@@ -101,7 +103,8 @@ class ColabHTTPBackend:
         return self.model
 
     def _generate_text(self, system: str, user: str, max_tokens: int = 160) -> str:
-        self.call_count += 1
+        with self._count_lock:
+            self.call_count += 1
         model_name = self._ensure_model()
 
         for attempt in range(2):
@@ -315,6 +318,8 @@ def run(llm_url: Optional[str] = None) -> Dict[str, Any]:
         max_concurrent_events=int(run_cfg.get("max_concurrent_events", 2500)),
         realtime=realtime,
         messages_per_minute=max(0.1, output_rate * 60.0),
+        generator_workers=int(run_cfg.get("generator_workers", 64)),
+        llm_concurrency=int(run_cfg.get("llm_concurrency", 8)),
     )
     gen = EventStreamGenerator(zones=zones, config=gen_cfg, seed=seed, backend=backend, db_path=truth_db_path)
     ingestor = EventIngestor(zones=zones, config=ing_cfg, llm=backend, config_path=None)
@@ -325,6 +330,7 @@ def run(llm_url: Optional[str] = None) -> Dict[str, Any]:
         "messages_per_minute": max(0.1, output_rate * 60.0),
         "target_concurrent_events": gen_cfg.target_concurrent_events,
         "llm_usage_scale": cfg_gen_llm_scale,
+        "generator_workers": gen_cfg.generator_workers,
     }
     if "source_types" in run_cfg:
         gen_state["source_types"] = run_cfg["source_types"]
@@ -372,8 +378,7 @@ def run(llm_url: Optional[str] = None) -> Dict[str, Any]:
     try:
         for item in _iter_stream(gen, gen_state, runtime_limit, output_rate, realtime):
             total_generated += 1
-            dbg_flag = (item.get("debug") or {}).get("is_llm_generated")
-            if dbg_flag == 1 or getattr(gen, "_last_render_used_llm", 0) == 1:
+            if (item.get("debug") or {}).get("is_llm_generated") == 1:
                 generator_llm_used += 1
 
             batch.append(item)

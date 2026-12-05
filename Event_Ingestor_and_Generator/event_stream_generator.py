@@ -25,10 +25,12 @@ import json
 import math
 import re
 import sqlite3
+import threading
 import time
 import uuid
 import zlib
-from dataclasses import dataclass, field, replace
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
+from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Sequence, Set, Tuple
 
@@ -36,6 +38,8 @@ import numpy as np
 import pandas as pd
 
 from contracts import ATTRS, SLOT_MIN, Event, Report, Zones, fmt_time, mag_bin
+
+DEFAULT_GENERATOR_CONFIG_PATH = "config.txt"
 
 ERROR_SIZES = {
     "location":  {"small": 0.5, "medium": 1.0, "large": 2.0},    # miles from the true zone
@@ -87,6 +91,13 @@ EVENT_RETENTION_MIN: Dict[str, int] = {
     "public rally": 45,
 }
 DEFAULT_EVENT_RETENTION_MIN = 45
+
+
+def _validate_positive_rate(rate: Any, name: str = "messages_per_minute") -> float:
+    val = float(rate)
+    if not math.isfinite(val) or val <= 0.0:
+        raise ValueError(f"{name} must be a positive finite number, got {rate!r}")
+    return val
 
 
 def get_event_retention_min(event_type: str, impact: str = "moderate") -> int:
@@ -1169,8 +1180,31 @@ class GeneratorConfig:
     max_concurrent_events: int = 2500         # upper bound for rolling storyline events
     llm_new_event_prob: float = 0.35
     realtime: bool = True                     # True: 1 real minute = 1 simulation minute
-    messages_per_minute: float = 60.0         # target throughput when generating in real time (1 min of msgs in 1 min)
+    messages_per_minute: float = 120.0        # target throughput when generating in real time (any positive number)
     storyline_step_min: int = 1               # fallback step when realtime=False and current_time is omitted
+    generator_workers: int = 64               # worker threads used in real-time mode when an LLM backend is attached
+    llm_concurrency: int = 8                  # max simultaneous LLM calls (match OLLAMA_NUM_PARALLEL); extra items use templates
+
+    def __post_init__(self) -> None:
+        self.messages_per_minute = _validate_positive_rate(self.messages_per_minute, "messages_per_minute")
+
+    @classmethod
+    def from_file(cls, path: str | Path = DEFAULT_GENERATOR_CONFIG_PATH) -> "GeneratorConfig":
+        p = Path(path)
+        if not p.exists():
+            raise FileNotFoundError(f"Generator configuration file not found: {p}")
+        raw = p.read_text(encoding="utf-8").strip()
+        if not raw:
+            return cls()
+        data = json.loads(raw)
+        if not isinstance(data, dict):
+            raise ValueError(f"Top-level config in {p} must be a JSON object.")
+        valid_keys = {f.name for f in fields(cls)}
+        kwargs: Dict[str, Any] = {k: v for k, v in data.items() if k in valid_keys}
+        rate_val = data.get("messages_per_minute", data.get("output_rate"))
+        if rate_val is not None:
+            kwargs["messages_per_minute"] = _validate_positive_rate(rate_val, "output_rate")
+        return cls(**kwargs)
 
 
 class EventStreamGenerator:
@@ -1181,9 +1215,15 @@ class EventStreamGenerator:
         seed: int = 0,
         backend=None,
         db_path: Optional[str | Path] = None,
+        config_path: Optional[str | Path] = DEFAULT_GENERATOR_CONFIG_PATH,
     ):
         self.zones = zones
-        self.cfg = config or GeneratorConfig()
+        if config is not None:
+            self.cfg = config
+        elif config_path is not None and Path(config_path).exists():
+            self.cfg = GeneratorConfig.from_file(config_path)
+        else:
+            self.cfg = GeneratorConfig()
         self.backend = backend
         self.bank: Dict[str, List[str]] = {}
         self.reseed(seed)
@@ -1212,6 +1252,10 @@ class EventStreamGenerator:
         self._last_prune_sim: Optional[pd.Timestamp] = None
         self._event_categories: Dict[str, str] = {}
         self._last_render_used_llm: int = 0
+        # Concurrency: one lock protects all generator/DB state; it is released only while waiting on the LLM.
+        self._gen_lock = threading.Lock()
+        self._tls = threading.local()
+        self._llm_slots = threading.BoundedSemaphore(max(1, int(self.cfg.llm_concurrency)))
 
     def reseed(self, seed: int) -> None:
         self.seed = int(seed)
@@ -1547,8 +1591,6 @@ class EventStreamGenerator:
 
             if self.db.find_exact_event(event_type, loc, t_start, t_end) is not None:
                 continue
-            # Allow multiple distinct events in the same broad zone if > 100 events exist,
-            # while still blocking identical event_type + zone + time overlaps.
             if self.db.count_events() < len(all_zone_ids) and self.db.has_conflict(loc, t_start, t_end):
                 continue
 
@@ -1607,7 +1649,6 @@ class EventStreamGenerator:
         target = max(1, int(target_concurrent if target_concurrent is not None else self.cfg.target_concurrent_events))
         target = min(target, max(1, int(self.cfg.max_concurrent_events)))
 
-        # Spawn in bounded increments per tick so startup with thousands of events stays responsive
         spawn_budget = min(target - len(active), 100)
         while len(active) < target and spawn_budget > 0:
             created = self.invent_baseline_event(now=now, rng=rng, use_llm=use_llm)
@@ -1645,6 +1686,28 @@ class EventStreamGenerator:
         v = self.zones.zone_venue.get(int(zone_id))
         return v if v else f"the {self.zones.names[int(zone_id)]} area"
 
+    def _without_lock(self, fn):
+        """Run a slow call (LLM HTTP request) with the generator lock released, if this thread holds it."""
+        held = getattr(self._tls, "held", False)
+        if held:
+            self._tls.held = False
+            self._gen_lock.release()
+        try:
+            return fn()
+        finally:
+            if held:
+                self._gen_lock.acquire()
+                self._tls.held = True
+
+    def _generate_item_locked(self, state: Dict[str, Any]) -> Dict[str, Any]:
+        """Thread-safe generate_item(): serialises state/DB access but lets LLM calls overlap."""
+        with self._gen_lock:
+            self._tls.held = True
+            try:
+                return self.generate_item(state).to_dict()
+            finally:
+                self._tls.held = False
+
     def render(self, event: Event, source_type: str, require: Optional[Set[str]] = None, rng=None,
                error: str = "", use_llm: Optional[bool] = None, storyline_phase: Optional[str] = None) -> Tuple[str, frozenset]:
         rng = rng or self.rng
@@ -1653,21 +1716,29 @@ class EventStreamGenerator:
         phase_options = [(t, m) for t, m in phase_pool if not require or require <= m]
         options = phase_options if phase_options else [(t, m) for t, m in TEMPLATES[source_type] if not require or require <= m]
         tpl, mention = options[int(rng.integers(len(options)))]
-        fields = dict(venue=self._venue_text(event.location), type=event.event_type,
-                      time=fmt_time(event.end_time), mag=f"{event.magnitude:,}")
+        fields_dict = dict(venue=self._venue_text(event.location), type=event.event_type,
+                           time=fmt_time(event.end_time), mag=f"{event.magnitude:,}")
         allow_llm = self.backend is not None and (True if use_llm is None else bool(use_llm))
-        if allow_llm:
+        # Only use the LLM if a slot is free; otherwise fall through to the template so the stream
+        # never stalls waiting on the model (keeps the configured output rate).
+        if allow_llm and self._llm_slots.acquire(blocking=False):
             try:
                 kw = {"error": error} if (error and self._llm_takes_error) else {}
-                text = self.backend.write_report(event.describe(self.zones), source_type, set(mention), fields, **kw)
-                self._last_render_used_llm = 1
-                return text, mention
+                desc = event.describe(self.zones)
+                text = self._without_lock(
+                    lambda: self.backend.write_report(desc, source_type, set(mention), fields_dict, **kw))
+                if text and str(text).strip():
+                    self._last_render_used_llm = 1
+                    return str(text).strip(), mention
+                self._last_render_used_llm = 0
             except Exception:
                 self._last_render_used_llm = 0
+            finally:
+                self._llm_slots.release()
         variants = self.bank.get(tpl)
         if variants:
             tpl = variants[int(rng.integers(len(variants)))]
-        text = tpl.format(**fields)
+        text = tpl.format(**fields_dict)
         return text, mention
 
     def _source(self, source_type: str, rng=None) -> str:
@@ -2238,23 +2309,30 @@ class EventStreamGenerator:
         duration_minutes: Optional[float] = None,
         messages_per_minute: Optional[float] = None,
         max_items: Optional[int] = None,
+        workers: Optional[int] = None,
     ) -> Iterator[Dict[str, Any]]:
         """Yield messages paced in real time so 1 minute's worth of messages is generated in 1 real minute,
         and 1 real minute corresponds to 1 simulation minute."""
         base_state = dict(config_state or {})
         base_state["realtime"] = True
-        rate_per_min = float(
+        raw_rate = (
             messages_per_minute
             if messages_per_minute is not None
-            else base_state.get("messages_per_minute", self.cfg.messages_per_minute)
+            else base_state.get("messages_per_minute", base_state.get("output_rate", self.cfg.messages_per_minute))
         )
-        rate_per_min = max(0.1, rate_per_min)
+        rate_per_min = _validate_positive_rate(raw_rate, "messages_per_minute")
         interval_sec = 60.0 / rate_per_min
 
         self.reset_realtime_clock(base_state.get("current_time"))
         wall_start = self._wall_anchor
         assert wall_start is not None
         duration_sec = float(duration_minutes) * 60.0 if duration_minutes is not None else None
+
+        n_workers = int(workers if workers is not None else base_state.get("generator_workers", self.cfg.generator_workers))
+        if self.backend is not None and n_workers > 1:
+            yield from self._generate_realtime_pooled(
+                base_state, interval_sec, duration_sec, max_items, n_workers)
+            return
 
         emitted = 0
         while True:
@@ -2276,6 +2354,54 @@ class EventStreamGenerator:
             state["current_time"] = self.sim_now()
             yield self.generate_item(state).to_dict()
             emitted += 1
+
+    def _generate_realtime_pooled(self, base_state, interval_sec, duration_sec, max_items, n_workers):
+        """Real-time loop that keeps many items in flight so slow LLM calls do not cap the output rate."""
+        wall_start = self._wall_anchor
+        max_inflight = max(n_workers * 4, 16)
+        submitted = emitted = n_fail = 0
+        pending = set()
+        pool = ThreadPoolExecutor(max_workers=n_workers, thread_name_prefix="gen")
+        try:
+            while True:
+                now_wall = time.monotonic()
+                out_of_time = duration_sec is not None and (now_wall - wall_start) >= duration_sec
+                out_of_items = max_items is not None and submitted >= max_items
+                done_submitting = out_of_time or out_of_items
+
+                # submit every item that is due on the schedule (catches up after stalls, bounded by max_inflight)
+                while (not done_submitting and len(pending) < max_inflight
+                       and wall_start + submitted * interval_sec <= now_wall):
+                    state = dict(base_state)
+                    state["current_time"] = self.sim_now()
+                    pending.add(pool.submit(self._generate_item_locked, state))
+                    submitted += 1
+                    out_of_items = max_items is not None and submitted >= max_items
+                    done_submitting = out_of_items
+
+                if not pending:
+                    if done_submitting:
+                        break
+                    time.sleep(max(0.0, min(0.05, wall_start + submitted * interval_sec - time.monotonic())))
+                    continue
+
+                next_due = wall_start + submitted * interval_sec - time.monotonic()
+                timeout = 0.05 if done_submitting or len(pending) >= max_inflight else max(0.0, min(0.05, next_due))
+                done, pending = wait(pending, timeout=timeout, return_when=FIRST_COMPLETED)
+                for fut in done:
+                    try:
+                        item = fut.result()
+                    except Exception as exc:
+                        n_fail += 1
+                        if n_fail <= 3:
+                            print(f"[generator] item failed: {exc!r}", flush=True)
+                        continue
+                    emitted += 1
+                    yield item
+        finally:
+            for fut in pending:
+                fut.cancel()
+            pool.shutdown(wait=False)
 
     # ------------------------------------------------------------ batch API
     def generate_stream(self, true_event: Event, start: pd.Timestamp, end: pd.Timestamp, error_spec=None,
@@ -2358,10 +2484,11 @@ def G(true_event: Event, error_spec, seed: int, zones: Zones, start: pd.Timestam
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Event Stream Generator & Storyline Database Query Tool")
+    parser.add_argument("--config", default=DEFAULT_GENERATOR_CONFIG_PATH, help="Path to generator config file")
     parser.add_argument("--db-path", default="event_truth.db", help="Path to storyline SQLite database")
     parser.add_argument("--query-db", action="store_true", help="Search the storyline database and exit")
     parser.add_argument("--realtime-min", type=float, default=None, help="Run real-time stream for N minutes")
-    parser.add_argument("--rate-per-min", type=float, default=60.0, help="Messages per real-life minute")
+    parser.add_argument("--rate-per-min", type=float, default=None, help="Override messages per real-life minute (> 0)")
     parser.add_argument("--concurrent-events", type=int, default=25, help="Target concurrent events in storyline")
     parser.add_argument("--event-id", default=None)
     parser.add_argument("--event-type", default=None)
@@ -2397,23 +2524,35 @@ if __name__ == "__main__":
         _sys.exit(0)
 
     zones = Zones()
-    cfg = GeneratorConfig(
-        target_concurrent_events=args.concurrent_events,
-        messages_per_minute=args.rate_per_min,
-        realtime=True,
-    )
-    gen = EventStreamGenerator(zones, config=cfg, seed=1, db_path=args.db_path)
+    cfg_path = Path(args.config)
+    cfg = GeneratorConfig.from_file(cfg_path) if cfg_path.exists() else GeneratorConfig()
+    cfg.target_concurrent_events = args.concurrent_events
+    cfg.realtime = True
+    if args.rate_per_min is not None:
+        cfg.messages_per_minute = _validate_positive_rate(args.rate_per_min, "--rate-per-min")
 
+    gen = EventStreamGenerator(zones, config=cfg, seed=1, db_path=args.db_path, config_path=cfg_path)
+
+    file_state = json.loads(cfg_path.read_text(encoding="utf-8")) if cfg_path.exists() else {}
     config_state = {
-        "debug": True,
-        "error_distribution": {
-            "random_errors": {"single_wrong": 20.0, "stale": 10.0},
-            "adversarial_errors": {"spam": 10.0},
-        },
+        "source_types": file_state.get("source_types", ["News", "Social Media", "Event Feeds", "Official Feeds"]),
+        "debug": file_state.get("debug", True),
+        "llm_usage_scale": file_state.get("llm_usage_scale", 0.0),
+        "error_distribution": file_state.get(
+            "error_distribution",
+            {
+                "random_errors": {"single_wrong": 20.0, "stale": 10.0},
+                "adversarial_errors": {"spam": 10.0},
+            },
+        ),
     }
 
     if args.realtime_min is not None:
-        for msg in gen.generate_realtime(config_state, duration_minutes=args.realtime_min, messages_per_minute=args.rate_per_min):
+        for msg in gen.generate_realtime(
+            config_state,
+            duration_minutes=args.realtime_min,
+            messages_per_minute=args.rate_per_min,
+        ):
             print(json.dumps(msg, default=str), flush=True)
     else:
         raw_stream = [gen.generate_item(config_state).to_dict() for _ in range(8)]
