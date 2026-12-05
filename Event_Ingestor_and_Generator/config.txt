@@ -5,7 +5,7 @@
     "Event Feeds",
     "Official Feeds"
   ],
-  "output_rate": 5.0,
+  "output_rate": 3.00,
   "error_distribution": {
     "value_errors": {
       "single_wrong": 5.0,
@@ -23,7 +23,7 @@
       "malicious_bot_bursts": 1.5
     }
   },
-  "runtime_limit": 5.0,
-  "llm_usage_scale": 0.25,
+  "runtime_limit": 3600.0,
+  "llm_usage_scale": 1.0,
   "debug": true
 }
