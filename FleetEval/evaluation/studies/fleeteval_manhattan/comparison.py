@@ -55,7 +55,7 @@ def load_run(path):
         raise FileNotFoundError(f"No vehicle statistics in {path}")
     vehicles = pd.concat([pd.read_csv(file) for file in stats], ignore_index=True)
     repo = vehicles.status.eq("reposition")
-    move_files = sorted(path.glob("4-*_greedy_moves.csv"))
+    move_files = sorted([*path.glob("4-*_greedy_moves.csv"), *path.glob("4-*_event_moves.csv")])
     activity = dict(vehicle_km=float(vehicles.driven_distance.sum() / 1000),
                     empty_km=float(vehicles.loc[vehicles.occupancy.eq(0), "driven_distance"].sum() / 1000),
                     reposition_km=float(vehicles.loc[repo, "driven_distance"].sum() / 1000),

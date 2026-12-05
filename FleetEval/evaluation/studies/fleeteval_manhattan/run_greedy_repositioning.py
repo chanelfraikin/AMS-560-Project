@@ -19,11 +19,21 @@ sys.path.insert(0, str(ROOT / "FleetPy"))
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repeat", action="store_true")
-    parser.add_argument("--forecaster", choices=["myopic", "DummyZoneForecast", "GaussianNoiseForecast"], default="myopic")
+    parser.add_argument("--forecaster", choices=["myopic", "DummyZoneForecast", "GaussianNoiseForecast", "XGBoostDemandForecast"], default="myopic")
     parser.add_argument("--noise-mean", type=float)
     parser.add_argument("--noise-std", type=float)
     parser.add_argument("--noise-mode", choices=["relative", "absolute"])
     parser.add_argument("--forecast-seed", type=int)
+    parser.add_argument("--forecast-quantile", choices=["lower", "median", "upper"],
+                        help="XGBoostDemandForecast only")
+    parser.add_argument("--forecast-scale", type=float, help="XGBoostDemandForecast only")
+    parser.add_argument("--model-path", help="XGBoostDemandForecast only: trained model directory")
+    parser.add_argument("--events-path", help="XGBoostDemandForecast only: event CSV")
+    parser.add_argument("--repositioning", choices=["greedy", "event_aware"], default="greedy",
+                        help="event_aware: EventAwareRepositioning (requires --forecaster XGBoostDemandForecast)")
+    parser.add_argument("--event-scenario", help="event_aware only: event scenario JSON")
+    parser.add_argument("--event-policy", choices=["none", "generic", "confidence", "decision_aware"],
+                        help="event_aware only: verification policy")
     parser.add_argument("--scenario-name", help="Save a fresh run under this name; existing results remain protected")
     parser.add_argument("--warmup-seconds", type=int, default=3600,
                         help="Exclude this duration from primary request metrics (default: 3600)")
@@ -36,12 +46,41 @@ def main():
         "op_forecast_noise_mean": args.noise_mean, "op_forecast_noise_std": args.noise_std,
         "op_forecast_noise_mode": args.noise_mode, "op_forecast_seed": args.forecast_seed,
     }.items() if value is not None}
-    if overrides and (args.forecaster != "GaussianNoiseForecast" or not args.scenario_name):
-        parser.error("Noise overrides require --forecaster GaussianNoiseForecast and a fresh --scenario-name")
+    noise_keys = {"op_forecast_noise_mean", "op_forecast_noise_std", "op_forecast_noise_mode"}
+    if set(overrides) & noise_keys and args.forecaster != "GaussianNoiseForecast":
+        parser.error("Noise overrides require --forecaster GaussianNoiseForecast")
+    xgb_overrides = {key: value for key, value in {
+        "op_forecast_quantile": args.forecast_quantile, "op_forecast_scale": args.forecast_scale,
+        "op_forecast_model_path": args.model_path and str(Path(args.model_path).resolve()),
+        "op_forecast_events_path": args.events_path and str(Path(args.events_path).resolve()),
+    }.items() if value is not None}
+    if xgb_overrides and args.forecaster != "XGBoostDemandForecast":
+        parser.error("--forecast-quantile/--forecast-scale/--model-path/--events-path require --forecaster XGBoostDemandForecast")
+    overrides.update(xgb_overrides)
+    if args.repositioning == "event_aware" and args.forecaster != "XGBoostDemandForecast":
+        parser.error("--repositioning event_aware requires --forecaster XGBoostDemandForecast")
+    event_overrides = {key: value for key, value in {
+        "op_event_scenario_path": args.event_scenario and str(Path(args.event_scenario).resolve()),
+        "op_event_policy": args.event_policy}.items() if value is not None}
+    if event_overrides and args.repositioning != "event_aware":
+        parser.error("--event-scenario/--event-policy require --repositioning event_aware")
+    overrides.update(event_overrides)
+    if overrides and not args.scenario_name:
+        parser.error("Forecast overrides require a fresh --scenario-name")
+    required = [ROOT / "FleetPy/data/networks/Manhattan_2019_corrected",
+                ROOT / "FleetPy/data/demand/Manhattan_2018/matched/Manhattan_2019_corrected/2018-11-12_sample_5_1.csv",
+                ROOT / "FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning"]
+    missing = [str(path) for path in required if not path.exists()]
+    if missing:
+        parser.error("Missing Manhattan benchmark data; install the verified Zenodo archive into FleetPy/data "
+                     "and run evaluation/scripts/prepare_manhattan_tlc_repositioning.py. Missing: " + ", ".join(missing))
     from run_scenarios import run_scenarios
     scenarios = STUDY / "scenarios"
     stem = {"myopic": "repo_greedy_tlc_15min", "DummyZoneForecast": "repo_greedy_dummy_tlc_15min",
-            "GaussianNoiseForecast": "repo_greedy_gaussian_tlc_15min"}[args.forecaster]
+            "GaussianNoiseForecast": "repo_greedy_gaussian_tlc_15min",
+            "XGBoostDemandForecast": "repo_greedy_xgboost_tlc_15min"}[args.forecaster]
+    if args.repositioning == "event_aware":
+        stem = "repo_event_xgboost_tlc_15min"
     scenario_file = scenarios / (stem + ("_repeat.csv" if args.repeat else ".csv"))
     with tempfile.TemporaryDirectory(prefix="fleeteval-greedy-") as directory:
         if args.scenario_name:
