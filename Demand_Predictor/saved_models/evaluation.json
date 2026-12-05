@@ -1,0 +1,36 @@
+{
+ "train_rows": 95044,
+ "test_rows": 23769,
+ "train_window": [
+  "2026-08-27 00:00:00",
+  "2026-09-24 01:00:00"
+ ],
+ "test_window": [
+  "2026-09-24 02:00:00",
+  "2026-09-30 23:00:00"
+ ],
+ "all": {
+  "rows": 23769,
+  "mean_trips": 39.2,
+  "mae_model": 10.72,
+  "mae_baseline": 9.71,
+  "bias_model": -5.89,
+  "coverage_10_90": 0.834
+ },
+ "event_window": {
+  "rows": 931,
+  "mean_trips": 87.6,
+  "mae_model": 22.15,
+  "mae_baseline": 16.08,
+  "bias_model": -13.74,
+  "coverage_10_90": 0.748
+ },
+ "no_event": {
+  "rows": 22838,
+  "mean_trips": 37.3,
+  "mae_model": 10.25,
+  "mae_baseline": 9.45,
+  "bias_model": -5.57,
+  "coverage_10_90": 0.837
+ }
+}
