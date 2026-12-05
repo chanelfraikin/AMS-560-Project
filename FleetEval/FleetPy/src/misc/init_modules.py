@@ -145,6 +145,7 @@ def get_src_pt_control_modules():
 def get_src_repositioning_strategies():
     repo_dict = {}  # str -> (module path, class name)
     repo_dict["GreedyZoneRepositioning"] = ("src.fleetctrl.repositioning.GreedyZoneRepositioning", "GreedyZoneRepositioning")
+    repo_dict["EventAwareRepositioning"] = ("src.fleetctrl.repositioning.EventAwareRepositioning", "EventAwareRepositioning")
     repo_dict["PavoneFC"] = ("src.fleetctrl.repositioning.PavoneHailingFC", "PavoneHailingRepositioningFC")
     repo_dict["PavoneFCV2"] = ("src.fleetctrl.repositioning.PavoneHailingFC", "PavoneHailingV2RepositioningFC")
     repo_dict["DensityFrontiers"] = ("src.fleetctrl.repositioning.FrontiersDensityBasedRepositioning", "DensityRepositioning")
@@ -224,6 +225,7 @@ def get_src_forecast_models():
     fc_dict = {}  # str -> (module path, class name)
     fc_dict["DummyZoneForecast"] = ("src.fleetctrl.forecast.DummyZoneForecast", "DummyZoneForecast")
     fc_dict["GaussianNoiseForecast"] = ("src.fleetctrl.forecast.GaussianNoiseForecast", "GaussianNoiseForecast")
+    fc_dict["XGBoostDemandForecast"] = ("src.fleetctrl.forecast.XGBoostDemandForecast", "XGBoostDemandForecast")
     fc_dict["perfect"] = ("src.fleetctrl.forecast.PerfectForecastZoning", "PerfectForecastZoneSystem")
     fc_dict["perfect_dist"] = ("src.fleetctrl.forecast.PerfectForecastZoning", "PerfectForecastDistributionZoneSystem")
     fc_dict["myopic"] = ("src.fleetctrl.forecast.MyopicForecastZoneSystem", "MyopicForecastZoneSystem")
