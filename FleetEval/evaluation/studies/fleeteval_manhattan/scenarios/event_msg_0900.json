@@ -1,0 +1,12 @@
+{
+  "_doc": "One true event for EventAwareRepositioning. location is a TLC zone (186 = Penn Station/Madison Sq West); end_time is HH:MM on op_forecast_start_date. error_spec uses the generator's attr/size/kind syntax. This event is NOT in the request file: FleetPy simulates only the riders in rq_file.",
+  "events": [
+    {"event_id": "msg", "event_type": "basketball game", "location": 186, "end_time": "09:00", "magnitude": 15000}
+  ],
+  "error_spec": "location/medium/duplicated",
+  "seed": 0,
+  "stream_hours": 3,
+  "event_duration_h": 2.0,
+  "cost_per_mile": 1.0,
+  "controller": {"budget_per_step": 1, "budget_total": 3}
+}
