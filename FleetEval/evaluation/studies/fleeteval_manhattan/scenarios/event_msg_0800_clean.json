@@ -1,0 +1,22 @@
+{
+  "_doc": "Same event as event_msg_0800.json with no planted errors (perfect-information reference).",
+  "events": [
+    {
+      "event_id": "msg",
+      "event_type": "basketball game",
+      "location": 186,
+      "end_time": "08:00",
+      "magnitude": 15000
+    }
+  ],
+  "error_spec": null,
+  "seed": 0,
+  "stream_hours": 3,
+  "event_duration_h": 2.0,
+  "cost_per_mile": 1.0,
+  "controller": {
+    "budget_per_step": 1,
+    "budget_total": 3
+  },
+  "_controller_doc": "Verify/focus/drop thresholds follow the optimizer (see EventAwareRepositioning.py)."
+}
