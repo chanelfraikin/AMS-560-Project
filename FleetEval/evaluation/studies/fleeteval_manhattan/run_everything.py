@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import csv
 import functools
+import inspect
 import json
 from pathlib import Path
 import re
@@ -133,15 +134,32 @@ def _resolve_scenario_files(
     raise FileNotFoundError(f"No matching constant_config_*.yaml and *{suffix} found in {scenarios_dir}")
 
 
+def _resolve_study_subdir(subpath: str) -> Path:
+    """Resolve a study subdirectory (e.g. 'results/manhattan_basic_seed0'), checking FleetPy fallback too."""
+    primary = STUDY / subpath
+    if primary.exists():
+        return primary
+    alt = FLEETPY_ROOT / "studies" / "fleeteval_manhattan" / subpath
+    if alt.exists():
+        return alt
+    return primary
+
+
 def _attach_llm_diagnostics(bridge: LiveEventSimulationBridge, llm_url: Optional[str]) -> Dict[str, Any]:
     """Thread-safely wrap LLM backend methods to record per-component call counts, latencies, and errors."""
     gen_scale = float(bridge.gen_state.get("llm_usage_scale", 0.0))
     ing_usage = float(getattr(bridge.ingestor.cfg, "LLM_usage", 0.0))
     diag_lock = threading.Lock()
 
+    backend_url = (
+        getattr(bridge.llm_backend, "root_url", None)
+        or getattr(bridge.llm_backend, "base_url", None)
+        or llm_url
+    )
+
     diag: Dict[str, Any] = {
         "enabled": bridge.llm_backend is not None,
-        "url": getattr(bridge.llm_backend, "root_url", llm_url),
+        "url": backend_url,
         "model": getattr(bridge.llm_backend, "model", None),
         "config": {
             "generator_llm_usage_scale": gen_scale,
@@ -254,7 +272,6 @@ def _print_llm_diagnostics(bridge: LiveEventSimulationBridge, mode: str) -> None
     ing = diag["ingestor"]
     gen = diag["generator"]
     cfg = diag["config"]
-    usage_counts = bridge.get_llm_usage_counts()
 
     attempted = totals["calls_attempted"]
     ok = totals["calls_ok"]
@@ -289,7 +306,9 @@ def _print_llm_diagnostics(bridge: LiveEventSimulationBridge, mode: str) -> None
         f"(storyline={gen['storyline_calls_failed']}, report={gen['report_calls_failed']}), "
         f"avg_latency={gen_avg_ms:.1f}ms"
     )
-    print(f"Stream Item Counts  : {json.dumps(usage_counts)}")
+
+    if hasattr(bridge, "get_llm_usage_counts"):
+        print(f"Stream Item Counts  : {json.dumps(bridge.get_llm_usage_counts())}")
 
     if diag["last_error"] is not None:
         print(f"Last LLM Error      : {diag['last_error']}")
@@ -437,7 +456,9 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", args.scenario_name):
+    if args.warmup_seconds < 0:
+        parser.error("--warmup-seconds must be nonnegative")
+    if args.scenario_name and not re.fullmatch(r"[A-Za-z0-9_-]+", args.scenario_name):
         parser.error("--scenario-name must contain only letters, digits, underscores or hyphens")
 
     data_dir = _resolve_user_path(args.data_dir) if args.data_dir else PROCESSED_DATA_DIR
@@ -486,10 +507,14 @@ def main() -> None:
     # ---- Standalone Generator Mode ----
     if args.mode == "generator":
         try:
-            llm_tag = f"using {bridge.llm_backend.model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (deterministic)"
+            active_model = getattr(bridge.llm_backend, "model", resolved_model)
+            llm_tag = f"using {active_model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (deterministic)"
             pace_tag = "real-time (1:1)" if args.realtime else "simulated-clock"
             print(f"[generator] Starting {args.sim_minutes}-minute {pace_tag} stream generation ({llm_tag})...")
-            n_msgs = bridge.run_generator_only(total_minutes=args.sim_minutes, realtime=args.realtime)
+            gen_kwargs: Dict[str, Any] = {"total_minutes": args.sim_minutes}
+            if "realtime" in inspect.signature(bridge.run_generator_only).parameters:
+                gen_kwargs["realtime"] = args.realtime
+            n_msgs = bridge.run_generator_only(**gen_kwargs)
             print(f"[generator] Generated {n_msgs} messages over {args.sim_minutes} minutes -> {out_path}")
         finally:
             _print_llm_diagnostics(bridge, args.mode)
@@ -500,12 +525,18 @@ def main() -> None:
     # ---- Standalone Ingestor Mode ----
     if args.mode == "ingestor":
         try:
-            source_desc = str(in_path) if in_path and in_path.exists() else (
-                "live real-time synthetic stream" if args.realtime else "in-memory synthetic stream"
+            active_model = getattr(bridge.llm_backend, "model", resolved_model)
+            source_desc = (
+                str(in_path)
+                if in_path and in_path.exists()
+                else ("live real-time synthetic stream" if args.realtime else "in-memory synthetic stream")
             )
-            llm_tag = f"using {bridge.llm_backend.model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (rule-based)"
+            llm_tag = f"using {active_model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (rule-based)"
             print(f"[ingestor] Ingesting from {source_desc} ({llm_tag})...")
-            events = bridge.run_ingestor_only(total_minutes=args.sim_minutes, realtime=args.realtime)
+            ing_kwargs: Dict[str, Any] = {"total_minutes": args.sim_minutes}
+            if "realtime" in inspect.signature(bridge.run_ingestor_only).parameters:
+                ing_kwargs["realtime"] = args.realtime
+            events = bridge.run_ingestor_only(**ing_kwargs)
             print(f"[ingestor] Completed -> {out_path} ({len(events)} active events at end)")
             print("Ingestor Summary:", json.dumps(bridge.ingestor.summary(), indent=2, default=str))
         finally:
@@ -544,13 +575,15 @@ def main() -> None:
         if args.lookahead_slots is not None:
             config["op_event_lookahead_slots"] = args.lookahead_slots
         if bridge.llm_backend is not None:
-            config["op_event_llm_url"] = bridge.llm_backend.root_url
+            config["op_event_llm_url"] = getattr(bridge.llm_backend, "root_url", bridge.llm_backend.base_url)
             config["op_event_llm_model"] = bridge.llm_backend.model
             config["op_event_llm_usage"] = float(bridge.ingestor.cfg.LLM_usage)
     elif args.lookahead_slots is not None and "op_event_lookahead_slots" in config:
         config["op_event_lookahead_slots"] = args.lookahead_slots
 
     if args.fleet_size is not None:
+        if args.fleet_size < 1:
+            parser.error("--fleet-size must be at least 1")
         config["op_fleet_composition"] = {"default_vehtype": args.fleet_size}
 
     with tempfile.TemporaryDirectory(prefix="fleeteval-live-") as directory:
@@ -558,16 +591,19 @@ def main() -> None:
             reader = csv.DictReader(stream)
             fields, rows = reader.fieldnames, list(reader)
         for row in rows:
-            row["scenario_name"] = args.scenario_name
+            if args.scenario_name:
+                row["scenario_name"] = args.scenario_name
             if args.rq_file:
                 row["rq_file"] = args.rq_file
+        scenario_names = list(dict.fromkeys(row["scenario_name"] for row in rows))
+
         temp_scenario = Path(directory) / "scenario.csv"
         with temp_scenario.open("w", newline="", encoding="utf-8") as stream:
             writer = csv.DictWriter(stream, fieldnames=fields)
             writer.writeheader()
             writer.writerows(rows)
 
-        override_config = scenarios / f"_override_{args.scenario_name}.yaml"
+        override_config = scenarios / f"_override_{scenario_names[0]}.yaml"
         override_config.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
         try:
@@ -587,18 +623,21 @@ def main() -> None:
             bridge.close()
             _ACTIVE_BRIDGE_FOR_DIAG = None
 
-    result_dir = STUDY / "results" / args.scenario_name
-    baseline_dir = STUDY / "results" / "manhattan_basic_seed0"
-    if result_dir.exists() and baseline_dir.exists():
-        from comparison import print_run_comparison
+    from comparison import print_run_comparison
 
-        print_run_comparison(
-            result_dir,
-            baseline_dir,
-            args.warmup_seconds,
-        )
-    else:
-        print(f"[info] Skipping baseline comparison (baseline not found at {baseline_dir}).")
+    baseline_dir = _resolve_study_subdir("results/manhattan_basic_seed0")
+    for name in scenario_names:
+        result_dir = _resolve_study_subdir(f"results/{name}")
+        if result_dir.exists() and baseline_dir.exists():
+            print_run_comparison(
+                result_dir,
+                baseline_dir,
+                args.warmup_seconds,
+            )
+        elif not result_dir.exists():
+            print(f"[info] Skipping baseline comparison (simulation results not found at {result_dir}).")
+        else:
+            print(f"[info] Skipping baseline comparison (baseline not found at {baseline_dir}).")
 
 
 if __name__ == "__main__":
