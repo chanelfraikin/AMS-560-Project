@@ -1,0 +1,29 @@
+{
+  "source_types": [
+    "News",
+    "Social Media",
+    "Event Feeds",
+    "Official Feeds"
+  ],
+  "output_rate": 1.0,
+  "error_distribution": {
+    "value_errors": {
+      "single_wrong": 5.0,
+      "multiple_wrong": 3.0,
+      "stale": 4.0,
+      "contradictory": 3.0
+    },
+    "field_metadata_errors": {
+      "missing_data": 3.0,
+      "wrong_data": 4.0
+    },
+    "adversarial_errors": {
+      "spam": 2.0,
+      "prompt_injection": 1.5,
+      "malicious_bot_bursts": 1.5
+    }
+  },
+  "runtime_limit": 3600.0,
+  "llm_usage_scale": 0.5,
+  "debug": true
+}

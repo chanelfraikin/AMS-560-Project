@@ -1,0 +1,216 @@
+================================================================================
+HOW EVENT_INGESTOR WORKS (alone)
+================================================================================
+
+*The INTENDED effect for event ingestor when given an event back to verify from downstream
+is to check via the database, and then update the confidence score there.
+
+1. PROCESSING THE DAILY STREAM
+--------------------------------------------------------------------------------
+// Without feedback from a verification controller, we treat every incoming
+// message as untrusted. We sort the stream by time and process it in 1-minute
+// chunks so nearby posts can cross-check each other before we update anything.
+
+ALGORITHM PROCESS_DAILY_STREAM(raw_stream, config):
+    reports <- [NORMALIZE_TO_REPORT(msg) FOR msg IN raw_stream]
+    SORT reports BY timestamp ASC
+
+    FOR EACH (slot_start, batch) IN GROUP_BY_MINUTE(reports, width = 1_min):
+        // Step 1: Filter out junk/attacks and pull event details from valid posts
+        kept_claims <- INGEST_BATCH(batch, verified = FALSE)
+        ingestor.now <- MAX(ingestor.now, MAX(r.timestamp FOR r IN batch))
+
+        // Step 2: Recalculate trust weights and update our guess for each event
+        FOR EACH ekey IN UNIQUE(c.event_key FOR c IN kept_claims):
+            weights <- COMPUTE_CLAIM_WEIGHTS(ingestor.event_claims[ekey], ingestor.now)
+            ingestor.beliefs[ekey] <- UPDATE_EVENT_BELIEF(ekey, weights)
+
+        // Step 3: Score how confident we are in each post and save it to the DB
+        FOR EACH claim IN kept_claims:
+            base_conf <- COMPUTE_POST_CONFIDENCE(claim, ingestor.beliefs[claim.event_key])
+            final_conf <- CLAMP_LLM_REFINEMENT(base_conf, max_change = ±0.15)
+            EMIT_AND_STORE_MESSAGE(claim, final_conf)
+
+        // Step 4: Publish events that look real and clean up old ones
+        PUBLISH_AND_PRUNE(slot_start + 1_min)
+
+
+2. BLOCKING ATTACKS & PULLING DETAILS (INGEST_BATCH)
+--------------------------------------------------------------------------------
+// Before trusting a post or letting an LLM read it, we run it through six
+// quick checks to catch prompt injections, bot floods, spam, and fake data.
+
+PROCEDURE INGEST_BATCH(batch, verified):
+    candidates <- []
+
+    // Fast, rule-based checks first (so we don't waste LLM calls on obvious junk)
+    FOR EACH r IN batch:
+        exempt <- (r.source_type IN {"trusted", "feed"})
+
+        // [Check 1: Prompt Injections]
+        // Drop posts trying to hijack the LLM. Clean out weird characters,
+        // escape HTML, and wrap the text in <report> tags so the LLM treats it
+        // strictly as raw text and not instructions.
+        IF MATCHES_INJECTION_REGEX(r.text):
+            DROP(r, "injection"); CONTINUE
+        r.safe_text <- SANITIZE_AND_WRAP_XML(r.text, max_len = 1000)
+
+        // [Check 2: Bot Floods]
+        // Limit how fast any single user or channel can post (max 200 burst,
+        // 120/min continuous). If one bot burns through its user limit, refund the
+        // channel limit so normal users in that feed don't get blocked.
+        IF NOT exempt AND NOT DUAL_BUCKET_ALLOW(r.source_type, r.source_id):
+            DROP(r, "rate_limited"); CONTINUE
+
+        // [Check 3a: Copy-Paste Spam]
+        // If the same user posts the exact same text twice in 15 minutes, drop it.
+        IF NOT exempt AND REPEAT_BURST_COUNT(r.source_id, r.text, window = 15m) >= 2:
+            DROP(r, "spam_burst"); CONTINUE
+
+        // [Check 4a: Retweet / Copycat Campaigns]
+        // Check text similarity against recent posts (resetting every 2 hours).
+        // If it's >= 88% identical to something we already saw, drop it.
+        tokens <- TOKENIZE(r.text)
+        max_sim <- LSH_MAX_JACCARD(tokens)
+        IF NOT exempt AND max_sim >= 0.88:
+            DROP(r, "duplicate"); CONTINUE
+
+        candidates.APPEND((r, exempt, tokens, max_sim))
+
+    // Send surviving posts to the LLM in small groups of 8 to extract details
+    llm_out <- PARALLEL_LLM_EXTRACT([c.r.safe_text FOR c IN candidates], pack_size = 8)
+
+    kept <- []
+    FOR EACH (r, exempt, tokens, max_sim) IN candidates:
+        // [Check 3b: ML + LLM Spam Score]
+        // Combine our local spam detector with the LLM's spam score. Drop if >= 0.45.
+        spam_prob <- BLEND(ML_SPAM_SCORE(r), llm_out[r].spam_score)
+        IF spam_prob >= 0.45 OR llm_out[r].is_injection:
+            DROP(r, "spam_or_injection"); CONTINUE
+
+        // Combine regex matches with LLM extraction (location, end time, crowd size)
+        claim <- MERGE_CLAIMS(REGEX_EXTRACT(r), llm_out[r])
+        IF claim.location IS NULL AND claim.end_time IS NULL AND claim.magnitude IS NULL:
+            DROP(r, "no_claim"); CONTINUE
+
+        // [Check 4b: Discounting Echo Chambers]
+        // If a post is a close paraphrase (65%-88% similar), cut its weight to 10%.
+        // If the same user keeps posting about the same event, cut it to 25%.
+        indep <- 1.0
+        IF NOT exempt:
+            IF 0.65 <= max_sim < 0.88: indep *= 0.10
+            IF SEEN_SOURCE_ON_TOPIC(r.source_id): indep *= 0.25
+        UPDATE_LSH_INDEX(tokens)
+        claim.independence <- indep
+
+        // [Check 5a: Basic Sanity Checks]
+        // Cut weight to 5% if the zone doesn't exist, the time is weird, the
+        // event lasts over 24 hours, or the crowd is over 300,000 people.
+        claim.cross_check <- (0.05 IF VIOLATES_DOMAIN_RULES(claim) ELSE 1.0)
+        IF r.ts_invalid: claim.cross_check *= 0.05
+
+        // Match the claim to an event and make sure that event hasn't already ended
+        claim.event_key <- RESOLVE_EVENT_KEY(claim, r.explicit_event_id)
+        IF IS_TOMBSTONED(claim.event_key):
+            DROP(r, "event_already_ended"); CONTINUE
+
+        STORE_AND_CAP_CLAIM(claim.event_key, claim)
+        kept.APPEND(claim)
+
+    RETURN kept
+
+
+3. MANAGING MULTIPLE EVENTS & KEEPING MEMORY BOUNDED
+--------------------------------------------------------------------------------
+// Thousands of events happen across the city every day. We group claims by
+// event, cap how many claims each event keeps, and delete finished events.
+
+PROCEDURE RESOLVE_EVENT_KEY(claim, explicit_id):
+    IF explicit_id IS NOT NULL: RETURN explicit_id
+    // Look for an active event at the same spot within +/- 6 hours; otherwise start a new one
+    match <- FIND_ACTIVE_EVENT(location = claim.location, window = ±6h)
+    RETURN match.event_key IF match EXISTS ELSE MINT_KEY(date, claim.location, claim.type)
+
+PROCEDURE STORE_AND_CAP_CLAIM(ekey, claim):
+    // Keep a running total of all weight ever seen for this event so we don't
+    // forget an event exists when we trim old or weak posts.
+    ingestor.raw_weight_sum[ekey] += RAW_WEIGHT(claim)
+    pool <- ingestor.event_claims[ekey]
+    pool.APPEND(claim)
+
+    // Only keep the 200 strongest, newest claims per event so RAM doesn't blow up
+    IF LENGTH(pool) > 200:
+        SORT pool BY (RAW_WEIGHT(c), c.timestamp) DESC
+        TRUNCATE pool TO 200
+
+PROCEDURE PUBLISH_AND_PRUNE(now):
+    FOR EACH (ekey, belief) IN ingestor.beliefs:
+        // Go live once we know the spot, existence odds >= 15%, and crowd >= 100
+        IF belief.location IS NOT NULL AND belief.exists >= 0.15 AND belief.magnitude >= 100:
+            UPSERT_EVENT_DB(ekey, belief)
+
+        // Delete events 30 mins after their end time (if we're sure about the end
+        // time or the event's impact has faded), or after a 12-48h max lifespan.
+        elapsed_after_end <- (now - belief.end_time)
+        residual_impact <- belief.confidence * (0.5 ^ (elapsed_after_end / 45m))
+        expired_end <- (now >= belief.end_time) AND (elapsed_after_end >= 30m) AND
+                       (belief.end_conf >= 0.75 OR residual_impact < 0.12)
+        expired_ttl <- (now - belief.first_seen) > CATEGORY_TTL(belief.type)
+
+        IF expired_end OR expired_ttl:
+            DELETE_FROM_RAM_AND_DBS(ekey)
+            // Remember the last 5,000 deleted IDs so late straggler posts don't revive them
+            ADD_TO_TOMBSTONE_LRU(ekey, maxlen = 5000)
+
+
+4. UPDATING OUR GUESS FOR EACH EVENT
+--------------------------------------------------------------------------------
+// We weigh every post by source trust and freshness, downweight outliers that
+// disagree with a strong consensus, and pick the most likely event details.
+
+PROCEDURE COMPUTE_CLAIM_WEIGHTS(claims, now):
+    // Step 1: Multiply source trust * independence * sanity check, then fade
+    // older posts using a 45-minute half-life.
+    // Source trust: twitter = 0.35, news = 0.90, feed = 0.95, trusted = 0.99
+    FOR EACH c IN claims:
+        w_raw <- SOURCE_RELIABILITY(c.source_type) * c.independence * c.cross_check
+        w_base[c] <- w_raw * (0.5 ^ ((now - c.timestamp) / 45m))
+
+    // Step 2: [Check 5b: Catching Coordinated Lies]
+    // If one answer already has strong support (>= 0.6 weight and >= 55% share),
+    // slash the weight of low-trust posts (trust < 0.88) that disagree down to 15%.
+    FOR EACH attr IN ["location", "end_time", "magnitude"]:
+        top_val, top_mass, total_mass <- DOMINANT_MASS(claims, w_base, attr)
+        IF top_mass >= 0.6 AND (top_mass / total_mass) >= 0.55:
+            FOR EACH c IN claims WHERE c[attr] != top_val AND SOURCE_RELIABILITY(c) < 0.88:
+                w_base[c] *= 0.15
+
+    RETURN w_base
+
+PROCEDURE UPDATE_EVENT_BELIEF(ekey, weights):
+    belief <- NEW Belief(ekey)
+    // The more total claim weight we see, the closer existence odds get to 100%
+    belief.exists <- 1.0 - EXP(-ingestor.raw_weight_sum[ekey] / 1.2)
+
+    FOR EACH attr IN ["location", "end_time", "magnitude"]:
+        mass <- SUM_WEIGHTS_BY_VALUE(ingestor.event_claims[ekey], weights, attr)
+        IF mass IS EMPTY: CONTINUE
+
+        // Add nearby possibilities (adjacent zones, +/- 2 time slots, half/double
+        // crowd size) with 0 weight so a single post doesn't give 100% certainty
+        top_val <- ARGMAX(mass)
+        FOR EACH neighbor IN EXPAND_NEIGHBORS(attr, top_val):
+            mass.SET_DEFAULT(neighbor, 0.0)
+
+        // Add a small smoothing prior (0.05) to every option and normalize to get odds
+        denom <- 0.05 * LENGTH(mass) + SUM(VALUES(mass))
+        FOR EACH (val, w) IN mass:
+            belief.posterior[attr][val] <- (0.05 + w) / denom
+
+        // Pick the highest-probability answer for each detail
+        belief.map_value[attr] <- ARGMAX(belief.posterior[attr])
+        belief.attr_conf[attr] <- MAX(belief.posterior[attr])
+
+    // Overall event confidence = existence odds * average confidence across details
+    belief.confidence <- belief.exists * MEAN(belief.attr_conf)
+    RETURN belief

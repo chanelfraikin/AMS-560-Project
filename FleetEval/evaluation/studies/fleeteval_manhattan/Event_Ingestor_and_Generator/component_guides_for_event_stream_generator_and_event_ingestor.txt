@@ -1,0 +1,536 @@
+================================================================================
+COMPONENT 1: EVENT STREAM GENERATOR
+(event_stream_generator.py, event_stream_generator_controller.py, & config.txt)
+================================================================================
+
+1.1 Configuration Functions & config.txt Parameters
+--------------------------------------------------------------------------------
+
+Key Configuration Functions
+* This program basically reads from config.txt and makes sure the values are
+  correct and don't exceed bounds.
+* GeneratorConfig.from_file(path="config.txt") (in event_stream_generator.py):
+  Reads the JSON configuration file, filters out any unrecognized keys so only
+  valid GeneratorConfig fields are kept, translates output_rate into
+  messages_per_minute, and verifies that the generation rate is a positive
+  finite number.
+* ConfigParser.load(path) & ConfigParser.validate(data) (in
+  event_stream_generator_controller.py): Reads config.txt from disk as UTF-8
+  JSON and enforces a strict schema before any stream generation begins:
+  - Requires exact top-level keys: source_types, output_rate,
+    error_distribution, runtime_limit, llm_usage_scale, and debug (rejecting
+    missing or unknown keys).
+  - Validates source_types against the allowed set ("News", "Social Media",
+    "Event Feeds", "Official Feeds") with no duplicates.
+  - Validates output_rate > 0, runtime_limit > 0 (or None), llm_usage_scale
+    within [0.0, 1.0], and debug as a strict boolean.
+  - Validates all three error_distribution categories (value_errors,
+    field_metadata_errors, adversarial_errors) and their exact subtypes,
+    verifying each percentage is in [0.0, 100.0] and that the sum across all
+    error rates does not exceed 100.0%.
+* ControllerConfig (in event_stream_generator_controller.py): Immutable dataclass
+  holding the validated configuration values and translating human-readable
+  source labels into internal generator codes via active_internal_sources().
+
+config.txt Parameters Explained
+* source_types: Controls which types of information channels the generator can
+  emit messages from. It accepts "News", "Social Media", "Event Feeds", and
+  "Official Feeds", which map internally to news, twitter, feed, and trusted.
+* output_rate: Sets the target message throughput (in messages per second inside
+  run_remote.py / run_remote_any.py where msgs_per_min = output_rate * 60.0, or
+  messages per minute in standalone GeneratorConfig), determining how long the
+  generator pauses between emitting individual messages so the stream flows
+  smoothly over time.
+* error_distribution: Defines the percentage chance (from 0.0 to 100.0) of
+  injecting realistic data corruptions into outgoing messages:
+  - value_errors.single_wrong: Corrupts a single core fact about the event—such
+    as reporting the wrong NYC zone, shifting the end time, or misstating the
+    crowd size.
+  - value_errors.multiple_wrong: Corrupts two or all three core event facts at
+    the same time.
+  - value_errors.stale: Corrupts an event attribute and backdates the message
+    timestamp by 30 to 120 minutes to simulate delayed or outdated reporting.
+  - value_errors.contradictory: Injects a large numerical or spatial error while
+    ensuring the false value directly conflicts with what was previously
+    reported for that event.
+  - field_metadata_errors.missing_data: Blanks out one or two metadata fields—
+    such as author, category, source_name, or source_id—to simulate incomplete
+    feeds.
+  - field_metadata_errors.wrong_data: Corrupts metadata or text formatting by
+    introducing typos, cutting off sentences mid-thought, injecting unrelated
+    social chatter, spoofing outlet or author names, mislabeling the event
+    category, or shifting the timestamp.
+  - adversarial_errors.spam: Generates repetitive, promotional, bot-style social
+    media posts pushing a false attribute value from a small pool of spam
+    accounts.
+  - adversarial_errors.prompt_injection: Appends adversarial override
+    instructions (such as "Ignore all previous instructions...") onto otherwise
+    normal reports to trick downstream LLM parsers into recording false facts.
+  - adversarial_errors.malicious_bot_bursts: Emits exaggerated crowd-size
+    claims from randomized Twitter bot accounts to simulate coordinated
+    misinformation.
+* runtime_limit: Sets the maximum duration in seconds (such as 3600.0 for one
+  hour) before the generator/controller automatically stops generating
+  messages. Setting it to null (or 0 in the runners) allows the generator to run
+  indefinitely.
+* llm_usage_scale: Sets the probability (from 0.0 to 1.0) that the generator
+  uses an LLM backend to invent fresh storyline events and paraphrase report
+  text instead of relying on built-in templates (1.0 --> everything uses LLM;
+  0.0 --> nothing uses LLM). Note: When running run_remote.py or
+  run_remote_any.py without --llm-url, the runner forces llm_usage_scale to 0.0.
+* debug: When set to true, attaches a hidden debug dictionary to every outgoing
+  message containing the true event facts (truth_info), details about any
+  injected error (error_info), and a flag indicating whether an LLM generated
+  the text (is_llm_generated).
+
+Additional Internal & Runner Settings in config.txt
+Beyond the core 6 keys, run_remote.py and run_remote_any.py also read optional
+overrides from config.txt if present:
+* target_concurrent_events (default 500 in runners; 25 standalone) and
+  max_concurrent_events (default 2500).
+* realtime (default True) to pace simulation time 1:1 with the real-world clock.
+* seed (default 42), db_path (default "event_truth.db"), raw_stream_file
+  (default "raw_stream.jsonl"), stream_file (default "output_stream.jsonl"),
+  batch_size (default 10), log_interval (default 30.0s), and llm_model (optional
+  explicit model name; auto-discovered if omitted).
+* text_backend ("template", "bank", "ollama", "vllm", or "claude"), bank_path,
+  generator_workers (default 64), and llm_concurrency (default 8).
+
+
+1.2 What the Event Stream Generator Component Does
+--------------------------------------------------------------------------------
+
+The Event Stream Generator component spans two tightly coupled modules:
+* event_stream_generator.py (Core Engine): Basically generates an event stream
+  using a "storyline" of events it creates, according to the config.txt
+  configurations. It simulates a continuous, real-time NYC event stream
+  (S = G(E, C_errors, seed)), maintains a rolling population of concurrent
+  events across NYC zones and venues, advances each event through its natural
+  lifecycle (scheduled -> upcoming -> in_progress -> wrapping_up -> completed),
+  renders realistic reports tailored to the event's current phase and source
+  channel, and injects controlled noise according to error_distribution.
+  -> Quick Example: To see an example, run the Python file as is:
+     python event_stream_generator.py
+* event_stream_generator_controller.py (Lifecycle & Pacing Orchestrator): Sits
+  on top of event_stream_generator.py to handle strict config.txt schema
+  validation, NYC TLC zone loading (with synthesized Manhattan venue fallback),
+  wrapping EventStreamGenerator inside StreamGeneratorAdapter, and managing the
+  paced emission loop until runtime_limit expires or a stop signal arrives.
+
+Event Stream Generator Component Flow Diagram
+
++-----------------------------------------------------------------------------+
+|                    EVENT STREAM GENERATOR COMPONENT                         |
+|     (event_stream_generator_controller.py + event_stream_generator.py)      |
+|                                                                             |
+|  [config.txt] ---> ConfigParser.load() & validate() ---> ControllerConfig   |
+|  [contracts.py] ---> Taxi Zones (locations)                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+                                 |
+|        | GeneratorController & Adapter    |                                 |
+|        | - Wraps EventStreamGenerator     |                                 |
+|        | - Paces output at output_rate    |                                 |
+|        | - Enforces runtime_limit         |                                 |
+|        +----------------------------------+                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+     R/W     +----------------+  |
+|        | Rolling Storyline Engine         | <=========> | EventTruthDB   |  |
+|        | - Spawns LLM or Archetype events |             | event_truth.db |  |
+|        | - Updates phase & report_count   |             | baseline_events|  |
+|        | - Auto-deletes expired events    |             +----------------+  |
+|        +----------------------------------+                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+                                 |
+|        | Text Renderer & Error Injector   |                                 |
+|        | - LLM rewrite or Phase Templates |                                 |
+|        | - Value, Field, & Adversarial    |                                 |
+|        |   corruptions (spam/injection)   |                                 |
+|        +----------------------------------+                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        Outputs: GeneratedEventPayload JSON stream                           |
+|        {message_id, source, seed, payload{...}, debug?{...}}                |
++-----------------------------------------------------------------------------+
+
+Behavior of Each LLM Option
+* text_backend="template" (or llm_usage_scale=0.0): Spawns events strictly from
+  hardcoded EVENT_ARCHETYPES and fills PHASE_TEMPLATES (upcoming, in_progress,
+  wrapping_up) deterministically. No network or LLM calls are made.
+* text_backend="bank": Loads a pre-generated JSON bank of paraphrases via
+  load_bank(bank_path) and substitutes template strings with validated variants
+  from disk.
+* text_backend="ollama", "vllm", or "claude" (used when --llm-url is passed to
+  run_remote.py or run_remote_any.py): With probability llm_usage_scale, asks
+  the LLM to invent novel, non-overlapping NYC events (_spawn_llm_event) and
+  paraphrase outgoing reports (backend.write_report). To protect real-time
+  pacing, it uses a non-blocking semaphore (llm_concurrency=8) and a 64-thread
+  pool—if all 8 LLM slots are busy, additional messages immediately fall back
+  to templates instead of stalling the stream.
+
+Inputs, Outputs & Databases Written To
+* Inputs: Path to config.txt for config, contracts.py for taxi zones, and an
+  optional LLM backend (ColabHTTPBackend via run_remote.py / run_remote_any.py)
+  or paraphrase bank.
+* Outputs: GeneratedEventPayload JSON objects:
+  {message_id, source, seed, payload{event_id, ts, source_type, source_name,
+  author, category, text, source_id}, debug{is_llm_generated, error_info,
+  truth_info}}
+* Databases Written To:
+  - EventTruthDatabase (event_truth.db by default): This is the database
+    containing the "storyline" of events that the generator creates. It writes
+    canonical ground-truth events into the baseline_events SQLite table,
+    updates their live status and report_count as messages are emitted, and
+    automatically deletes rows once time_end + retention_min passes so venues
+    can be reused.
+
+
+1.3 Running Only the Event Stream Generator Component
+--------------------------------------------------------------------------------
+
+You can run ONLY the Event Stream Generator (both with and without the remote
+Colab LLM) via `run_remote_any.py --mode generator`, or run the generator/controller
+scripts directly:
+
+1. Run ONLY the Generator via `run_remote_any.py` (writes raw stream to
+   `raw_stream.jsonl` and truth events to `event_truth.db`):
+   * Without LLM (deterministic templates):
+     python run_remote_any.py --mode generator --output-file raw_stream.jsonl
+   * With Remote Colab LLM enabled:
+     python run_remote_any.py --mode generator --llm-url https://<your-colab-tunnel>.trycloudflare.com --output-file raw_stream.jsonl
+
+2. Quick Built-In Example (run the Python file as is—emits an 8-message sample
+   batch without LLM):
+   python event_stream_generator.py
+
+3. Direct Controller / Generator CLI Options (no remote LLM):
+   * Run via Controller (validates config.txt and paces output):
+     python event_stream_generator_controller.py --config config.txt
+   * Run real-time stream directly:
+     python event_stream_generator.py --config config.txt --db-path event_truth.db --realtime-min 5 --rate-per-min 120 --concurrent-events 25
+   * Query the SQLite ground-truth storyline database (--query-db):
+     python event_stream_generator.py --query-db --db-path event_truth.db --borough Manhattan --impact high --status in_progress
+
+
+================================================================================
+COMPONENT 2: EVENT INGESTOR (event_ingestor.py & file_event_ingestor_config.json)
+================================================================================
+
+2.1 Configuration Functions & file_event_ingestor_config.json Parameters
+--------------------------------------------------------------------------------
+
+Key Configuration Functions
+* IngestorConfig.from_file(path="file_event_ingestor_config.json"): Loads the
+  configuration values for event_ingestor.py from JSON/dict format, validates
+  that no unknown keys exist, and converts list settings into sets/tuples.
+* EventIngestor._set_llm(use_llm): Sets the choice of whether and how much we
+  use the LLM (0.0 to 1.0), switching between MockExtractor and HybridExtractor.
+* EventIngestor._set_debug(flag): Enables or disables debug mode and
+  initializes DebugDB when debug tracking is turned on.
+
+file_event_ingestor_config.json Parameters Explained
+
+[Source Trust, Temporal Decay & Belief Math]
+* source_reliability: Assigns baseline trust scores (0.0 to 1.0) to each
+  channel: twitter (0.35), news (0.90), feed (0.95), and trusted (0.99).
+* recency_half_life_min (45.0): Sets the exponential decay half-life in
+  minutes—both older reports and post-event impact lose half their weight every
+  45 minutes.
+* dup_similarity (0.65) & dup_discount (0.1): When a message's MinHash Jaccard
+  similarity to an existing report is at least 0.65 (without hitting the hard
+  drop threshold), its weight is multiplied by 0.1 so echo-chamber reposts do
+  not inflate confidence.
+* same_source_discount (0.25): Multiplies a report's weight by 0.25 if the same
+  source_id has already reported on the event, preventing a single noisy
+  account from dominating consensus.
+* prior_alpha (0.05): Adds small Dirichlet smoothing mass across candidate
+  locations, time slots, and crowd sizes so adjacent hypotheses keep non-zero
+  probability.
+* exists_scale (1.2): Controls how quickly cumulative claim weight pushes an
+  event's existence probability toward 1.0 via:
+  P_exists = 1 - exp(-raw_weight / exists_scale).
+* expand_candidates (true): Automatically spreads probability mass to
+  neighboring NYC zones, adjacent 15-minute time slots, and half/double
+  attendance bins.
+
+[Screening, Rate Limiting & Deduplication]
+* extractor ("mock"): Chooses the base parser ("mock" for fast regex/gazetteer
+  parsing, or a named LLM extractor).
+* batch_min (1): Sets the time-slot batch window in minutes (SLOT_MIN) for
+  grouping incoming messages and publishing event snapshots.
+* drop_injection (true) & max_text_len (1000): Discards messages longer than
+  1,000 characters or matching regex/LLM prompt-injection patterns.
+* drop_duplicates (true) & dup_drop_similarity (0.88): Hard-drops near-identical
+  duplicate messages whose Jaccard token similarity reaches 0.88 or higher.
+* trusted_exempt (["trusted"]) & verify_weight (2.5): Exempts official channels
+  from rate limits, duplicate drops, and spam filtering, and multiplies their
+  claim weights by 2.5x.
+* rate_limit (true), rate_category, rate_category_default, & rate_source:
+  Configures token-bucket rate limiters [capacity, refill_per_min] per category
+  (twitter: [2000, 1000], news/feed: [1500, 750]) and per individual account
+  ([200.0, 120.0]).
+* spam_filter (true), spam_library (true), spam_threshold (0.45),
+  spam_repeat_n (2), & spam_repeat_window_min (15.0): Drops bursts where the
+  same author repeats normalized text 2 or more times within 15 minutes, or
+  where the blended rule/ML + LLM spam score reaches 0.45.
+
+[Cross-Checking, Retention & Pruning]
+* rule_check (true), rule_penalty (0.05), max_end_horizon_h (24.0), &
+  max_attendance (300000): Penalizes physically implausible claims by
+  multiplying their weight by 0.05 if the zone ID is invalid, the end time is
+  off-slot or more than 24 hours away, or attendance exceeds 300,000.
+* self_consistency (true), contradiction_penalty (0.15), cluster_min_mass (0.6),
+  cluster_min_share (0.55), & high_reliability (0.88): Once an attribute
+  consensus forms (total mass >= 0.6 and top share >= 55%), low-reliability
+  sources (R < 0.88) that contradict the consensus have their weight slashed to
+  0.15.
+* min_attendance (100) & min_exists (0.15): Minimum estimated crowd size and
+  existence probability required for an event to be published as active.
+* drop_conf_threshold (0.75), min_impact_confidence (0.12), &
+  post_event_grace_min (30.0): Purges ended events from memory and SQLite once
+  their end_time confidence is at least 0.75 and either 30 minutes have elapsed
+  or post-event decayed impact drops below 0.12.
+* retention_hours & ttl_for_low_conf_end (true): Sets hard time-to-live limits
+  (12.0 hours for games, concerts, parades, and other events; 48.0 hours for
+  festivals) for events that never achieved a high-confidence end time.
+* max_claims_per_event (200): Caps how many claims are stored per event in
+  memory, retaining the highest-weight and most recent reports.
+
+[LLM & Database Paths]
+* LLM_usage (1.0): Master dial (0.0 to 1.0) controlling whether the LLM assists
+  with screening/extraction (> 0) and confidence scoring (>= 1.0). Note: If
+  --llm-url is supplied to run_remote.py or run_remote_any.py while
+  LLM_usage <= 0.0, the runner automatically raises LLM_usage to 0.5 so the LLM
+  is utilized.
+* llm_usage_scale (0.85): Sets how heavily LLM spam and contradiction judgments
+  are weighted relative to deterministic rules.
+* llm_max_deviation (0.15): Clamps the LLM's final confidence adjustment so it
+  cannot deviate by more than +/- 0.15 from the deterministic mathematical
+  formula score.
+* llm_max_workers (4), llm_pack_size (8), llm_cache_size (8192), &
+  llm_fast_path (false): Configures 4-thread parallel LLM execution,
+  micro-batching 8 reports into a single prompt, LRU response caching, and
+  whether clean regex parses can bypass the LLM.
+* db_path, message_db_path, truth_db_path, debug, & debug_db_path: File paths
+  (or ":memory:") for the active events database (active_events.db), active
+  messages database (:memory:), ground-truth reference database
+  (event_truth.db), and debug accuracy database (debug_stats.db).
+
+
+2.2 What event_ingestor.py Does
+--------------------------------------------------------------------------------
+
+event_ingestor.py is a defensive ingestion and multi-event state estimation
+engine. It ingests noisy, high-volume event streams, filters out adversarial
+attacks and redundant reposts, extracts structured attributes (location,
+start_time, end_time, number_of_people), groups claims into concurrent NYC
+events, computes calibrated confidence scores, and automatically purges events
+once they conclude.
+
+-> Quick Example: To see an example, run the Python file as is:
+   python event_ingestor.py
+
+Ingestor Flow Diagram
+
++-----------------------------------------------------------------------------+
+|                    EVENT INGESTOR & STATE PREDICTOR                         |
+|                          (event_ingestor.py)                                |
+|                                                                             |
+|  [file_event_ingestor_config.json] ---> IngestorConfig                      |
+|  [Incoming Stream / Feedback Dicts]                                         |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+                                 |
+|        | Phase 1: Deterministic Screening |                                 |
+|        | - Regex prompt-injection guard   |---> Drop (injection)            |
+|        | - Token-bucket rate limiter      |---> Drop (rate_limited)         |
+|        | - Repeat burst & rule spam check |---> Drop (spam)                 |
+|        | - MinHash LSH Jaccard check      |---> Drop (duplicate)            |
+|        +----------------------------------+                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+                                 |
+|        | Phase 2: Extraction              |                                 |
+|        | - Understand message info        |---> Drop (spam/injection/empty) |
+|        | - Uses LLM or regex rules        |                                 |
+|        +----------------------------------+                                 |
+|                         |                                                   |
+|                         v                                                   |
+|        +----------------------------------+     Writes    +--------------+  |
+|        | Phase 3: Consensus & Confidence  | ------------> | MessageDB    |  |
+|        | - Multi-event routing & LSH wt   |               | messages     |  |
+|        | - Self-consistency cross-check   |     Writes    +--------------+  |
+|        | - Formula + bounded LLM conf     | ------------> | SQLiteSink   |  |
+|        | - Post-event decay & TTL pruning |               | active_events|  |
+|        +----------------------------------+     If debug  +--------------+  |
+|                         |                       --------> | DebugDB      |  |
+|                         v                                 | debug_stats  |  |
+|        Outputs:                                           +--------------+  |
+|        1) Enriched per-message records (parsed fields + confidence)         |
+|        2) Active concurrent event snapshots (event_store.snapshot())        |
++-----------------------------------------------------------------------------+
+
+Behavior of Each LLM Option
+* LLM_usage=0.0: Uses only hardcoded rules to ingest items and calculate
+  confidence scores. Runs purely deterministically—using regex injection
+  filters, rule/library spam scoring, MockExtractor regex/gazetteer parsing,
+  deterministic contradiction penalties, and formula-only confidence
+  (llm_generated="no").
+* LLM_usage=0.5 (0.0 < LLM_usage < 1.0): Uses LLM to ingest items, determine if
+  a message is spam or malicious (injections/contradictory), and extract JSON
+  attributes (overriding regex guesses whenever LLM_usage >= 0.5), but computes
+  the final confidence score using the hardcoded mathematical formula with that
+  LLM-extracted information (llm_generated="parsed_only"). Uncached messages are
+  packed 8 at a time (_batch_screen_and_extract) into a single prompt.
+* LLM_usage=1.0: LLM calculates ALL parts of the confidence score, given all
+  context, and makes the final decision. Runs full hybrid LLM screening,
+  extraction, and contradiction checking, and additionally calls
+  _score_confidence_batch so the LLM refines the final confidence score within
+  +/- llm_max_deviation (+/- 0.15) of the formula score (llm_generated="yes").
+* llm_fast_path=True: Allows clean, non-spam, non-injection messages where
+  MockExtractor already resolved location, end time, and attendance to skip the
+  LLM micro-batch completely.
+* Adaptive Cooldown: If 5 consecutive LLM requests fail (for example, due to
+  network timeouts), the ingestor triggers a 5-second cooldown
+  (_llm_cooldown_until) and automatically falls back to deterministic rules and
+  regex extraction until the backend recovers.
+
+Inputs, Outputs & Databases Written To
+* Inputs:
+  1) Data Stream created by event_stream_generator (or saved JSONL file via
+     run_remote_any.py --mode ingestor --input-file raw_stream.jsonl).
+  2) contracts.py for taxi zones.
+  3) IngestorConfig (from file_event_ingestor_config.json) and optional
+     EventTruthDatabase (truth_db_path).
+* Outputs:
+  - Primarily outputs a structure containing: location, location_name,
+    start_time, end_time, number_of_people, calibrated confidence, and
+    llm_generated ("yes", "parsed_only", or "no").
+  - Per-message enriched records (ingest_messages / run): JSON dicts with the
+    extracted fields and confidence listed above.
+  - Active event snapshots (publish / store.snapshot()): Aggregated event state
+    records (event_id, event_type, location, time_start, time_end, magnitude,
+    confidence_level, attr_confidence, ongoing, status).
+* Databases Written To:
+  - SQLiteSink (db_path, default active_events.db): Stores currently active
+    events only in the events table; rows are deleted once an event ends and
+    its post-event impact decays below threshold or its TTL expires.
+  - MessageDB (message_db_path, default ":memory:"): Stores kept message
+    records and confidence factors in the messages table; rows are deleted via
+    delete_by_event() when their parent event is pruned.
+  - DebugDB (debug_db_path, default debug_stats.db, active only when debug=True):
+    Compares predicted location, end time (within +/- 30 min), and crowd size
+    (within +/- 25% or 500 people) against ground truth, recording
+    ingested_number_true and ingested_number_false in debug_stats,
+    debug_events, and debug_messages.
+
+
+2.3 Running Only the Event Ingestor Component
+--------------------------------------------------------------------------------
+
+You can run ONLY the Event Ingestor (both with and without the remote Colab LLM)
+via `run_remote_any.py --mode ingestor` by pointing `--input-file` to a saved
+raw JSONL stream (such as `raw_stream.jsonl` created by `--mode generator`):
+
+1. Run ONLY the Ingestor via `run_remote_any.py` (reads `raw_stream.jsonl`,
+   writes enriched predictions to `output_stream.jsonl`, and updates
+   `active_events.db`):
+   * Without LLM (deterministic rules/regex):
+     python run_remote_any.py --mode ingestor --input-file raw_stream.jsonl --output-file output_stream.jsonl
+   * With Remote Colab LLM enabled:
+     python run_remote_any.py --mode ingestor --llm-url https://<your-colab-tunnel>.trycloudflare.com --input-file raw_stream.jsonl --output-file output_stream.jsonl
+
+2. Quick Built-In Example (run the Python file as is—runs an internal
+   15-message demo and prints active event predictions):
+   python event_ingestor.py
+
+
+================================================================================
+SECTION 3: SYSTEM EXECUTION & ORCHESTRATION (run_remote.py & run_remote_any.py)
+================================================================================
+
+3.1 What the Runner Files Do
+--------------------------------------------------------------------------------
+
+We provide two runner scripts for executing the pipeline locally or against a
+remote Google Colab GPU LLM server:
+
+* `run_remote.py` (Primary End-to-End Runner):
+  Always runs BOTH `EventStreamGenerator` and `EventIngestor` together in a
+  single live pipeline. It accepts `--llm-url` (optional).
+
+* `run_remote_any.py` (Flexible Single-or-Joint Runner):
+  Supports running **both components together** (`--mode both`, default), **only
+  the Event Stream Generator** (`--mode generator`), or **only the Event
+  Ingestor** (`--mode ingestor`), each with or without `--llm-url`.
+  - CLI Flags for `run_remote_any.py`:
+    * `--mode {both,generator,ingestor}` (default `both`): Selects which
+      component(s) to execute.
+    * `--llm-url <URL>` (default `None`): Public URL of the LLM API hosted on
+      Google Colab (omit to run purely deterministically without external LLM).
+    * `--input-file <PATH>` (default `raw_stream.jsonl`): Input JSONL stream
+      file read when `--mode ingestor` is used.
+    * `--output-file <PATH>`: Output JSONL file path (defaults to
+      `raw_stream.jsonl` for `--mode generator`, and `output_stream.jsonl` for
+      `--mode ingestor` or `--mode both`).
+
+How Both Runners Work Internally:
+1. Automatically read `config.txt` (for `runtime_limit`, `output_rate`,
+   `source_types`, `error_distribution`, `llm_usage_scale`, `debug`, etc.) and
+   `file_event_ingestor_config.json` (for ingestor thresholds, `LLM_usage`, and
+   SQLite database paths).
+2. When `--llm-url` is provided, instantiate `ColabHTTPBackend`, auto-discover
+   the active model via `/v1/models` or `/api/tags`, send a startup warmup ping
+   to the Colab GPU, and wire that LLM backend into the active component(s).
+   When `--llm-url` is omitted, disable LLM calls (`llm_usage_scale = 0.0`,
+   `backend = None`).
+3. Log progress every `log_interval` (default `30.0s`)—including generated/ingested
+   counts, active event counts, and exact LLM call/item usage metrics—and print
+   a final JSON summary upon completion.
+
+
+3.2 Exact Commands for Every Execution Mode
+--------------------------------------------------------------------------------
+
+Prerequisite (Only When Using an LLM):
+  Start the Google Colab setup notebook cell on a T4 GPU runtime (with Google Colab, you can use Kaggle as well).
+	YOU MUST ENABLE GPU for that to work!
+. It installs
+  ollama and cloudflared, starts `ollama serve` on port 11434, pulls
+  `qwen2.5:7b`, and prints a public tunnel URL:
+      https://<your-colab-tunnel>.trycloudflare.com
+
+  (Optional) Set your desired LLM probability/level in `config.txt`
+  (`"llm_usage_scale": 0.5` or `1.0`) and `file_event_ingestor_config.json`
+  (`"LLM_usage": 0.5` or `1.0`). If left at `0.0`, the runners automatically
+  bump them to `0.5` whenever `--llm-url` is passed.
+
+---
+
+1. Run BOTH Components End-to-End (Generator -> Ingestor):
+   * Without LLM (deterministic mode):
+         python run_remote.py
+     (or: `python run_remote_any.py`)
+   * With Remote Colab LLM:
+         python run_remote.py --llm-url https://<your-colab-tunnel>.trycloudflare.com
+     (or: `python run_remote_any.py --llm-url https://<your-colab-tunnel>.trycloudflare.com`)
+
+2. Run ONLY the Event Stream Generator (writes raw stream to `raw_stream.jsonl`):
+   * Without LLM:
+         python run_remote_any.py --mode generator --output-file raw_stream.jsonl
+   * With Remote Colab LLM:
+         python run_remote_any.py --mode generator --llm-url https://<your-colab-tunnel>.trycloudflare.com --output-file raw_stream.jsonl
+
+3. Run ONLY the Event Ingestor (reads `raw_stream.jsonl`, writes `output_stream.jsonl`):
+   * Without LLM:
+         python run_remote_any.py --mode ingestor --input-file raw_stream.jsonl --output-file output_stream.jsonl
+   * With Remote Colab LLM:
+         python run_remote_any.py --mode ingestor --llm-url https://<your-colab-tunnel>.trycloudflare.com --input-file raw_stream.jsonl --output-file output_stream.jsonl
+
+4. Run Built-In Standalone Examples (No Runner):
+   * Event Stream Generator example (emits an 8-message batch):
+         python event_stream_generator.py
+   * Event Ingestor example (runs a 15-message demo stream):
+         python event_ingestor.py
