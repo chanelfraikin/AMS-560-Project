@@ -16,7 +16,8 @@ HiGHS instead of cvxpy; the model is unchanged.
 Controller (fleet_controller): one belief per event, missing end time or size
 hedged with prior values, and every event's value of information measured as
 expected regret by re-solving the optimizer. Signals: focus, verify, accept,
-drop, request_missing. Policies: none, generic, confidence, decision_aware.
+drop, request_missing. decision_aware can also verify existence ("exists"), with
+the existence stake (expected regret over event / no event) as its value. Policies: none, generic, confidence, decision_aware.
 Changes from fleet_controller: one 15-minute period instead of the 60-minute
 LP look-ahead (OptimizerRT is single-period); demand comes from FleetPy's
 forecaster via `demand_fn`, so the residual blend and the dropoff shares from
@@ -45,12 +46,25 @@ class ControllerConfig:
     K: int = 3
     budget_per_step: int = 1
     budget_total: Optional[int] = None
-    verify_cost: Dict[str, float] = field(default_factory=lambda: {a: 1.0 for a in ATTRS})
+    verify_cost: Dict[str, float] = field(default_factory=lambda: {a: 1.0 for a in ATTRS})  # relative cost per fact
     tau_verify: float = 25.0
+    # Dollars paid for one check (a query to the trusted source), times verify_cost[fact].
+    # None: tau_verify. decision_aware checks a fact only when stake - cost > 0 (net value of
+    # information, Howard 1966), best net value first. Every policy pays it for every check.
+    check_cost: Optional[float] = None
+    # Risk tolerance r in [0, 1] (0 = cautious, 1 = bold). None: plan on expected demand,
+    # P(exists) x the event's extra riders.
+    # With r set, each event gets a commit level from its P(exists) after any checks:
+    #   accept      P >= 0.9 - 0.2r   commit the full extra demand        (weight 1.0)
+    #   half        P >= 0.7 - 0.2r   commit half of it                   (weight 0.5)
+    #   hedge       P >= 0.5 - 0.2r   stage a quarter nearby              (weight 0.25)
+    #   reject      otherwise         plan as if the event were not there (weight 0.0)
+    risk_tolerance: Optional[float] = None
     tau_focus: float = 50.0
     tau_drop: float = 25.0
     drop_exists: float = 0.3
     accept_exists: float = 0.7
+    verify_exists: bool = True         # decision_aware may also ask the trusted source "is this event real?"
     over_after_minutes: float = 60.0   # an event is "over" this long after its end (fleet_controller: 60)
     resend_every: int = 4
     prior_minutes_to_end: Tuple[int, ...] = (60, 120, 180)
@@ -59,6 +73,18 @@ class ControllerConfig:
     def __post_init__(self):
         if self.policy not in POLICIES:
             raise ValueError(f"policy must be one of {POLICIES}")
+        if self.risk_tolerance is not None and not 0.0 <= float(self.risk_tolerance) <= 1.0:
+            raise ValueError("risk_tolerance must be between 0 and 1")
+
+    def commit(self, p_exists: float) -> Tuple[str, float]:
+        """(commit level, demand weight) for an event believed to exist with probability p_exists."""
+        if self.risk_tolerance is None:
+            return "expected", float(p_exists)
+        r = float(self.risk_tolerance)
+        for level, cut, weight in (("accept", 0.9, 1.0), ("half", 0.7, 0.5), ("hedge", 0.5, 0.25)):
+            if p_exists >= cut - 0.2 * r:
+                return level, weight
+        return "reject", 0.0
 
 
 @dataclass
@@ -71,6 +97,7 @@ class Signal:
     priority: int = 0
     reason: str = ""
     time: Optional[pd.Timestamp] = None
+    cost: float = 0.0          # dollars paid for this check
 
     def __str__(self):
         what = f" {self.attr}" if self.attr else ""
@@ -367,7 +394,9 @@ class FixedBeliefs:
         self.received += signals
         for s in signals:
             ev = self.truth.get(s.event_id)
-            if s.kind == "verify" and ev is not None and s.event_id in self.b:
+            if s.kind == "verify" and s.attr == "exists" and s.event_id in self.b:
+                self.b[s.event_id].exists = 1.0 if ev is not None else 0.0
+            elif s.kind == "verify" and ev is not None and s.event_id in self.b:
                 setattr(self.b[s.event_id], s.attr, {ev.values()[s.attr]: 1.0})
         return self.b
 
@@ -384,6 +413,7 @@ class EventAwareController:
         self.opt, self.demand_fn, self.horizon = optimizer, demand_fn, pd.Timedelta(horizon)
         self.cfg = config or ControllerConfig()
         self.used = 0
+        self.spent = 0.0                     # dollars paid for checks so far
         self.status: Dict[str, str] = {}
         self.drop_reason: Dict[str, str] = {}
         self._sent: Dict[Tuple, int] = {}
@@ -474,12 +504,13 @@ class EventAwareController:
                 if cfg.policy == "decision_aware":
                     pending_over.append(eid)
             if st != "dropped":
-                planned[eid] = (fb.map_values(), fb.exists)
+                planned[eid] = (fb.map_values(), cfg.commit(fb.exists)[1])
         events = list(planned.values())
         base_plan, cost, D = self.plan(events, state)
 
         signals: List[Signal] = []
         info = {eid: {"values": filled[eid].map_values(), "exists": filled[eid].exists, "missing": missing[eid],
+                      "commit": (cfg.commit(filled[eid].exists) if eid in planned else ("dropped", 0.0)),
                       "status": self.status.get(eid, "active"), "stake": {}} for eid in bel}
         if cfg.policy == "decision_aware":
             signals += [Signal("drop", eid, time=now, reason="event is over") for eid in pending_over]
@@ -502,12 +533,20 @@ class EventAwareController:
             info[eid]["status"] = self.status.get(eid, "active")
         return base_plan, signals, ControllerLog(state.step, now, info, signals, cost, D)
 
+    def cost_of(self, attr) -> float:
+        """Dollar cost of checking one fact."""
+        unit = self.cfg.check_cost if self.cfg.check_cost is not None else self.cfg.tau_verify
+        return float(unit) * float(self.cfg.verify_cost.get(attr, 1.0))
+
     def _verify_signals(self, filled, planned, stakes, state):
         cfg = self.cfg
         budget = cfg.budget_per_step
         if cfg.budget_total is not None:
             budget = min(budget, cfg.budget_total - self.used)
         cands = [(eid, a) for eid in planned for a in ATTRS if len(filled[eid].dist(a)) > 1]
+        if cfg.policy == "decision_aware" and cfg.verify_exists:
+            # Existence is a fact like the others: worth checking while it is still uncertain.
+            cands += [(eid, "exists") for eid in planned if 0.0 < filled[eid].exists < 1.0]
         if budget <= 0 or not cands:
             return []
         if cfg.policy == "generic":
@@ -517,11 +556,22 @@ class EventAwareController:
         elif cfg.policy == "confidence":
             picks = sorted(cands, key=lambda ea: -filled[ea[0]].entropy(ea[1]))[:budget]
         else:
-            scored = [(stakes[eid]["facts"].get(a, 0.0) / cfg.verify_cost.get(a, 1.0), eid, a) for eid, a in cands]
-            picks = [(eid, a) for r, eid, a in sorted(scored, reverse=True) if r > cfg.tau_verify][:budget]
+            def stake(eid, a):
+                return stakes[eid]["exists"] if a == "exists" else stakes[eid]["facts"].get(a, 0.0)
+            net = [(stake(eid, a) - self.cost_of(a), eid, a) for eid, a in cands]   # gain minus cost
+            picks = [(eid, a) for r, eid, a in sorted(net, reverse=True) if r > 0][:budget]
         self.used += len(picks)
-        return [Signal("verify", eid, a, filled[eid].map_value(a),
-                       stakes.get(eid, {}).get("facts", {}).get(a, 0.0), time=state.time) for eid, a in picks]
+        self.spent += sum(self.cost_of(a) for _, a in picks)
+        out = []
+        for eid, a in picks:
+            st = stakes.get(eid, {})
+            if a == "exists":
+                out.append(Signal("verify", eid, a, filled[eid].exists, st.get("exists", 0.0), time=state.time,
+                                  cost=self.cost_of(a)))
+            else:
+                out.append(Signal("verify", eid, a, filled[eid].map_value(a),
+                                  st.get("facts", {}).get(a, 0.0), time=state.time, cost=self.cost_of(a)))
+        return out
 
     def _status_signals(self, filled, planned, stakes, state, missing=None):
         cfg, out, now = self.cfg, [], state.time
@@ -543,7 +593,7 @@ class EventAwareController:
                     out.append(Signal("focus", eid, stake=stake, priority=prio, time=now))
                 self.status[eid] = "focus"
             elif (b.exists >= cfg.accept_exists and not missing.get(eid)
-                  and all(v <= cfg.tau_verify for v in s["facts"].values())
+                  and all(v <= self.cost_of(a) for a, v in s["facts"].items())
                   and pd.Timestamp(b.map_value("end_time")) <= now + self.horizon):
                 if self.status.get(eid) != "accepted":
                     out.append(Signal("accept", eid, stake=stake, time=now, reason="confidence good enough for the plan"))
@@ -559,11 +609,11 @@ class EventAwareController:
         if signals:
             new = link.send(signals, state.time)
             if any(s.kind == "verify" for s in signals):
-                used, policy = self.used, self.cfg.policy
+                used, spent, policy = self.used, self.spent, self.cfg.policy
                 self.cfg.policy = "none"
                 try:
                     plan, _, log2 = self.step(state, new)
                 finally:
-                    self.cfg.policy, self.used = policy, used
+                    self.cfg.policy, self.used, self.spent = policy, used, spent
                 log.predicted_cost, log.predicted_demand = log2.predicted_cost, log2.predicted_demand
         return plan, signals, log
