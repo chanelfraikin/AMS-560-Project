@@ -13,7 +13,7 @@ import pkgutil
 import sys
 import tempfile
 import time
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Set
 
 import pandas as pd
 
@@ -34,6 +34,7 @@ from event_stream_generator import (  # noqa: E402
     GeneratorConfig,
     _validate_positive_rate,
 )
+from gemini_llm_client import GeminiLLMBackend  # noqa: E402
 from remote_llm_client import RemoteColabLLMBackend  # noqa: E402
 
 
@@ -206,6 +207,72 @@ def _extract_msg_timestamp(msg: Dict[str, Any], fallback_ts: pd.Timestamp) -> pd
     return fallback_ts
 
 
+def _fallback_report_text(spec: Dict[str, Any]) -> str:
+    """Deterministic fallback text if a batched LLM response omits an item or errors out."""
+    source_type = str(spec.get("source_type") or "twitter")
+    event_desc = str(spec.get("event_desc") or "Event").strip()
+    fields = spec.get("fields") or {}
+    parts: List[str] = []
+    if "type" in fields:
+        parts.append(str(fields["type"]))
+    elif event_desc:
+        parts.append(event_desc)
+    if "venue" in fields:
+        parts.append(f"at {fields['venue']}")
+    if "time" in fields:
+        parts.append(f"until {fields['time']}")
+    if "mag" in fields:
+        parts.append(f"(est. {fields['mag']} people)")
+    core = " ".join(parts).strip() or event_desc
+    if source_type == "feed":
+        return f"[OPS FEED] {core}"
+    if source_type == "trusted":
+        return f"Official Transit Advisory: {core}."
+    if source_type == "news":
+        return f"Local Update: {core}."
+    return f"Heads up: {core}!"
+
+
+def _replace_deferred_token(item: Dict[str, Any], token: str, text: str) -> None:
+    """Replace a deferred placeholder token inside a generated payload dictionary."""
+    if isinstance(item.get("payload"), dict) and isinstance(item["payload"].get("text"), str):
+        if token in item["payload"]["text"]:
+            item["payload"]["text"] = item["payload"]["text"].replace(token, text)
+    if isinstance(item.get("text"), str) and token in item["text"]:
+        item["text"] = item["text"].replace(token, text)
+
+
+class _DeferredReportCollector:
+    """Temporarily captures EventStreamGenerator.write_report calls across a time window."""
+
+    def __init__(self) -> None:
+        self.specs: List[Dict[str, Any]] = []
+        self.tokens: Dict[str, str] = {}
+
+    def capture_write_report(
+        self,
+        event_desc: str,
+        source_type: str,
+        mention: Set[str],
+        fields: Dict[str, Any],
+        error: str = "",
+    ) -> str:
+        spec_id = str(len(self.specs))
+        token = f"__DEFERRED_LLM_{spec_id}__"
+        self.specs.append(
+            {
+                "id": spec_id,
+                "event_desc": event_desc,
+                "source_type": source_type,
+                "mention": set(mention) if mention else set(),
+                "fields": dict(fields) if fields else {},
+                "error": error or "",
+            }
+        )
+        self.tokens[spec_id] = token
+        return token
+
+
 class LiveEventSimulationBridge:
     """Drives EventStreamGenerator and EventIngestor on simulated time (with FleetPy or standalone)."""
 
@@ -217,6 +284,8 @@ class LiveEventSimulationBridge:
         llm_url: Optional[str] = None,
         llm_model: Optional[str] = None,
         llm_usage_override: Optional[float] = None,
+        llm_provider: str = "remote",
+        gemini_api_key: Optional[str] = None,
         sim_date: str = "2018-11-12",
         seed: int = 0,
         truth_db_path: str = ":memory:",
@@ -286,8 +355,16 @@ class LiveEventSimulationBridge:
                     self._preloaded_messages.append((ts, msg))
             self._preloaded_messages.sort(key=lambda pair: pair[0])
 
-        self.llm_backend: Optional[RemoteColabLLMBackend] = None
-        if llm_url:
+        self.llm_backend: Optional[Any] = None
+        if llm_provider == "gemini":
+            self.llm_backend = GeminiLLMBackend(
+                api_key=gemini_api_key,
+                model=llm_model,
+            )
+            os.environ["GEMINI_API_KEY"] = self.llm_backend.api_key
+            if not skip_warmup:
+                self.llm_backend.warmup()
+        elif llm_url:
             self.llm_backend = RemoteColabLLMBackend(llm_url, model=llm_model)
             os.environ["LLM_API_URL"] = self.llm_backend.root_url
             os.environ["OLLAMA_HOST"] = self.llm_backend.root_url
@@ -311,12 +388,11 @@ class LiveEventSimulationBridge:
             gen_cfg.target_concurrent_events = max(1, int(target_concurrent_events))
 
         if self.llm_backend is not None and hasattr(gen_cfg, "text_backend"):
-            gen_cfg.text_backend = "ollama"
+            gen_cfg.text_backend = "gemini" if llm_provider == "gemini" else "ollama"
 
         ing_cfg = IngestorConfig.from_file(ing_cfg_path) if ing_cfg_path.exists() else IngestorConfig()
 
-        # Match run_remote_any.py: ensure both generator and ingestor actively use the LLM when --llm-url is supplied
-        raw_gen_scale = float(raw_gen.get("llm_usage_scale", 0.5))
+        # Respect explicit 0.0 in config.txt while defaulting to 0.5 when unspecified
         if self.llm_backend is None:
             effective_gen_scale = 0.0
             ing_cfg.LLM_usage = 0.0
@@ -327,7 +403,9 @@ class LiveEventSimulationBridge:
                 effective_gen_scale = float(llm_usage_override)
                 ing_cfg.LLM_usage = float(llm_usage_override)
             else:
-                effective_gen_scale = raw_gen_scale if raw_gen_scale > 0.0 else 0.5
+                effective_gen_scale = (
+                    float(raw_gen["llm_usage_scale"]) if "llm_usage_scale" in raw_gen else 0.5
+                )
                 if float(getattr(ing_cfg, "LLM_usage", 0.0)) <= 0.0:
                     ing_cfg.LLM_usage = 0.5
             if hasattr(ing_cfg, "use_llm"):
@@ -437,6 +515,7 @@ class LiveEventSimulationBridge:
         )
         effective_ing_llm = max(self.ingestor_llm_used, parsed_llm)
         return {
+            "provider": getattr(self.llm_backend, "provider", "remote") if self.llm_backend is not None else None,
             "model": self.llm_backend.model if self.llm_backend is not None else None,
             "generator_llm_used": self.generator_llm_used,
             "ingestor_llm_used": effective_ing_llm,
@@ -503,8 +582,91 @@ class LiveEventSimulationBridge:
         self._record_generated_items(emitted)
         return emitted
 
+    def generate_window_batched(self, start_ts: pd.Timestamp, minutes: int) -> List[Dict[str, Any]]:
+        """Plan `minutes` of simulated reports locally and render all LLM reports in ONE API call."""
+        if minutes <= 0:
+            return []
+        if self._preloaded_messages:
+            emitted: List[Dict[str, Any]] = []
+            for m in range(minutes):
+                emitted.extend(self.generate_for_minute(start_ts + pd.Timedelta(minutes=m)))
+            return emitted
+
+        llm_scale = float(self.gen_state.get("llm_usage_scale", 0.0))
+        batch_fn = getattr(self.llm_backend, "write_reports_batch", None) if self.llm_backend is not None else None
+        can_batch = self.llm_backend is not None and llm_scale > 0.0 and callable(batch_fn)
+
+        if not can_batch:
+            emitted = []
+            for m in range(minutes):
+                emitted.extend(self.generate_for_minute(start_ts + pd.Timedelta(minutes=m)))
+            return emitted
+
+        collector = _DeferredReportCollector()
+        orig_write_report = getattr(self.llm_backend, "write_report", None)
+        planned_items: List[Dict[str, Any]] = []
+        spec_to_item_idx: Dict[str, int] = {}
+
+        # 1. Plan every minute sequentially so EventTruthDatabase, RNG, and error rates stay exact
+        try:
+            if orig_write_report is not None:
+                setattr(self.llm_backend, "write_report", collector.capture_write_report)
+
+            for m in range(minutes):
+                sim_ts = start_ts + pd.Timedelta(minutes=m)
+                self._msg_carry += self.messages_per_minute
+                n_to_emit = int(self._msg_carry)
+                self._msg_carry -= n_to_emit
+
+                for _ in range(n_to_emit):
+                    prev_spec_count = len(collector.specs)
+                    step_state = dict(self.gen_state)
+                    step_state["current_time"] = sim_ts
+                    item = self.generator.generate_item(step_state).to_dict()
+                    item_idx = len(planned_items)
+                    planned_items.append(item)
+
+                    if len(collector.specs) > prev_spec_count:
+                        for s_idx in range(prev_spec_count, len(collector.specs)):
+                            spec_to_item_idx[str(s_idx)] = item_idx
+        finally:
+            if orig_write_report is not None:
+                setattr(self.llm_backend, "write_report", orig_write_report)
+
+        # 2. Render all captured specs across the entire window in a single API request
+        if collector.specs:
+            rendered_map: Dict[str, str] = {}
+            try:
+                rendered_map = batch_fn(collector.specs)
+            except Exception as exc:
+                print(
+                    f"[LLM WARNING] Batched window generator failed ({len(collector.specs)} items); "
+                    f"using deterministic fallbacks: {exc}",
+                    flush=True,
+                )
+
+            for spec in collector.specs:
+                sid = spec["id"]
+                token = collector.tokens[sid]
+                item_idx = spec_to_item_idx[sid]
+                item = planned_items[item_idx]
+                rendered = rendered_map.get(sid)
+
+                if rendered:
+                    if spec.get("source_type") == "twitter" and len(rendered) > 280:
+                        rendered = rendered[:277].rstrip() + "..."
+                    _replace_deferred_token(item, token, rendered)
+                else:
+                    fallback = _fallback_report_text(spec)
+                    _replace_deferred_token(item, token, fallback)
+                    if isinstance(item.get("debug"), dict):
+                        item["debug"]["is_llm_generated"] = 0
+
+        self._record_generated_items(planned_items)
+        return planned_items
+
     def advance_to(self, sim_time_sec: float) -> List[Dict[str, Any]]:
-        """Advance generator minute-by-minute up to `sim_time_sec` and wake ingestor on `batch_min`."""
+        """Advance generator up to `sim_time_sec` (in batched windows) and wake ingestor on `batch_min`."""
         if self._last_sim_minute is None and self._preloaded_messages:
             self._align_preloaded_to_sim_base()
 
@@ -513,17 +675,28 @@ class LiveEventSimulationBridge:
             self._last_sim_minute = current_minute - 1
 
         while self._last_sim_minute < current_minute:
-            self._last_sim_minute += 1
-            sim_ts = self.sim_base_ts + pd.Timedelta(minutes=self._last_sim_minute)
+            avail_mins = current_minute - self._last_sim_minute
+            mins_until_flush = max(1, self.ingestor_wake_interval_min - self._minutes_since_ingest)
+            chunk_mins = min(avail_mins, mins_until_flush)
 
-            new_msgs = self.generate_for_minute(sim_ts)
+            chunk_start_min = self._last_sim_minute + 1
+            chunk_start_ts = self.sim_base_ts + pd.Timedelta(minutes=chunk_start_min)
+
+            if chunk_mins > 1 and not self._preloaded_messages:
+                new_msgs = self.generate_window_batched(chunk_start_ts, chunk_mins)
+            else:
+                new_msgs = self.generate_for_minute(chunk_start_ts)
+                chunk_mins = 1
+
             self._pending_messages.extend(new_msgs)
+            self._last_sim_minute += chunk_mins
+            self._minutes_since_ingest += chunk_mins
 
-            self._minutes_since_ingest += 1
+            end_ts = self.sim_base_ts + pd.Timedelta(minutes=self._last_sim_minute)
             if self._minutes_since_ingest >= self.ingestor_wake_interval_min:
-                self._flush_ingestor(sim_ts)
+                self._flush_ingestor(end_ts)
 
-            self._maybe_log_live_progress(sim_ts)
+            self._maybe_log_live_progress(end_ts)
 
         return self._last_published_events
 
@@ -552,7 +725,7 @@ class LiveEventSimulationBridge:
             )
 
     def run_generator_only(self, total_minutes: int = 1440, realtime: bool = False) -> int:
-        """Standalone generator loop without FleetPy; writes raw messages to --output-file if given."""
+        """Standalone generator loop without FleetPy; batches windows into single API calls."""
         count = 0
         if realtime and hasattr(self.generator, "generate_realtime"):
             rt_state = dict(self.gen_state)
@@ -568,13 +741,18 @@ class LiveEventSimulationBridge:
                 self._maybe_log_live_progress(_extract_msg_timestamp(msg, pd.Timestamp.now()))
             return count
 
-        for minute in range(total_minutes):
-            sim_ts = self.sim_base_ts + pd.Timedelta(minutes=minute)
-            msgs = self.generate_for_minute(sim_ts)
+        step_mins = max(1, self.ingestor_wake_interval_min)
+        minute = 0
+        while minute < total_minutes:
+            chunk = min(step_mins, total_minutes - minute)
+            start_ts = self.sim_base_ts + pd.Timedelta(minutes=minute)
+            msgs = self.generate_window_batched(start_ts, chunk)
             for m in msgs:
                 self._write_jsonl(m)
                 count += 1
-            self._maybe_log_live_progress(sim_ts)
+            end_ts = self.sim_base_ts + pd.Timedelta(minutes=minute + chunk - 1)
+            self._maybe_log_live_progress(end_ts)
+            minute += chunk
         return count
 
     def run_ingestor_only(self, total_minutes: int = 1440, realtime: bool = False) -> List[Dict[str, Any]]:

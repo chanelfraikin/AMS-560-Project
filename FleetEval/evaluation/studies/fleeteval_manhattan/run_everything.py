@@ -3,20 +3,29 @@
 Usage:
     # Full end-to-end pipeline live as events are generated & ingested (default: event_aware)
     python3 run_everything.py --llm-url https://<your-colab-tunnel>.trycloudflare.com
+    python3 run_everything.py --llm-provider gemini --llm-model gemini-3.5-flash-lite
 
     # Downstream FleetPy simulation only:
     #   1) "After it ingests": replay pre-ingested event snapshots from output_stream.jsonl
     python3 run_everything.py --mode simulation --input-file output_stream.jsonl
     #   2) "As it ingests": feed FleetPy from a live in-memory generator + ingestor stream
-    python3 run_everything.py --mode simulation --llm-url https://<your-colab-tunnel>.trycloudflare.com
+    python3 run_everything.py --mode simulation --llm-provider gemini
 
-    # Generator only (without / with LLM)
+    # Generator only (without / with LLM — controlled by llm_usage_scale in config.txt)
     python3 run_everything.py --mode generator --output-file raw_stream.jsonl
-    python3 run_everything.py --mode generator --output-file raw_stream.jsonl --llm-url https://<your-colab-tunnel>.trycloudflare.com
+    python3 run_everything.py --mode generator --output-file raw_stream.jsonl --llm-provider gemini
+    python3 run_everything.py --mode generator --llm-url https://<your-colab-tunnel>.trycloudflare.com
+    # Run generator-only for 60 simulated minutes (1 hour)
+    python3 run_everything.py --mode generator --llm-provider gemini --sim-minutes 60
 
     # Ingestor only (from raw_stream.jsonl, or live in-memory generator if --input-file is omitted)
     python3 run_everything.py --mode ingestor --input-file raw_stream.jsonl --output-file output_stream.jsonl
-    python3 run_everything.py --mode ingestor --output-file output_stream.jsonl --llm-url https://<your-colab-tunnel>.trycloudflare.com
+    python3 run_everything.py --mode ingestor --output-file output_stream.jsonl --llm-provider gemini
+    python3 run_everything.py --mode ingestor --llm-url https://<your-colab-tunnel>.trycloudflare.com
+
+    GEMINI API KEY:
+    1) Bash/Zsh:   export GEMINI_API_KEY="your-api-key"
+    2) PowerShell: $env:GEMINI_API_KEY="your-api-key"
 """
 from __future__ import annotations
 
@@ -25,6 +34,7 @@ import csv
 import functools
 import inspect
 import json
+import os
 from pathlib import Path
 import re
 import sys
@@ -42,6 +52,7 @@ sys.path.insert(0, str(STUDY))
 sys.path.insert(0, str(EVENT_DIR))
 sys.path.insert(0, str(FLEETPY_ROOT))
 
+from gemini_llm_client import DEFAULT_GEMINI_MODEL  # noqa: E402
 from live_event_bridge import (  # noqa: E402
     LiveEventSimulationBridge,
     install_fleetpy_hooks,
@@ -375,6 +386,7 @@ def _attach_llm_diagnostics(bridge: LiveEventSimulationBridge, llm_url: Optional
 
     diag: Dict[str, Any] = {
         "enabled": bridge.llm_backend is not None,
+        "provider": getattr(bridge.llm_backend, "provider", "remote") if bridge.llm_backend is not None else None,
         "url": backend_url,
         "model": getattr(bridge.llm_backend, "model", None),
         "config": {
@@ -460,18 +472,23 @@ def _attach_llm_diagnostics(bridge: LiveEventSimulationBridge, llm_url: Optional
     _wrap_method("_call", "ingestor")
     _wrap_method("complete", "generator", sub_key="storyline")
     _wrap_method("write_report", "generator", sub_key="report")
+    _wrap_method("write_reports_batch", "generator", sub_key="report")
     return diag
 
 
 def _print_llm_startup_banner(bridge: LiveEventSimulationBridge, mode: str) -> None:
     diag: Optional[Dict[str, Any]] = getattr(bridge, "_llm_diag", None)
     if not diag or not diag.get("enabled"):
-        print(f"[LLM] Mode={mode} | Status=DISABLED (no --llm-url provided; using deterministic/rule-based logic)")
+        print(
+            f"[LLM] Mode={mode} | Status=DISABLED (no --llm-url or --llm-provider gemini provided; "
+            "using deterministic/rule-based logic)"
+        )
         return
 
     cfg = diag["config"]
     print(
-        f"[LLM] Mode={mode} | Status=ENABLED | Model={diag['model']} | URL={diag['url']} | "
+        f"[LLM] Mode={mode} | Status=ENABLED | Provider={diag.get('provider')} | "
+        f"Model={diag['model']} | URL={diag['url']} | "
         f"ConfigScales(gen={cfg['generator_llm_usage_scale']}, ingestor={cfg['ingestor_llm_usage']})"
     )
 
@@ -480,7 +497,7 @@ def _print_llm_diagnostics(bridge: LiveEventSimulationBridge, mode: str) -> None
     diag: Optional[Dict[str, Any]] = getattr(bridge, "_llm_diag", None)
     print("\n=== LLM Diagnostic Summary ===")
     if not diag or not diag.get("enabled"):
-        print("LLM Status          : DISABLED (no --llm-url provided)")
+        print("LLM Status          : DISABLED (no --llm-url or --llm-provider gemini provided)")
         print("==============================\n")
         return
 
@@ -502,7 +519,8 @@ def _print_llm_diagnostics(bridge: LiveEventSimulationBridge, mode: str) -> None
     gen_avg_ms = (gen["total_latency_s"] / gen_total * 1000.0) if gen_total > 0 else 0.0
 
     print(f"Run Mode            : {mode}")
-    print(f"Endpoint / Model    : {diag['url']}  |  model={diag['model']}")
+    print(f"Provider / Model    : {diag.get('provider')}  |  model={diag['model']}")
+    print(f"Endpoint            : {diag['url']}")
     print(
         f"Config LLM Scales   : generator.llm_usage_scale={cfg['generator_llm_usage_scale']}, "
         f"ingestor.LLM_usage={cfg['ingestor_llm_usage']}"
@@ -699,18 +717,28 @@ def main() -> None:
         help="event_aware only: OptimizerRT for 15 minutes (single) or a multi-slot look-ahead plan",
     )
     parser.add_argument("--lookahead-slots", type=int, help="event_aware lookahead only: 15-minute slots (default 8)")
+    parser.add_argument(
+        "--llm-provider",
+        choices=["remote", "gemini"],
+        default="remote",
+        help="LLM backend provider: 'remote' (--llm-url tunnel) or 'gemini' (uses GEMINI_API_KEY)",
+    )
+    parser.add_argument(
+        "--gemini-api-key",
+        default=None,
+        help="Google Gemini API key (defaults to GEMINI_API_KEY / GOOGLE_API_KEY env var)",
+    )
     parser.add_argument("--llm-url", default=None, help="Public LLM link printed by the Colab notebook")
-    parser.add_argument("--llm-model", default=None, help="Model name on Colab server (default: auto-detect)")
+    parser.add_argument(
+        "--llm-model",
+        default=None,
+        help=f"Model name on Colab server or Gemini (default: auto-detect / {DEFAULT_GEMINI_MODEL})",
+    )
     parser.add_argument(
         "--llm-usage",
         type=float,
         default=None,
-        help="Share of reports/messages sent to the LLM (0..1]; defaults to config or 0.5 when --llm-url is set",
-    )
-    parser.add_argument(
-        "--llm-generator",
-        action="store_true",
-        help="event_aware only: also write the report text with the LLM",
+        help="Share of reports/messages sent to the LLM (0..1]; defaults to config files",
     )
     parser.add_argument(
         "--scenario-name",
@@ -730,11 +758,13 @@ def main() -> None:
     if args.scenario_name and not re.fullmatch(r"[A-Za-z0-9_-]+", args.scenario_name):
         parser.error("--scenario-name must contain only letters, digits, underscores or hyphens")
 
+    if args.gemini_api_key and args.llm_provider == "remote" and not args.llm_url:
+        args.llm_provider = "gemini"
+
     effective_forecaster = args.forecaster or (
         "XGBoostDemandForecast" if args.repositioning == "event_aware" else "myopic"
     )
 
-    # Validate forecaster & repositioning overrides identically to run_greedy_repositioning.py
     sim_overrides: Dict[str, Any] = {
         key: value
         for key, value in {
@@ -771,8 +801,11 @@ def main() -> None:
         parser.error("--repositioning event_aware requires --forecaster XGBoostDemandForecast")
     if args.lookahead_slots is not None and args.optimizer != "lookahead":
         parser.error("--lookahead-slots requires --optimizer lookahead")
-    if (args.llm_model or args.llm_usage is not None or args.llm_generator) and not args.llm_url:
-        parser.error("--llm-model/--llm-usage/--llm-generator require --llm-url")
+    has_llm_target = bool(args.llm_url) or args.llm_provider == "gemini"
+    if (args.llm_model or args.llm_usage is not None) and not has_llm_target:
+        parser.error("--llm-model/--llm-usage require --llm-url or --llm-provider gemini")
+    if args.llm_url and args.llm_provider == "gemini":
+        parser.error("--llm-url cannot be combined with --llm-provider gemini")
 
     if args.fleet_size is not None:
         if args.fleet_size < 1:
@@ -812,8 +845,20 @@ def main() -> None:
 
     preingested_mode = args.mode in ("simulation", "both") and _is_preingested_event_file(in_path)
     bridge_input_file = None if preingested_mode else in_path
-    effective_llm_url = None if preingested_mode else args.llm_url
-    resolved_model = args.llm_model or (discover_remote_model(effective_llm_url) if effective_llm_url else None)
+    effective_llm_provider = None if preingested_mode else args.llm_provider
+    effective_llm_url = None if (preingested_mode or effective_llm_provider == "gemini") else args.llm_url
+
+    if effective_llm_provider == "gemini":
+        resolved_model = (
+            args.llm_model
+            or os.environ.get("GEMINI_MODEL")
+            or os.environ.get("GEMINI_FLASH_MODEL")
+            or DEFAULT_GEMINI_MODEL
+        )
+    elif effective_llm_url:
+        resolved_model = args.llm_model or discover_remote_model(effective_llm_url)
+    else:
+        resolved_model = None
 
     bridge = LiveEventSimulationBridge(
         fleetpy_root=FLEETPY_ROOT,
@@ -822,6 +867,8 @@ def main() -> None:
         llm_url=effective_llm_url,
         llm_model=resolved_model,
         llm_usage_override=args.llm_usage,
+        llm_provider=effective_llm_provider or "remote",
+        gemini_api_key=args.gemini_api_key,
         sim_date=args.sim_date,
         seed=args.stream_seed,
         truth_db_path=truth_db,
@@ -836,8 +883,6 @@ def main() -> None:
         zones_path=zones_path,
         processed_data_dir=proc_dir,
     )
-    if args.llm_generator and bridge.llm_backend is not None:
-        bridge.gen_state["llm_usage_scale"] = max(float(bridge.gen_state.get("llm_usage_scale", 0.0)), 1.0)
     bridge.event_policy = args.event_policy
     bridge.event_optimizer = args.optimizer
     _ACTIVE_BRIDGE_FOR_DIAG = bridge
@@ -849,8 +894,9 @@ def main() -> None:
     if args.mode == "generator":
         try:
             active_model = getattr(bridge.llm_backend, "model", resolved_model)
-            llm_tag = f"using {active_model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (deterministic)"
-            pace_tag = "real-time (1:1)" if args.realtime else "simulated-clock"
+            endpoint_tag = args.llm_url or getattr(bridge.llm_backend, "provider", "gemini")
+            llm_tag = f"using {active_model} @ {endpoint_tag}" if bridge.llm_backend else "without LLM (deterministic)"
+            pace_tag = "real-time (1:1)" if args.realtime else "simulated-clock (batched)"
             print(f"[generator] Starting {args.sim_minutes}-minute {pace_tag} stream generation ({llm_tag})...")
             gen_kwargs: Dict[str, Any] = {"total_minutes": args.sim_minutes}
             if "realtime" in inspect.signature(bridge.run_generator_only).parameters:
@@ -867,12 +913,13 @@ def main() -> None:
     if args.mode == "ingestor":
         try:
             active_model = getattr(bridge.llm_backend, "model", resolved_model)
+            endpoint_tag = args.llm_url or getattr(bridge.llm_backend, "provider", "gemini")
             source_desc = (
                 str(in_path)
                 if in_path and in_path.exists()
-                else ("live real-time synthetic stream" if args.realtime else "in-memory synthetic stream")
+                else ("live real-time synthetic stream" if args.realtime else "in-memory batched synthetic stream")
             )
-            llm_tag = f"using {active_model} @ {args.llm_url}" if bridge.llm_backend else "without LLM (rule-based)"
+            llm_tag = f"using {active_model} @ {endpoint_tag}" if bridge.llm_backend else "without LLM (rule-based)"
             print(f"[ingestor] Ingesting from {source_desc} ({llm_tag})...")
             ing_kwargs: Dict[str, Any] = {"total_minutes": args.sim_minutes}
             if "realtime" in inspect.signature(bridge.run_ingestor_only).parameters:
@@ -925,11 +972,13 @@ def main() -> None:
         if args.lookahead_slots is not None:
             config["op_event_lookahead_slots"] = args.lookahead_slots
         if bridge.llm_backend is not None:
-            config["op_event_llm_url"] = getattr(bridge.llm_backend, "root_url", bridge.llm_backend.base_url)
-            config["op_event_llm_model"] = bridge.llm_backend.model
-            config["op_event_llm_usage"] = float(bridge.ingestor.cfg.LLM_usage)
-        if args.llm_generator:
-            config["op_event_llm_generator"] = True
+            provider_name = getattr(bridge.llm_backend, "provider", "remote")
+            if provider_name == "remote":
+                config["op_event_llm_url"] = args.llm_url
+                config["op_event_llm_model"] = bridge.llm_backend.model
+                config["op_event_llm_usage"] = float(bridge.ingestor.cfg.LLM_usage)
+                if float(bridge.gen_state.get("llm_usage_scale", 0.0)) > 0.0:
+                    config["op_event_llm_generator"] = True
     elif args.lookahead_slots is not None and "op_event_lookahead_slots" in config:
         config["op_event_lookahead_slots"] = args.lookahead_slots
 
@@ -950,8 +999,6 @@ def main() -> None:
             writer.writeheader()
             writer.writerows(rows)
 
-        # Keep override YAML inside STUDY/scenarios so FleetPy names the study `fleeteval_manhattan`
-        # and writes outputs to STUDY/results/<scenario_name>, matching run_greedy_repositioning.py.
         override_config = scenarios / f"_override_{scenario_names[0]}.yaml"
         override_config.write_text(yaml.safe_dump(config, sort_keys=False), encoding="utf-8")
 
@@ -963,7 +1010,7 @@ def main() -> None:
                 n_cpu_per_sim=1,
                 evaluate=1,
                 log_level="info",
-                keep_old=True,
+                keep_old=False,
             )
         finally:
             override_config.unlink(missing_ok=True)
