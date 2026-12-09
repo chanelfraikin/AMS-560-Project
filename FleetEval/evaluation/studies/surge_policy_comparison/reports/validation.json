@@ -1,0 +1,20 @@
+{
+  "completed_runs": 6,
+  "source_ids": true,
+  "forecasts": true,
+  "wait_limit": true,
+  "capacity": true,
+  "prior_accepted_requests": true,
+  "frozen_inputs": true,
+  "prior_dashboards_unchanged": true,
+  "forecast_queries": 6600,
+  "unit_tests_passed": 7,
+  "browser_qa": {
+    "charts_rendered": 13,
+    "location_tabs": "verified Midtown and Flatiron",
+    "zone_filter": "verified event-hour selection",
+    "console_errors_or_warnings": 0,
+    "horizontal_overflow": false,
+    "http_status": 200
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "window_seconds": 3600,
+  "max_projected_donor_drop": 0.05,
+  "minimum_projected_gain_loss_ratio": 2,
+  "reference": "shadow responsive policy on the same current fleet state and forecast",
+  "actual_rate_bound_guaranteed": false,
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config_fair.yaml": "8486fba745cd6de5a2986eef3d06ab8833ebb43c7cf50e8a77f590e236bd59ba",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/events_fair.csv": "ba3bb74a397701d0c966970fee93a578c99b72cdbb87285c5c3b5ac0f3fbfc07",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/fair_responsive_policy.py": "6126d16aeab976f7022fd5e8eec3d69d5c4a0a79658257d5cc5bbdbb640ed4f4",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/FairResponsiveZoneRepositioning.py": "ca80e1ed7d71272e3091df5d32a0b561172f9741680811e24214c5727db5f834"
+  }
+}

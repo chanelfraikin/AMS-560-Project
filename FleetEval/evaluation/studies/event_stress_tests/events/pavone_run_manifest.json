@@ -1,0 +1,16 @@
+{
+  "policy": "PavoneFCV2HiGHS",
+  "solver": "scipy.optimize.milp / HiGHS",
+  "unchanged_native_constraints": true,
+  "soft_constraints": false,
+  "nonoptimal_action": "no moves",
+  "time_limit_seconds": 30,
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config_pavone_highs.yaml": "a7feec438080a7eae27e07fa5fbf6a80d49d2ba8c1f46bdd6f1c7f45c9d70bcc",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/events_pavone_highs.csv": "eea2c1cf4b2c354c8cff7c42ef56f1c412955bac157370f343a97738d3dc2f9d",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/pavone_highs_solver.py": "0817010e57f27147934c779c2c1783bde167ab967703a7ff86a2abda1e2c47d4",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/PavoneFCV2HiGHS.py": "0aab5e391b567727d4dd8ee31c6ae2603fb25de2c2480d415cdfac041723b0a7",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/PavoneHailingFC.py": "88effda4bf7645027ecda39354d0793979c03fe2d60136bae2b30bada70a97b1"
+  }
+}

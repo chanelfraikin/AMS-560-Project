@@ -1,0 +1,224 @@
+90740-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+90740-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+90740-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+90740-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+90740-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+90740-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+90740-src.FleetSimulationBase-INFO-Initialization of travelers...
+90740-src.demand.demand-INFO-init(): 0/21800 requests removed (rq_time not in simulation time)
+90740-src.demand.demand-INFO-init(): 0/21800 requests removed (start == end)
+90740-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+90740-src.fleetctrl.FleetControlBase-INFO-Scenario monday_sample10_fleet400_event_midtown_pavone_highs_gaussian_seed0
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: PavoneFCV2HiGHS
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+90740-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+90740-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+90740-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+90740-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+90740-src.FleetSimulationBase-INFO-Initialization of scenario monday_sample10_fleet400_event_midtown_pavone_highs_gaussian_seed0 successful.
+90740-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+90740-src.routing.road.NetworkTTMatrix-INFO-update network at 0
+90740-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+90740-src.FleetSimulationBase-INFO-Saving final simulation state.
+90740-src.FleetSimulationBase-INFO-record_remaining_assignments()
+90740-src.FleetSimulationBase-INFO-	 time 86400, remaining tasks 278
+90740-src.FleetSimulationBase-INFO-	 time 86430, remaining tasks 258
+90740-src.FleetSimulationBase-INFO-	 time 86460, remaining tasks 240
+90740-src.FleetSimulationBase-INFO-	 time 86490, remaining tasks 223
+90740-src.FleetSimulationBase-INFO-	 time 86520, remaining tasks 210
+90740-src.FleetSimulationBase-INFO-	 time 86550, remaining tasks 198
+90740-src.FleetSimulationBase-INFO-	 time 86580, remaining tasks 186
+90740-src.FleetSimulationBase-INFO-	 time 86610, remaining tasks 171
+90740-src.FleetSimulationBase-INFO-	 time 86640, remaining tasks 161
+90740-src.FleetSimulationBase-INFO-	 time 86670, remaining tasks 156
+90740-src.FleetSimulationBase-INFO-	 time 86700, remaining tasks 153
+90740-src.FleetSimulationBase-INFO-	 time 86730, remaining tasks 146
+90740-src.FleetSimulationBase-INFO-	 time 86760, remaining tasks 136
+90740-src.FleetSimulationBase-INFO-	 time 86790, remaining tasks 130
+90740-src.FleetSimulationBase-INFO-	 time 86820, remaining tasks 127
+90740-src.FleetSimulationBase-INFO-	 time 86850, remaining tasks 124
+90740-src.FleetSimulationBase-INFO-	 time 86880, remaining tasks 121
+90740-src.FleetSimulationBase-INFO-	 time 86910, remaining tasks 118
+90740-src.FleetSimulationBase-INFO-	 time 86940, remaining tasks 113
+90740-src.FleetSimulationBase-INFO-	 time 86970, remaining tasks 109
+90740-src.FleetSimulationBase-INFO-	 time 87000, remaining tasks 105
+90740-src.FleetSimulationBase-INFO-	 time 87030, remaining tasks 98
+90740-src.FleetSimulationBase-INFO-	 time 87060, remaining tasks 91
+90740-src.FleetSimulationBase-INFO-	 time 87090, remaining tasks 85
+90740-src.FleetSimulationBase-INFO-	 time 87120, remaining tasks 81
+90740-src.FleetSimulationBase-INFO-	 time 87150, remaining tasks 78
+90740-src.FleetSimulationBase-INFO-	 time 87180, remaining tasks 76
+90740-src.FleetSimulationBase-INFO-	 time 87210, remaining tasks 75
+90740-src.FleetSimulationBase-INFO-	 time 87240, remaining tasks 73
+90740-src.FleetSimulationBase-INFO-	 time 87270, remaining tasks 71
+90740-src.FleetSimulationBase-INFO-	 time 87300, remaining tasks 68
+90740-src.FleetSimulationBase-INFO-	 time 87330, remaining tasks 64
+90740-src.FleetSimulationBase-INFO-	 time 87360, remaining tasks 59
+90740-src.FleetSimulationBase-INFO-	 time 87390, remaining tasks 51
+90740-src.FleetSimulationBase-INFO-	 time 87420, remaining tasks 42
+90740-src.FleetSimulationBase-INFO-	 time 87450, remaining tasks 36
+90740-src.FleetSimulationBase-INFO-	 time 87480, remaining tasks 33
+90740-src.FleetSimulationBase-INFO-	 time 87510, remaining tasks 31
+90740-src.FleetSimulationBase-INFO-	 time 87540, remaining tasks 30
+90740-src.FleetSimulationBase-INFO-	 time 87570, remaining tasks 29
+90740-src.FleetSimulationBase-INFO-	 time 87600, remaining tasks 28
+90740-src.FleetSimulationBase-INFO-	 time 87630, remaining tasks 28
+90740-src.FleetSimulationBase-INFO-	 time 87660, remaining tasks 27
+90740-src.FleetSimulationBase-INFO-	 time 87690, remaining tasks 26
+90740-src.FleetSimulationBase-INFO-	 time 87720, remaining tasks 26
+90740-src.FleetSimulationBase-INFO-	 time 87750, remaining tasks 23
+90740-src.FleetSimulationBase-INFO-	 time 87780, remaining tasks 18
+90740-src.FleetSimulationBase-INFO-	 time 87810, remaining tasks 16
+90740-src.FleetSimulationBase-INFO-	 time 87840, remaining tasks 16
+90740-src.FleetSimulationBase-INFO-	 time 87870, remaining tasks 15
+90740-src.FleetSimulationBase-INFO-	 time 87900, remaining tasks 14
+90740-src.FleetSimulationBase-INFO-	 time 87930, remaining tasks 13
+90740-src.FleetSimulationBase-INFO-	 time 87960, remaining tasks 11
+90740-src.FleetSimulationBase-INFO-	 time 87990, remaining tasks 10
+90740-src.FleetSimulationBase-INFO-	 time 88020, remaining tasks 9
+90740-src.FleetSimulationBase-INFO-	 time 88050, remaining tasks 8
+90740-src.FleetSimulationBase-INFO-	 time 88080, remaining tasks 8
+90740-src.FleetSimulationBase-INFO-	 time 88110, remaining tasks 8
+90740-src.FleetSimulationBase-INFO-	 time 88140, remaining tasks 7
+90740-src.FleetSimulationBase-INFO-	 time 88170, remaining tasks 6
+90740-src.FleetSimulationBase-INFO-	 time 88200, remaining tasks 6
+90740-src.FleetSimulationBase-INFO-	 time 88230, remaining tasks 6
+90740-src.FleetSimulationBase-INFO-	 time 88260, remaining tasks 6
+90740-src.FleetSimulationBase-INFO-	 time 88290, remaining tasks 6
+90740-src.FleetSimulationBase-INFO-	 time 88320, remaining tasks 5
+90740-src.FleetSimulationBase-INFO-	 time 88350, remaining tasks 4
+90740-src.FleetSimulationBase-INFO-	 time 88380, remaining tasks 4
+90740-src.FleetSimulationBase-INFO-	 time 88410, remaining tasks 3
+90740-src.FleetSimulationBase-INFO-	 time 88440, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88470, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88500, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88530, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88560, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88590, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88620, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88650, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88680, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88710, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88740, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88770, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88800, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88830, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88860, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88890, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88920, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88950, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 88980, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 89010, remaining tasks 2
+90740-src.FleetSimulationBase-INFO-	 time 89040, remaining tasks 1
+90740-src.FleetSimulationBase-INFO-	 time 89070, remaining tasks 0
+90740-src.FleetSimulationBase-INFO-Scenario monday_sample10_fleet400_event_midtown_pavone_highs_gaussian_seed0 finished:
+      initialization : 0:00:08 h
+          simulation : 0:07:10 h
+          evaluation : 0:00:05 h
+
+90740-src.FleetSimulationBase-INFO-General initialization of scenario monday_sample10_fleet400_event_flatiron_pavone_highs_gaussian_seed0...

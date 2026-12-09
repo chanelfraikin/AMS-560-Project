@@ -138,6 +138,8 @@ class PavoneHailingRepositioningFC(RepositioningBase):
         if self.solver_key == "Gurobi":
             alpha_od, od_reposition_trips = self._optimization_gurobi(sim_time, list_zones, v_i_e_dict, v_i_d_dict,
                                                                       number_idle_vehicles, zone_dict)
+        elif self.solver_key == "HiGHS":
+            alpha_od, od_reposition_trips = self._optimization_highs(sim_time, list_zones, v_i_e_dict, v_i_d_dict, number_idle_vehicles, zone_dict)
         elif self.solver_key == "Cplex":
             alpha_od, od_reposition_trips = self._optimization_cplex(sim_time, list_zones, v_i_e_dict, v_i_d_dict,
                                                                      number_idle_vehicles, zone_dict)
@@ -449,6 +451,8 @@ class PavoneHailingV2RepositioningFC(PavoneHailingRepositioningFC):
         if self.solver_key == "Gurobi":
             alpha_od, od_reposition_trips = self._optimization_gurobi(sim_time, list_zones, v_i_e_dict, v_i_d_dict,
                                                                       number_idle_vehicles, zone_dict)
+        elif self.solver_key == "HiGHS":
+            alpha_od, od_reposition_trips = self._optimization_highs(sim_time, list_zones, v_i_e_dict, v_i_d_dict, number_idle_vehicles, zone_dict)
         elif self.solver_key == "Cplex":
             alpha_od, od_reposition_trips = self._optimization_cplex(sim_time, list_zones, v_i_e_dict, v_i_d_dict,
                                                                      number_idle_vehicles, zone_dict)

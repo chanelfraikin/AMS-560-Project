@@ -1,0 +1,27 @@
+{
+  "objective_event_served": 280,
+  "total_event_requests_for_evaluation": 400,
+  "policy_sees_event_labels": false,
+  "fleet": 400,
+  "max_wait": 480,
+  "pooling": false,
+  "normal_horizon": 3600,
+  "detector_lookahead": 5400,
+  "decision_seconds": 300,
+  "max_committed_share": 0.9,
+  "surge_priority_over_donor_floor": true,
+  "profile_window": [
+    63000,
+    66600
+  ],
+  "output_only_flags_disabled": [
+    "route_output_flag",
+    "replay_flag"
+  ],
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/midtown_surge_target/scenarios/constant_config.yaml": "8964b4d4531660e729ef8a1a94a31a222fe29bc5603917538c4c4da7a8a0238b",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/midtown_surge_target/scenarios/full.csv": "7ff99de6e5b1507d4a543407bf9fa74bf7ac6f205acd633d07daf82722ca0c00",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/CommittedSurgeRepositioning.py": "d3209db488b1953385bd9bd3a4f18e9434a94fed082c5e16664c67cdc22acf3a",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/surge_commitment_policy.py": "f237af88b5022acc5c30caa8fec111b3c43dd749cb15033113fdf5370dd418f4"
+  }
+}

@@ -1,0 +1,49 @@
+# Event location stress tests
+
+Separate study and dashboard; the pre-event fleet-size and forecasting dashboards remain unchanged.
+
+Confirmed: Monday 2018-11-12, existing 10% sample seed 1, 400 single-seat taxis, identical zone-balanced initial state, simulation seed 0, midnight–08:00 warm-up and 08:00–24:00 scoring, 480-second maximum wait, Monday mean traffic. Greedy repositioning every 15 minutes, 60-minute horizon, unlocked, demand weight 1. Saved median XGBoost model with output scale 0.10. Active comparison: each location has an unaware XGBoost run and a Gaussian oracle run. The two learned event-uplift XGBoost results were discarded from the active dashboard at the user’s request.
+
+Scenarios: Midtown Center (TLC 161) and Flatiron (TLC 90), starting 18:00 with configurable 20-minute duration. Fixed added counts with random times (a homogeneous Poisson process conditioned on a fixed count). Final definition: outgoing pickup demand only, exactly 400 added requests in [18:00,18:20), destinations drawn from historical base-file trips starting in the respective zone. Incoming demand was explicitly dropped by the user. Event locations use the established zone representative nodes.
+
+Pre-event snapshot and preservation manifest: `../tuning_and_calibration/preserved_baselines/pre_events_2026-12-08`. Completed raw baselines remain in place and are protected by hashes. The existing no-event XGBoost run is available as a contextual reference without rerunning or changing it.
+
+## Configuration and regeneration
+
+`events/event_config.json` controls the start time, duration, fixed request count, sample scaling, seed and locations. For the current experiment: exactly 400 requests, 18:00–18:20, average 20 requests/minute, seed 0. Request times are a homogeneous Poisson process conditioned on that fixed count (uniform times within the window). Destinations are sampled with replacement from all background-file trips starting in the event's zone; choosing the exact representative origin node as destination is excluded.
+
+Create a new config and choose a distinct output folder/tag for another duration or event size. The generator refuses silent overwrites:
+
+```sh
+/Users/talhakhan/miniconda3/envs/fleetpy/bin/python FleetEval/evaluation/studies/event_stress_tests/generate_event_demand.py --config FleetEval/evaluation/studies/event_stress_tests/events/new_config.json --output-dir FleetEval/evaluation/studies/event_stress_tests/events/new_variant --tag new_variant
+```
+
+For a different size, update both `full_scale_people` and `sampled_requests` consistently with the 0.1 sample fraction. Update scenario request-file references from the new manifest before executing a new experiment. Existing scenario/result names must not be reused for changed inputs.
+
+The simulator groups requests into 30-second steps and preserves file order within each step. Generated files preserve the original background row order, then append event rows. Therefore background requests have priority over event requests within shared time steps. This is an explicit processing-order assumption and can affect absolute event service rates. Both location cases use the same convention and paired event times. An initial sorted-input attempt was stopped and archived; it is not used as evidence.
+
+## Dashboard and Gaussian event runs
+
+The active dashboard compares Gaussian event runs with the original unaware XGBoost event runs, plus the no-event XGBoost reference. The two built-in event-uplift XGBoost runs are superseded and excluded from all active plots and exports. Their previous dashboard and analysis are saved in `archived_event_aware_xgboost/`; raw historical outputs are retained for provenance.
+
+`scenarios/constant_config_gaussian.yaml` uses `GaussianNoiseForecast`, relative noise mean 0, standard deviation 0.2, seed 0 and output scale 1.0. The Gaussian oracle consumes the already sampled loaded request stream, including all 400 event pickups; applying another 0.1 scale would incorrectly shrink demand again. The model uses future OD counts, so this is a controlled oracle benchmark. It is not a deployable event predictor or an isolated awareness-only comparison with XGBoost, which uses different forecasting and destination information throughout the day.
+
+The request files, 400 taxis, initial distribution, traffic, 480-second wait, 15-minute decisions, 60-minute horizon, seed and scoring window remain unchanged. `scenarios/events_gaussian.csv` and its YAML mirror define the two new runs. `events/gaussian_run_manifest.json` records settings and input hashes.
+
+Run from `FleetEval/FleetPy`:
+
+```sh
+PYTHONPATH=../.runtime/xgboost:. /Users/talhakhan/miniconda3/envs/fleetpy/bin/python -c 'from run_scenarios import run_scenarios; run_scenarios("studies/event_stress_tests/scenarios/constant_config_gaussian.yaml", "studies/event_stress_tests/scenarios/events_gaussian.csv", n_parallel_sim=1, n_cpu_per_sim=1, evaluate=1, log_level="info", keep_old=True)'
+```
+
+After both runs finish, regenerate from the project root:
+
+```sh
+/Users/talhakhan/miniconda3/envs/fleetpy/bin/python FleetEval/evaluation/studies/event_stress_tests/build_event_dashboard.py
+```
+
+The dashboard separates event-only, matched background and overall outcomes. It includes hourly service and rejection counts, the event minute distribution and served waits, all-zone background service, fleet time, driving distance and runtime. Daily service is demand-weighted. Wait statistics describe served requests only; eventual completions during final drain count as served.
+
+`forecast_event_comparison.csv` contains venue actual demand and forecasts for each clock hour, taking exactly one 60-minute forecast issued at the hour start. `forecast_zone_hourly.csv` contains all 63 zones. `forecast_rolling.csv` contains venue forecasts at 15-minute decision times for the next 60 minutes: actual demand, Gaussian prediction and integrated XGBoost prediction for the same interval. Overlapping windows are never summed. The builder independently reconstructs Gaussian actual OD counts and seeded predictions and verifies that the controller consumed them.
+
+Gaussian completed trips before 17:00 are checked against the preserved no-event Gaussian run; event anticipation begins when the 60-minute horizon reaches the surge. XGBoost completed trips before 18:00 match its no-event reference. Forecast-model changes can affect earlier hours, so compare these checks with their respective model references. The Gaussian forecast has no loaded demand after midnight, while XGBoost may forecast beyond it. One day and seed do not establish uncertainty. See `EVENT_LOG.md` for measured results.

@@ -1,0 +1,20 @@
+{
+  "policy": "ResponsiveZoneRepositioning",
+  "forecast_lookahead_seconds": 3600,
+  "decision_seconds": 900,
+  "forecast_bin_seconds": 900,
+  "service_cycle_seconds": 900,
+  "immediate_reserve_fraction": 0.5,
+  "max_travel_seconds": 3600,
+  "deadband_vehicles": 1,
+  "uses_event_labels": false,
+  "uses_future_demand": "Gaussian oracle only",
+  "noise_seed_same_but_interval_draws_differ": true,
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config_responsive.yaml": "3822ef652e44b501414842ee15cb46115cf50e6a05586695c1c0339a1613d96c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/events_responsive.csv": "5235f826e4ebababcacabe71d4e40e62bde896bf842d7aa96942c979a62fadd0",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/responsive_policy.py": "81759065270dfbe7c1c689493676c36e17fbb84df236d2f1375d95f941583a87",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/ResponsiveZoneRepositioning.py": "fe0a767e67b67bf8451ae333ffeb4859077a4390674506e941782265c3560a54"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "changed_parameter": {
+    "op_repo_horizons": [
+      0,
+      10800
+    ]
+  },
+  "reference_horizon": [
+    0,
+    3600
+  ],
+  "noise_seed": 0,
+  "noise_key_changes_with_query_window": true,
+  "coupled_effects": [
+    "forecast lookahead",
+    "local reserve targets",
+    "maximum move travel time"
+  ],
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config_greedy_3h.yaml": "8a6c2e88baffeae49cc16ba0d8eb2c917c3aeabc42ffb8a7b29c5d196ca5b642",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/event_midtown_greedy_3h.csv": "b6a2e0ed35936f01f8323af90a0859f98b5c56877391ada2272675f42582f4de",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c"
+  }
+}

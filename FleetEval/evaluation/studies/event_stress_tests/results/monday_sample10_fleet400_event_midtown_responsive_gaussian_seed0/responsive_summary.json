@@ -1,0 +1,214 @@
+{
+  "key": "midtown",
+  "label": "Midtown Center",
+  "scenario": "monday_sample10_fleet400_event_midtown_responsive_gaussian_seed0",
+  "overall": {
+    "demand": 19443,
+    "served": 19032,
+    "served_percent": 97.88612868384509,
+    "rejected": 411,
+    "rejection_percent": 2.1138713161549143,
+    "other_unfinished": 0,
+    "wait_mean_seconds": 137.03965374106764,
+    "wait_median_seconds": 103.84999999999854,
+    "wait_p95_seconds": 398.4499999999971,
+    "wait_over_300_percent": 11.170659941151746,
+    "wait_max_seconds": 479.9400000000023,
+    "ride_mean_seconds": 620.0480275325767,
+    "direct_mean_seconds_served": 590.023456477213,
+    "mean_onboard_minus_direct_seconds": 30.024571055363637,
+    "mean_onboard_direct_ratio": 1.0834145627291758,
+    "direct_zero_count": 0,
+    "unfinished_at_midnight": 97,
+    "completions_after_midnight": 97
+  },
+  "background": {
+    "demand": 19043,
+    "served": 18954,
+    "served_percent": 99.53263666439112,
+    "rejected": 89,
+    "rejection_percent": 0.46736333560888516,
+    "other_unfinished": 0,
+    "wait_mean_seconds": 136.724468713728,
+    "wait_median_seconds": 103.84000000000015,
+    "wait_p95_seconds": 396.57300000000185,
+    "wait_over_300_percent": 11.031972143083255,
+    "wait_max_seconds": 479.9400000000023,
+    "ride_mean_seconds": 620.3085849952516,
+    "direct_mean_seconds_served": 590.2840682419591,
+    "mean_onboard_minus_direct_seconds": 30.024516753292634,
+    "mean_onboard_direct_ratio": 1.083405669693442,
+    "direct_zero_count": 0,
+    "unfinished_at_midnight": 97,
+    "completions_after_midnight": 97
+  },
+  "event": {
+    "demand": 400,
+    "served": 78,
+    "served_percent": 19.5,
+    "rejected": 322,
+    "rejection_percent": 80.5,
+    "other_unfinished": 0,
+    "wait_mean_seconds": 213.62961538461482,
+    "wait_median_seconds": 204.8199999999997,
+    "wait_p95_seconds": 477.16249999999746,
+    "wait_over_300_percent": 44.871794871794876,
+    "wait_max_seconds": 479.8899999999994,
+    "ride_mean_seconds": 556.732564102565,
+    "direct_mean_seconds_served": 526.6947976439467,
+    "mean_onboard_minus_direct_seconds": 30.037766458618268,
+    "mean_onboard_direct_ratio": 1.0855755704124803,
+    "direct_zero_count": 0,
+    "unfinished_at_midnight": 0,
+    "completions_after_midnight": 0
+  },
+  "background_18_20": {
+    "demand": 2942,
+    "served": 2876,
+    "served_percent": 97.75662814411965,
+    "rejected": 66,
+    "rejection_percent": 2.2433718558803535,
+    "other_unfinished": 0,
+    "wait_mean_seconds": 220.75845618915162,
+    "wait_median_seconds": 209.79000000000087,
+    "wait_p95_seconds": 449.62750000000597,
+    "wait_over_300_percent": 31.328233657858135,
+    "wait_max_seconds": 479.929999999993,
+    "ride_mean_seconds": 612.1475486787205,
+    "direct_mean_seconds_served": 582.1238048316568,
+    "mean_onboard_minus_direct_seconds": 30.02374384706361,
+    "mean_onboard_direct_ratio": 1.083586425494402,
+    "direct_zero_count": 0,
+    "unfinished_at_midnight": 0,
+    "completions_after_midnight": 0
+  },
+  "activity": {
+    "warmup": {
+      "start_seconds": 0,
+      "end_seconds": 28800,
+      "fleet_hours": 3200.0,
+      "time_seconds": {
+        "carrying": 1415253.6199999999,
+        "empty_driving": 207083.62,
+        "boarding": 132134.72,
+        "other": 0.0,
+        "idle": 9525886.99,
+        "repositioning": 239641.05
+      },
+      "time_percent": {
+        "carrying": 12.28518767361111,
+        "empty_driving": 1.7976008680555555,
+        "boarding": 1.1470027777777778,
+        "other": 0.0,
+        "idle": 82.68999123263889,
+        "repositioning": 2.0802174479166666
+      },
+      "vehicle_km": 9098.054685634843,
+      "empty_km": 2132.765734597633,
+      "empty_distance_percent": 23.441997309217243,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 1176.6492915485765,
+      "reposition_dispatches": 645
+    },
+    "scoring": {
+      "start_seconds": 28800,
+      "end_seconds": 86400,
+      "fleet_hours": 6400.0,
+      "time_seconds": {
+        "carrying": 11273561.77,
+        "empty_driving": 1844325.51,
+        "boarding": 1130407.45,
+        "other": 0.0,
+        "idle": 7609978.619999999,
+        "repositioning": 1181726.6500000001
+      },
+      "time_percent": {
+        "carrying": 48.93038962673611,
+        "empty_driving": 8.004885026041666,
+        "boarding": 4.906282335069444,
+        "other": 0.0,
+        "idle": 33.029421093749995,
+        "repositioning": 5.1290219184027785
+      },
+      "vehicle_km": 69651.02046514195,
+      "empty_km": 14469.782813867985,
+      "empty_distance_percent": 20.774688895060248,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 5845.7395193089305,
+      "reposition_dispatches": 3610
+    },
+    "impact": {
+      "start_seconds": 64800,
+      "end_seconds": 72000,
+      "fleet_hours": 800.0,
+      "time_seconds": {
+        "carrying": 1718009.7099999997,
+        "empty_driving": 356133.08999999997,
+        "boarding": 174645.00999999998,
+        "other": 0.0,
+        "idle": 515787.3700000001,
+        "repositioning": 115424.82
+      },
+      "time_percent": {
+        "carrying": 59.653114930555546,
+        "empty_driving": 12.365732291666667,
+        "boarding": 6.064062847222221,
+        "other": 0.0,
+        "idle": 17.90928368055556,
+        "repositioning": 4.00780625
+      },
+      "vehicle_km": 10613.918793920948,
+      "empty_km": 2239.399778126417,
+      "empty_distance_percent": 21.09870841869469,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 572.6704883660975,
+      "reposition_dispatches": 414
+    },
+    "drain": {
+      "start_seconds": 86400,
+      "end_seconds": 88887.58,
+      "fleet_hours": 276.39777777777795,
+      "time_seconds": {
+        "carrying": 53980.72999999995,
+        "empty_driving": 468.4600000000064,
+        "boarding": 3277.829999999987,
+        "other": 0.0,
+        "idle": 937304.9800000008,
+        "repositioning": 0.0
+      },
+      "time_percent": {
+        "carrying": 5.425024521824415,
+        "empty_driving": 0.04707989290796739,
+        "boarding": 0.329419556355975,
+        "other": 0.0,
+        "idle": 94.19847602891164,
+        "repositioning": 0.0
+      },
+      "vehicle_km": 268.26820422321236,
+      "empty_km": 2.1856695343821757,
+      "empty_distance_percent": 0.8147329798963395,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 0.0,
+      "reposition_dispatches": 0
+    }
+  },
+  "preposition": {
+    "instructions": 236,
+    "arrived_vehicles": 65,
+    "greedy_instructions": 0
+  },
+  "runtime_seconds": {
+    "initialization": 10,
+    "simulation": 595,
+    "evaluation": 3
+  },
+  "parameters": {
+    "op_responsive_bin_seconds": 900,
+    "op_responsive_service_seconds": 900,
+    "op_responsive_reserve_fraction": 0.5,
+    "op_responsive_max_travel_seconds": 3600,
+    "op_responsive_deadband": 1
+  },
+  "decision_count": 96,
+  "dispatch_count": 4255
+}

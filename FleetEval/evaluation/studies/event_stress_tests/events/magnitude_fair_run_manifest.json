@@ -1,0 +1,14 @@
+{
+  "priority": "forecast requests * (1 - projected service fraction)^2",
+  "window_seconds": 3600,
+  "max_projected_donor_drop": 0.05,
+  "minimum_projected_gain_loss_ratio": 2,
+  "actual_bound_guaranteed": false,
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config_magnitude_fair.yaml": "c2a1c2f8797acefc8fa2690518fb883fbb4b6a02645039557693e10a1eafd007",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/events_magnitude_fair.csv": "d303b68079c720d37e293cbd9b369cc1fcf3eb9359673c827b6b3a79d295ed5f",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/magnitude_fair_policy.py": "a2492c7e22a87a718f50117d46e51a8ddaba159230674bece9c56cb1da9cacc7",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/MagnitudeFairZoneRepositioning.py": "d6839ffce62a1d7bb500a5f6a8ba8e4e6eeef375c8022e88315d5189d6c55a12"
+  }
+}

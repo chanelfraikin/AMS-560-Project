@@ -1,0 +1,19 @@
+Auditing monday_sample5_fleet200_midtown_greedy_seed0
+Auditing monday_sample5_fleet200_flatiron_greedy_seed0
+Auditing monday_sample5_fleet200_midtown_reservation5_seed0
+Auditing monday_sample5_fleet200_flatiron_reservation5_seed0
+Auditing monday_sample5_fleet200_midtown_reservation15_seed0
+Auditing monday_sample5_fleet200_flatiron_reservation15_seed0
+# Surge policy comparison: run log
+
+Completed 2026-12-09. Monday 2018-11-12, existing 5% sample; 200 vehicles, 200 event requests per location. Full midnight–midnight loading, 00–08 warm-up, 08–24 request-cohort scoring. Event 18:00–18:20; accepted trips can complete after midnight.
+
+| Location | Policy | Event served | Background served | Background 17–18 | Overall served | Simulation seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| midtown | Greedy · 15 min | 10/200 (5.00%) | 8923/9478 (94.14%) | 97.06% | 92.30% | 86 |
+| flatiron | Greedy · 15 min | 23/200 (11.50%) | 8914/9478 (94.05%) | 97.06% | 92.34% | 93 |
+| midtown | Surge Reservation · 5 min | 158/200 (79.00%) | 9114/9478 (96.16%) | 64.41% | 95.80% | 80 |
+| flatiron | Surge Reservation · 5 min | 171/200 (85.50%) | 9030/9478 (95.27%) | 61.76% | 95.07% | 88 |
+| midtown | Surge Reservation · 15 min | 154/200 (77.00%) | 9054/9478 (95.53%) | 63.68% | 95.14% | 73 |
+| flatiron | Surge Reservation · 15 min | 170/200 (85.00%) | 8969/9478 (94.63%) | 60.59% | 94.43% | 78 |
+

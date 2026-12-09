@@ -1,0 +1,4 @@
+- scenario_name: monday_sample10_fleet400_event_midtown_pavone_highs_gaussian_seed0
+  rq_file: 2018-11-12_sample_10_1_event_midtown_1800_20min_seed0.csv
+- scenario_name: monday_sample10_fleet400_event_flatiron_pavone_highs_gaussian_seed0
+  rq_file: 2018-11-12_sample_10_1_event_flatiron_1800_20min_seed0.csv

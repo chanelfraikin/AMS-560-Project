@@ -1,0 +1,18 @@
+12764-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+12764-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+12764-src.simulation.Vehicles-WARNING-First node in position (1589, 3966, np.float64(0.1151553227277381)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (119, 4245, np.float64(0.5656668736173842)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (1732, 3794, np.float64(0.3257250557154105)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (2343, 1594, np.float64(0.706724666340504)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (1079, 1961, np.float64(0.36520688065101803)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (3799, 3800, np.float64(0.2141889002736599)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (2926, 1310, np.float64(0.4055860197892288)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (2417, 2047, np.float64(0.9495378896922281)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (3461, 3701, np.float64(0.8001649853537937)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (3124, 3125, np.float64(0.30175394771913366)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (1647, 1635, np.float64(0.25888796636077505)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (3481, 3478, np.float64(0.8347585843449106)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (3483, 3482, np.float64(0.9475637984450047)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (1306, 1309, np.float64(0.9482218288612047)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (220, 2229, np.float64(0.966740684842464)) not found in currently assigned route []!
+12764-src.simulation.Vehicles-WARNING-First node in position (2879, 4362, np.float64(0.2735526441943837)) not found in currently assigned route []!

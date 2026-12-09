@@ -1,0 +1,226 @@
+19563-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+19563-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+19563-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+19563-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+19563-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+19563-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+19563-src.FleetSimulationBase-INFO-Initialization of travelers...
+19563-src.demand.demand-INFO-init(): 0/10900 requests removed (rq_time not in simulation time)
+19563-src.demand.demand-INFO-init(): 0/10900 requests removed (start == end)
+19563-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+19563-src.fleetctrl.FleetControlBase-INFO-Scenario monday_sample5_fleet200_midtown_reservation15_seed0
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: ReservedSurgeRepositioning
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+19563-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+19563-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+19563-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+19563-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+19563-src.FleetSimulationBase-INFO-Initialization of scenario monday_sample5_fleet200_midtown_reservation15_seed0 successful.
+19563-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+19563-src.routing.road.NetworkTTMatrix-INFO-update network at 0
+19563-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (1272, 477, np.float64(0.24478731459827693)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3217, 1405, np.float64(0.032901520779353745)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (2165, 875, np.float64(0.03619167285724124)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (724, 3797, np.float64(0.31717066031295094)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2183, 3959, np.float64(0.9738850150688229)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (1169, 727, np.float64(0.55894983586867)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (4172, 3795, np.float64(0.9219006122376259)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3131, 3132, np.float64(0.7304137613015573)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (3601, 3602, np.float64(0.05494553970146329)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2182, 3958, np.float64(0.4435125001055544)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3593, 3594, np.float64(0.9870456233806122)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2229, 2879, np.float64(0.8889050871131692)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (1357, 1375, np.float64(0.7810821033020302)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3176, 3178, np.float64(0.21884211535509657)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (521, 3801, np.float64(0.395476279767966)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (1227, 1154, np.float64(0.4828063163506139)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2611, 2609, np.float64(0.8657800182223406)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (956, 3091, np.float64(0.5356367582878406)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (2368, 2367, np.float64(0.1506889651694976)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3590, 3068, np.float64(0.09212425818228623)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (1453, 247, np.float64(0.3523282853742984)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2393, 2585, np.float64(0.44670864783844144)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2831, 1367, np.float64(0.440401810868514)) not found in currently assigned route []!
+19563-src.simulation.Vehicles-WARNING-First node in position (2373, 2370, np.float64(0.39312617114080095)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (4248, 2589, np.float64(0.3361595380199989)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (2655, 2963, np.float64(0.009212425818180745)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (3593, 3071, np.float64(0.36191672857289114)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (1320, 1317, np.float64(0.4310099222097255)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.simulation.Vehicles-WARNING-First node in position (548, 547, np.float64(0.40457258257149514)) not found in currently assigned route []!
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.fleetctrl.FleetControlBase-INFO-Calling repositioning algorithm! (because of activated vehicles? False)
+19563-src.FleetSimulationBase-INFO-Saving final simulation state.
+19563-src.FleetSimulationBase-INFO-record_remaining_assignments()
+19563-src.FleetSimulationBase-INFO-	 time 86400, remaining tasks 83
+19563-src.FleetSimulationBase-INFO-	 time 86430, remaining tasks 79
+19563-src.FleetSimulationBase-INFO-	 time 86460, remaining tasks 77
+19563-src.FleetSimulationBase-INFO-	 time 86490, remaining tasks 75
+19563-src.FleetSimulationBase-INFO-	 time 86520, remaining tasks 70
+19563-src.FleetSimulationBase-INFO-	 time 86550, remaining tasks 64
+19563-src.FleetSimulationBase-INFO-	 time 86580, remaining tasks 62
+19563-src.FleetSimulationBase-INFO-	 time 86610, remaining tasks 62
+19563-src.FleetSimulationBase-INFO-	 time 86640, remaining tasks 61
+19563-src.FleetSimulationBase-INFO-	 time 86670, remaining tasks 59
+19563-src.FleetSimulationBase-INFO-	 time 86700, remaining tasks 56
+19563-src.FleetSimulationBase-INFO-	 time 86730, remaining tasks 52
+19563-src.FleetSimulationBase-INFO-	 time 86760, remaining tasks 49
+19563-src.FleetSimulationBase-INFO-	 time 86790, remaining tasks 46
+19563-src.FleetSimulationBase-INFO-	 time 86820, remaining tasks 44
+19563-src.FleetSimulationBase-INFO-	 time 86850, remaining tasks 40
+19563-src.FleetSimulationBase-INFO-	 time 86880, remaining tasks 36
+19563-src.FleetSimulationBase-INFO-	 time 86910, remaining tasks 35
+19563-src.FleetSimulationBase-INFO-	 time 86940, remaining tasks 33
+19563-src.FleetSimulationBase-INFO-	 time 86970, remaining tasks 31
+19563-src.FleetSimulationBase-INFO-	 time 87000, remaining tasks 30
+19563-src.FleetSimulationBase-INFO-	 time 87030, remaining tasks 30
+19563-src.FleetSimulationBase-INFO-	 time 87060, remaining tasks 30
+19563-src.FleetSimulationBase-INFO-	 time 87090, remaining tasks 29
+19563-src.FleetSimulationBase-INFO-	 time 87120, remaining tasks 27
+19563-src.FleetSimulationBase-INFO-	 time 87150, remaining tasks 25
+19563-src.FleetSimulationBase-INFO-	 time 87180, remaining tasks 23
+19563-src.FleetSimulationBase-INFO-	 time 87210, remaining tasks 21
+19563-src.FleetSimulationBase-INFO-	 time 87240, remaining tasks 20
+19563-src.FleetSimulationBase-INFO-	 time 87270, remaining tasks 19
+19563-src.FleetSimulationBase-INFO-	 time 87300, remaining tasks 18
+19563-src.FleetSimulationBase-INFO-	 time 87330, remaining tasks 17
+19563-src.FleetSimulationBase-INFO-	 time 87360, remaining tasks 14
+19563-src.FleetSimulationBase-INFO-	 time 87390, remaining tasks 12
+19563-src.FleetSimulationBase-INFO-	 time 87420, remaining tasks 12
+19563-src.FleetSimulationBase-INFO-	 time 87450, remaining tasks 11
+19563-src.FleetSimulationBase-INFO-	 time 87480, remaining tasks 10
+19563-src.FleetSimulationBase-INFO-	 time 87510, remaining tasks 9
+19563-src.FleetSimulationBase-INFO-	 time 87540, remaining tasks 8
+19563-src.FleetSimulationBase-INFO-	 time 87570, remaining tasks 8
+19563-src.FleetSimulationBase-INFO-	 time 87600, remaining tasks 8
+19563-src.FleetSimulationBase-INFO-	 time 87630, remaining tasks 7
+19563-src.FleetSimulationBase-INFO-	 time 87660, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87690, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87720, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87750, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87780, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87810, remaining tasks 6
+19563-src.FleetSimulationBase-INFO-	 time 87840, remaining tasks 5
+19563-src.FleetSimulationBase-INFO-	 time 87870, remaining tasks 4
+19563-src.FleetSimulationBase-INFO-	 time 87900, remaining tasks 4
+19563-src.FleetSimulationBase-INFO-	 time 87930, remaining tasks 4
+19563-src.FleetSimulationBase-INFO-	 time 87960, remaining tasks 3
+19563-src.FleetSimulationBase-INFO-	 time 87990, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88020, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88050, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88080, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88110, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88140, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88170, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88200, remaining tasks 2
+19563-src.FleetSimulationBase-INFO-	 time 88230, remaining tasks 1
+19563-src.FleetSimulationBase-INFO-	 time 88260, remaining tasks 0
+19563-src.FleetSimulationBase-INFO-Scenario monday_sample5_fleet200_midtown_reservation15_seed0 finished:
+      initialization : 0:00:06 h
+          simulation : 0:01:13 h
+          evaluation : 0:00:00 h
+
+19563-src.FleetSimulationBase-INFO-General initialization of scenario monday_sample5_fleet200_flatiron_reservation15_seed0...

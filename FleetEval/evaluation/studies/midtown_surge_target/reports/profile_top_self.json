@@ -1,0 +1,317 @@
+[
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'copy' of 'dict' objects>",
+    "primitive_calls": 3739104,
+    "calls": 3739104,
+    "self_seconds": 8.5695992,
+    "cumulative_seconds": 8.5695992
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 842,
+    "function": "update_tt_and_check_plan",
+    "primitive_calls": 667194,
+    "calls": 667194,
+    "self_seconds": 6.723776784,
+    "cumulative_seconds": 23.316936708
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 351,
+    "function": "get_latest_start_time",
+    "primitive_calls": 1143617,
+    "calls": 1143617,
+    "self_seconds": 4.957993278,
+    "cumulative_seconds": 5.512494715000001
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 219,
+    "function": "__init__",
+    "primitive_calls": 1275745,
+    "calls": 1275745,
+    "self_seconds": 4.502680281,
+    "cumulative_seconds": 4.502680281
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'items' of 'dict' objects>",
+    "primitive_calls": 790484,
+    "calls": 790484,
+    "self_seconds": 3.188573469,
+    "cumulative_seconds": 3.188573469
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 416,
+    "function": "return_travel_costs_1to1",
+    "primitive_calls": 1694100,
+    "calls": 1694100,
+    "self_seconds": 2.620810232,
+    "cumulative_seconds": 4.232379418
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/pooling/objectives.py",
+    "line": 250,
+    "function": "control_f",
+    "primitive_calls": 141411,
+    "calls": 141411,
+    "self_seconds": 1.978478747,
+    "cumulative_seconds": 2.437368161
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/pooling/immediate/insertion.py",
+    "line": 17,
+    "function": "simple_insert",
+    "primitive_calls": 434102,
+    "calls": 434102,
+    "self_seconds": 1.71473801,
+    "cumulative_seconds": 41.757328419000004
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'keys' of 'dict' objects>",
+    "primitive_calls": 682359,
+    "calls": 682359,
+    "self_seconds": 1.6534632180000002,
+    "cumulative_seconds": 1.6534632180000002
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 320,
+    "function": "copy",
+    "primitive_calls": 617117,
+    "calls": 617117,
+    "self_seconds": 1.24931344,
+    "cumulative_seconds": 13.578317311000001
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 337,
+    "function": "get_earliest_start_time",
+    "primitive_calls": 1273411,
+    "calls": 1273411,
+    "self_seconds": 1.1069283490000001,
+    "cumulative_seconds": 1.3399752820000002
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 685,
+    "function": "_get_od_nodes_and_section_overheads",
+    "primitive_calls": 1696288,
+    "calls": 1696288,
+    "self_seconds": 0.9136819970000001,
+    "cumulative_seconds": 1.613631464
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 666,
+    "function": "_get_section_overhead",
+    "primitive_calls": 3391182,
+    "calls": 3391182,
+    "self_seconds": 0.699949467,
+    "cumulative_seconds": 0.699949467
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 483,
+    "function": "__init__",
+    "primitive_calls": 658401,
+    "calls": 658401,
+    "self_seconds": 0.5857293370000001,
+    "cumulative_seconds": 1.2550220170000002
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/pooling/immediate/insertion.py",
+    "line": 591,
+    "function": "insert_prq_in_selected_veh_list",
+    "primitive_calls": 1985,
+    "calls": 1985,
+    "self_seconds": 0.560072851,
+    "cumulative_seconds": 44.532594206000006
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 762,
+    "function": "return_intermediary_plan_state",
+    "primitive_calls": 93411,
+    "calls": 93411,
+    "self_seconds": 0.541176563,
+    "cumulative_seconds": 1.068851011
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 754,
+    "function": "_compute_d_surround_prev",
+    "primitive_calls": 47,
+    "calls": 47,
+    "self_seconds": 0.46855675,
+    "cumulative_seconds": 0.47057179200000004
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 714,
+    "function": "_lookup_dijkstra_1to1",
+    "primitive_calls": 2187,
+    "calls": 2187,
+    "self_seconds": 0.35635151600000003,
+    "cumulative_seconds": 0.359679354
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 578,
+    "function": "copy",
+    "primitive_calls": 436372,
+    "calls": 436372,
+    "self_seconds": 0.35054657,
+    "cumulative_seconds": 14.283605444
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 467,
+    "function": "return_travel_costs_Xto1",
+    "primitive_calls": 1985,
+    "calls": 1985,
+    "self_seconds": 0.337846276,
+    "cumulative_seconds": 2.305602
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/simulation/Vehicles.py",
+    "line": 519,
+    "function": "get_nr_pax_without_currently_boarding",
+    "primitive_calls": 666235,
+    "calls": 666235,
+    "self_seconds": 0.31611968900000004,
+    "cumulative_seconds": 0.462298162
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.len>",
+    "primitive_calls": 7007359,
+    "calls": 7027807,
+    "self_seconds": 0.278368035,
+    "cumulative_seconds": 0.282693226
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/simulation/Vehicles.py",
+    "line": 532,
+    "function": "get_nr_parcels_without_currently_boarding",
+    "primitive_calls": 666235,
+    "calls": 666235,
+    "self_seconds": 0.271860457,
+    "cumulative_seconds": 0.386719998
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'values' of 'dict' objects>",
+    "primitive_calls": 6251078,
+    "calls": 6251078,
+    "self_seconds": 0.268106764,
+    "cumulative_seconds": 0.268106764
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'get' of 'dict' objects>",
+    "primitive_calls": 4337040,
+    "calls": 4337040,
+    "self_seconds": 0.249989012,
+    "cumulative_seconds": 0.249989012
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/routing/road/NetworkTTMatrix.py",
+    "line": 344,
+    "function": "move_along_route",
+    "primitive_calls": 27995,
+    "calls": 27995,
+    "self_seconds": 0.24430776,
+    "cumulative_seconds": 0.564635236
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 385,
+    "function": "get_departure_time",
+    "primitive_calls": 1270577,
+    "calls": 1270577,
+    "self_seconds": 0.235647721,
+    "cumulative_seconds": 0.235647721
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 305,
+    "function": "get_list_boarding_rids",
+    "primitive_calls": 1285022,
+    "calls": 1285022,
+    "self_seconds": 0.21529925600000002,
+    "cumulative_seconds": 0.29276728
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 310,
+    "function": "get_list_alighting_rids",
+    "primitive_calls": 1283759,
+    "calls": 1283759,
+    "self_seconds": 0.20438208700000002,
+    "cumulative_seconds": 0.269610685
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 884,
+    "function": "<dictcomp>",
+    "primitive_calls": 572824,
+    "calls": 572824,
+    "self_seconds": 0.18315546600000002,
+    "cumulative_seconds": 0.27450479
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<method 'round' of 'numpy.generic' objects>",
+    "primitive_calls": 103997,
+    "calls": 103997,
+    "self_seconds": 0.178188134,
+    "cumulative_seconds": 0.178188134
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 582,
+    "function": "<listcomp>",
+    "primitive_calls": 436372,
+    "calls": 436372,
+    "self_seconds": 0.177896469,
+    "cumulative_seconds": 13.756213780000001
+  },
+  {
+    "file": "~",
+    "line": 0,
+    "function": "<built-in method builtins.min>",
+    "primitive_calls": 1039881,
+    "calls": 1039881,
+    "self_seconds": 0.16280709100000001,
+    "cumulative_seconds": 0.25123283700000004
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 297,
+    "function": "get_pos",
+    "primitive_calls": 2340604,
+    "calls": 2340604,
+    "self_seconds": 0.151736915,
+    "cumulative_seconds": 0.151736915
+  },
+  {
+    "file": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/planning/VehiclePlan.py",
+    "line": 437,
+    "function": "set_planned_arrival_and_departure_soc",
+    "primitive_calls": 1267140,
+    "calls": 1267140,
+    "self_seconds": 0.151611397,
+    "cumulative_seconds": 0.151611397
+  }
+]

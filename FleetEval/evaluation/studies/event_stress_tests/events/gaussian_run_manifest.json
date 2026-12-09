@@ -1,0 +1,20 @@
+{
+  "forecast_model": "GaussianNoiseForecast",
+  "noise_mean": 0,
+  "noise_std": 0.2,
+  "noise_mode": "relative",
+  "noise_seed": 0,
+  "output_scale": 1,
+  "uses_future_loaded_demand": true,
+  "includes_injected_event_requests": true,
+  "replaces_active_runs": [
+    "monday_sample10_fleet400_event_midtown_xgboost_aware_seed0",
+    "monday_sample10_fleet400_event_flatiron_xgboost_aware_seed0"
+  ],
+  "inputs": {
+    "scenarios/constant_config_gaussian.yaml": "a22db55e76a43514cfdbf72b5b365a98916354aadc30306b9c69a20afe909e05",
+    "scenarios/events_gaussian.csv": "af5394ec4e3c83a7baab982e4315238a2f22040090066c50f726e08396c5a8f3",
+    "events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "events/event_config.json": "abadfcc97e3f40dd495839f0d716da68308044c190ea5b885da54b58d1098733"
+  }
+}

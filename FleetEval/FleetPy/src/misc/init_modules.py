@@ -144,9 +144,15 @@ def get_src_pt_control_modules():
 
 def get_src_repositioning_strategies():
     repo_dict = {}  # str -> (module path, class name)
+    repo_dict["MagnitudeFairZoneRepositioning"] = ("src.fleetctrl.repositioning.MagnitudeFairZoneRepositioning", "MagnitudeFairZoneRepositioning")
+    repo_dict["FairResponsiveZoneRepositioning"] = ("src.fleetctrl.repositioning.FairResponsiveZoneRepositioning", "FairResponsiveZoneRepositioning")
+    repo_dict["ReservedSurgeRepositioning"] = ("src.fleetctrl.repositioning.ReservedSurgeRepositioning", "ReservedSurgeRepositioning")
+    repo_dict["CommittedSurgeRepositioning"] = ("src.fleetctrl.repositioning.CommittedSurgeRepositioning", "CommittedSurgeRepositioning")
+    repo_dict["ResponsiveZoneRepositioning"] = ("src.fleetctrl.repositioning.ResponsiveZoneRepositioning", "ResponsiveZoneRepositioning")
     repo_dict["GreedyZoneRepositioning"] = ("src.fleetctrl.repositioning.GreedyZoneRepositioning", "GreedyZoneRepositioning")
     repo_dict["EventAwareRepositioning"] = ("src.fleetctrl.repositioning.EventAwareRepositioning", "EventAwareRepositioning")
     repo_dict["PavoneFC"] = ("src.fleetctrl.repositioning.PavoneHailingFC", "PavoneHailingRepositioningFC")
+    repo_dict["PavoneFCV2HiGHS"] = ("src.fleetctrl.repositioning.PavoneFCV2HiGHS", "PavoneFCV2HiGHS")
     repo_dict["PavoneFCV2"] = ("src.fleetctrl.repositioning.PavoneHailingFC", "PavoneHailingV2RepositioningFC")
     repo_dict["DensityFrontiers"] = ("src.fleetctrl.repositioning.FrontiersDensityBasedRepositioning", "DensityRepositioning")
     repo_dict["AlonsoMoraRepositioning"] = ("src.fleetctrl.repositioning.AlonsoMoraRepositioning", "AlonsoMoraRepositioning")

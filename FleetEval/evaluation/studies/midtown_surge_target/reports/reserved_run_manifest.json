@@ -1,0 +1,17 @@
+{
+  "objective_event_served": 280,
+  "policy_sees_event_labels": false,
+  "priority": "70% surge service, measure background loss",
+  "fleet": 400,
+  "decision_seconds": 300,
+  "normal_horizon": 3600,
+  "detector_lookahead": 5400,
+  "stage_latest_arrival_slack": 120,
+  "compatible_trips_before_deadline": true,
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/midtown_surge_target/scenarios/reserved_config.yaml": "e082150ef7bced005dfb6c4179342e65f57ed208c84f528a62b280fb3c915f5c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/midtown_surge_target/scenarios/reserved_full.csv": "b092e01113a2010ba67bb592f8051862e296ff829a52c4017bc5c487f9d0e093",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/ReservedSurgeRepositioning.py": "2e09829595dcfe26b8f76190762e3a38be465d0dc32281648f8dc1bea73c5250",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/src/fleetctrl/repositioning/surge_commitment_policy.py": "f237af88b5022acc5c30caa8fec111b3c43dd749cb15033113fdf5370dd418f4"
+  }
+}

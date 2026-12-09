@@ -114,3 +114,7 @@ The raw downloads are not committed, about 130 MB, and are only needed to rebuil
 To have a language model read the messages instead of the built-in regex, run the three-step pipeline in `src/llm_pipeline.py` once (dump the unique messages, extract them with Qwen3-8B on a GPU machine, score the accuracy) and pass the resulting cache to the harness with `--claims-cache`. The simulation itself never needs the model. Section 5b of `docs/00_system_overview.txt` has the commands.
 
 Details for each component are in `docs/01` to `docs/07`; the overall design and data contracts are in `docs/00_system_overview.txt`. `requirements.txt` pins the Python packages.
+
+## FleetEval experiments and decision history
+
+The Manhattan simulation [work log](FleetEval/evaluation/WORK_LOG.md) tracks fleet calibration, forecast tests and repositioning experiments. The [decision record](FleetEval/evaluation/DECISIONS.md) explains the move from greedy and fairness variants to the general Surge Reservation policy, including service trade-offs and superseded settings. The latest [5% comparison dashboard](FleetEval/evaluation/studies/surge_policy_comparison/dashboard/index.html) compares greedy with five- and 15-minute Surge Reservation decisions for Midtown and Flatiron; earlier baselines remain preserved in their own studies.
