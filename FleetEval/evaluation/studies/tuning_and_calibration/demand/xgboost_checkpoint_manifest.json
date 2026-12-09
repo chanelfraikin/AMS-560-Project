@@ -1,0 +1,10 @@
+{
+  "model_dir": "/Users/talhakhan/Documents/AMS-560-Project/Demand_Predictor/saved_models",
+  "quantile": "median",
+  "sha256": {
+    "metadata.json": "4a26d8dbddf9464583f719308cf9659b8fc4ec1e2978a6afb1352fb0750a3aa7",
+    "model_median.json": "0834167b2d630a534081680e59a14da57754f69bec12348072d4120b301115a7",
+    "event_uplift.json": "6c4ff33f4f3f2af7bac31efcb5962b08b4455d39347de133b6523b6c891ce6c1"
+  },
+  "training_period": "Not recorded in saved metadata; held-out status of 2018-11-12 cannot be verified."
+}

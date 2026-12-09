@@ -1,0 +1,677 @@
+{
+  "demand": 47483,
+  "served": 39018,
+  "served_percent": 82.17256702398753,
+  "rejected": 8465,
+  "rejection_percent": 17.827432976012467,
+  "other_unfinished": 0,
+  "wait_mean_seconds": 321.7501581321442,
+  "wait_median_seconds": 360.1449999999968,
+  "wait_p95_seconds": 470.44150000000155,
+  "wait_over_300_percent": 65.05715310882158,
+  "wait_max_seconds": 480.02999999999884,
+  "ride_mean_seconds": 613.343137269978,
+  "direct_mean_seconds_served": 583.3187429982129,
+  "mean_onboard_minus_direct_seconds": 30.024394271765136,
+  "mean_onboard_direct_ratio": 1.0847326183206536,
+  "direct_zero_count": 0,
+  "unfinished_at_midnight": 272,
+  "completions_after_midnight": 272,
+  "trips_per_vehicle_hour": 2.438625,
+  "trips_per_vehicle_hour_basis": "Completed requests arriving during scoring / fleet \u00d7 16 scoring hours; includes their eventual completions during drain.",
+  "fleet": 1000,
+  "scenario": "monday_sample25_unpooled_fleet1000_seed0",
+  "activity": {
+    "warmup": {
+      "start_seconds": 0,
+      "end_seconds": 28800,
+      "fleet_hours": 8000.0,
+      "time_seconds": {
+        "carrying": 3464211.2299999995,
+        "empty_driving": 611621.1299999999,
+        "boarding": 316445.56,
+        "other": 0.0,
+        "idle": 24407722.08
+      },
+      "time_percent": {
+        "carrying": 12.028511215277776,
+        "empty_driving": 2.1236844791666663,
+        "boarding": 1.0987693055555556,
+        "other": 0.0,
+        "idle": 84.749035
+      },
+      "vehicle_km": 19880.43210258912,
+      "empty_km": 2835.869178944236,
+      "empty_distance_percent": 14.264625458391862,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    },
+    "scoring": {
+      "start_seconds": 28800,
+      "end_seconds": 86400,
+      "fleet_hours": 16000.0,
+      "time_seconds": {
+        "carrying": 22908041.72,
+        "empty_driving": 3812848.3000000003,
+        "boarding": 2260727.2199999997,
+        "other": 0.0,
+        "idle": 28618382.76
+      },
+      "time_percent": {
+        "carrying": 39.77090576388889,
+        "empty_driving": 6.619528298611111,
+        "boarding": 3.924873645833333,
+        "other": 0.0,
+        "idle": 49.684692291666664
+      },
+      "vehicle_km": 130205.75514312179,
+      "empty_km": 17812.69081840579,
+      "empty_distance_percent": 13.680417427652204,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    },
+    "drain": {
+      "start_seconds": 86400,
+      "end_seconds": 89341.17,
+      "fleet_hours": 816.9916666666661,
+      "time_seconds": {
+        "carrying": 147220.24000000005,
+        "empty_driving": 7870.099999999933,
+        "boarding": 10657.219999999972,
+        "other": 0.0,
+        "idle": 2775422.439999998
+      },
+      "time_percent": {
+        "carrying": 5.005499172098184,
+        "empty_driving": 0.26758398868477296,
+        "boarding": 0.36234627716180906,
+        "other": 0.0,
+        "idle": 94.36457056205523
+      },
+      "vehicle_km": 755.762566289093,
+      "empty_km": 34.80935164997621,
+      "empty_distance_percent": 4.605858136225947,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    }
+  },
+  "rejection_reasons": {
+    "no_vehicle_available": 8465
+  },
+  "runtime_seconds": {
+    "initialization": 14,
+    "simulation": 885,
+    "evaluation": 5
+  },
+  "whole_day_served_zone_flows": [
+    {
+      "fleet": 1000,
+      "zone_id": 0,
+      "zone_name": "Alphabet City",
+      "initial_vehicles": 16,
+      "served_pickups": 48,
+      "served_destinations": 180,
+      "served_net_inflow": 132
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 1,
+      "zone_name": "Battery Park",
+      "initial_vehicles": 16,
+      "served_pickups": 17,
+      "served_destinations": 33,
+      "served_net_inflow": 16
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 2,
+      "zone_name": "Battery Park City",
+      "initial_vehicles": 16,
+      "served_pickups": 461,
+      "served_destinations": 430,
+      "served_net_inflow": -31
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 3,
+      "zone_name": "Bloomingdale",
+      "initial_vehicles": 15,
+      "served_pickups": 174,
+      "served_destinations": 180,
+      "served_net_inflow": 6
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 4,
+      "zone_name": "Central Harlem",
+      "initial_vehicles": 16,
+      "served_pickups": 166,
+      "served_destinations": 256,
+      "served_net_inflow": 90
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 5,
+      "zone_name": "Central Harlem North",
+      "initial_vehicles": 15,
+      "served_pickups": 66,
+      "served_destinations": 146,
+      "served_net_inflow": 80
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 6,
+      "zone_name": "Central Park",
+      "initial_vehicles": 16,
+      "served_pickups": 859,
+      "served_destinations": 717,
+      "served_net_inflow": -142
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 7,
+      "zone_name": "Chinatown",
+      "initial_vehicles": 16,
+      "served_pickups": 43,
+      "served_destinations": 89,
+      "served_net_inflow": 46
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 8,
+      "zone_name": "Clinton East",
+      "initial_vehicles": 16,
+      "served_pickups": 1418,
+      "served_destinations": 1194,
+      "served_net_inflow": -224
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 9,
+      "zone_name": "Clinton West",
+      "initial_vehicles": 16,
+      "served_pickups": 419,
+      "served_destinations": 508,
+      "served_net_inflow": 89
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 10,
+      "zone_name": "East Chelsea",
+      "initial_vehicles": 16,
+      "served_pickups": 1073,
+      "served_destinations": 1023,
+      "served_net_inflow": -50
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 11,
+      "zone_name": "East Harlem North",
+      "initial_vehicles": 16,
+      "served_pickups": 147,
+      "served_destinations": 368,
+      "served_net_inflow": 221
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 12,
+      "zone_name": "East Harlem South",
+      "initial_vehicles": 16,
+      "served_pickups": 398,
+      "served_destinations": 654,
+      "served_net_inflow": 256
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 13,
+      "zone_name": "East Village",
+      "initial_vehicles": 16,
+      "served_pickups": 894,
+      "served_destinations": 784,
+      "served_net_inflow": -110
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 14,
+      "zone_name": "Financial District North",
+      "initial_vehicles": 16,
+      "served_pickups": 305,
+      "served_destinations": 325,
+      "served_net_inflow": 20
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 15,
+      "zone_name": "Financial District South",
+      "initial_vehicles": 16,
+      "served_pickups": 139,
+      "served_destinations": 179,
+      "served_net_inflow": 40
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 16,
+      "zone_name": "Flatiron",
+      "initial_vehicles": 16,
+      "served_pickups": 815,
+      "served_destinations": 645,
+      "served_net_inflow": -170
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 17,
+      "zone_name": "Garment District",
+      "initial_vehicles": 16,
+      "served_pickups": 1022,
+      "served_destinations": 776,
+      "served_net_inflow": -246
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 18,
+      "zone_name": "Gramercy",
+      "initial_vehicles": 16,
+      "served_pickups": 1085,
+      "served_destinations": 925,
+      "served_net_inflow": -160
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 19,
+      "zone_name": "Greenwich Village North",
+      "initial_vehicles": 16,
+      "served_pickups": 720,
+      "served_destinations": 637,
+      "served_net_inflow": -83
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 20,
+      "zone_name": "Greenwich Village South",
+      "initial_vehicles": 16,
+      "served_pickups": 448,
+      "served_destinations": 462,
+      "served_net_inflow": 14
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 21,
+      "zone_name": "Hamilton Heights",
+      "initial_vehicles": 16,
+      "served_pickups": 48,
+      "served_destinations": 110,
+      "served_net_inflow": 62
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 22,
+      "zone_name": "Highbridge Park",
+      "initial_vehicles": 16,
+      "served_pickups": 0,
+      "served_destinations": 4,
+      "served_net_inflow": 4
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 23,
+      "zone_name": "Hudson Sq",
+      "initial_vehicles": 16,
+      "served_pickups": 245,
+      "served_destinations": 271,
+      "served_net_inflow": 26
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 24,
+      "zone_name": "Inwood",
+      "initial_vehicles": 16,
+      "served_pickups": 5,
+      "served_destinations": 33,
+      "served_net_inflow": 28
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 25,
+      "zone_name": "Inwood Hill Park",
+      "initial_vehicles": 16,
+      "served_pickups": 0,
+      "served_destinations": 0,
+      "served_net_inflow": 0
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 26,
+      "zone_name": "Kips Bay",
+      "initial_vehicles": 16,
+      "served_pickups": 517,
+      "served_destinations": 599,
+      "served_net_inflow": 82
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 27,
+      "zone_name": "Lenox Hill East",
+      "initial_vehicles": 15,
+      "served_pickups": 1111,
+      "served_destinations": 1087,
+      "served_net_inflow": -24
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 28,
+      "zone_name": "Lenox Hill West",
+      "initial_vehicles": 16,
+      "served_pickups": 1390,
+      "served_destinations": 1329,
+      "served_net_inflow": -61
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 29,
+      "zone_name": "Lincoln Square East",
+      "initial_vehicles": 16,
+      "served_pickups": 1546,
+      "served_destinations": 1421,
+      "served_net_inflow": -125
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 30,
+      "zone_name": "Lincoln Square West",
+      "initial_vehicles": 16,
+      "served_pickups": 675,
+      "served_destinations": 704,
+      "served_net_inflow": 29
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 31,
+      "zone_name": "Little Italy/NoLiTa",
+      "initial_vehicles": 16,
+      "served_pickups": 386,
+      "served_destinations": 391,
+      "served_net_inflow": 5
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 32,
+      "zone_name": "Lower East Side",
+      "initial_vehicles": 16,
+      "served_pickups": 330,
+      "served_destinations": 313,
+      "served_net_inflow": -17
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 33,
+      "zone_name": "Manhattan Valley",
+      "initial_vehicles": 15,
+      "served_pickups": 393,
+      "served_destinations": 437,
+      "served_net_inflow": 44
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 34,
+      "zone_name": "Manhattanville",
+      "initial_vehicles": 16,
+      "served_pickups": 45,
+      "served_destinations": 74,
+      "served_net_inflow": 29
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 35,
+      "zone_name": "Meatpacking/West Village West",
+      "initial_vehicles": 16,
+      "served_pickups": 398,
+      "served_destinations": 470,
+      "served_net_inflow": 72
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 36,
+      "zone_name": "Midtown Center",
+      "initial_vehicles": 16,
+      "served_pickups": 1769,
+      "served_destinations": 2240,
+      "served_net_inflow": 471
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 37,
+      "zone_name": "Midtown East",
+      "initial_vehicles": 16,
+      "served_pickups": 1778,
+      "served_destinations": 1712,
+      "served_net_inflow": -66
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 38,
+      "zone_name": "Midtown North",
+      "initial_vehicles": 16,
+      "served_pickups": 1306,
+      "served_destinations": 1337,
+      "served_net_inflow": 31
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 39,
+      "zone_name": "Midtown South",
+      "initial_vehicles": 16,
+      "served_pickups": 1008,
+      "served_destinations": 1019,
+      "served_net_inflow": 11
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 40,
+      "zone_name": "Morningside Heights",
+      "initial_vehicles": 16,
+      "served_pickups": 332,
+      "served_destinations": 420,
+      "served_net_inflow": 88
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 41,
+      "zone_name": "Murray Hill",
+      "initial_vehicles": 15,
+      "served_pickups": 1495,
+      "served_destinations": 1590,
+      "served_net_inflow": 95
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 42,
+      "zone_name": "Penn Station/Madison Sq West",
+      "initial_vehicles": 16,
+      "served_pickups": 1904,
+      "served_destinations": 1358,
+      "served_net_inflow": -546
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 43,
+      "zone_name": "Seaport",
+      "initial_vehicles": 16,
+      "served_pickups": 88,
+      "served_destinations": 102,
+      "served_net_inflow": 14
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 44,
+      "zone_name": "SoHo",
+      "initial_vehicles": 16,
+      "served_pickups": 400,
+      "served_destinations": 391,
+      "served_net_inflow": -9
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 45,
+      "zone_name": "Stuy Town/Peter Cooper Village",
+      "initial_vehicles": 16,
+      "served_pickups": 102,
+      "served_destinations": 162,
+      "served_net_inflow": 60
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 46,
+      "zone_name": "Sutton Place/Turtle Bay North",
+      "initial_vehicles": 16,
+      "served_pickups": 888,
+      "served_destinations": 896,
+      "served_net_inflow": 8
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 47,
+      "zone_name": "Times Sq/Theatre District",
+      "initial_vehicles": 16,
+      "served_pickups": 1390,
+      "served_destinations": 1378,
+      "served_net_inflow": -12
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 48,
+      "zone_name": "TriBeCa/Civic Center",
+      "initial_vehicles": 16,
+      "served_pickups": 733,
+      "served_destinations": 735,
+      "served_net_inflow": 2
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 49,
+      "zone_name": "Two Bridges/Seward Park",
+      "initial_vehicles": 16,
+      "served_pickups": 42,
+      "served_destinations": 168,
+      "served_net_inflow": 126
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 50,
+      "zone_name": "UN/Turtle Bay South",
+      "initial_vehicles": 16,
+      "served_pickups": 573,
+      "served_destinations": 748,
+      "served_net_inflow": 175
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 51,
+      "zone_name": "Union Sq",
+      "initial_vehicles": 16,
+      "served_pickups": 1522,
+      "served_destinations": 1392,
+      "served_net_inflow": -130
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 52,
+      "zone_name": "Upper East Side North",
+      "initial_vehicles": 16,
+      "served_pickups": 2711,
+      "served_destinations": 2571,
+      "served_net_inflow": -140
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 53,
+      "zone_name": "Upper East Side South",
+      "initial_vehicles": 15,
+      "served_pickups": 2868,
+      "served_destinations": 2415,
+      "served_net_inflow": -453
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 54,
+      "zone_name": "Upper West Side North",
+      "initial_vehicles": 16,
+      "served_pickups": 1093,
+      "served_destinations": 1157,
+      "served_net_inflow": 64
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 55,
+      "zone_name": "Upper West Side South",
+      "initial_vehicles": 16,
+      "served_pickups": 1411,
+      "served_destinations": 1372,
+      "served_net_inflow": -39
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 56,
+      "zone_name": "Washington Heights North",
+      "initial_vehicles": 16,
+      "served_pickups": 10,
+      "served_destinations": 66,
+      "served_net_inflow": 56
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 57,
+      "zone_name": "Washington Heights South",
+      "initial_vehicles": 16,
+      "served_pickups": 52,
+      "served_destinations": 181,
+      "served_net_inflow": 129
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 58,
+      "zone_name": "West Chelsea/Hudson Yards",
+      "initial_vehicles": 15,
+      "served_pickups": 801,
+      "served_destinations": 1210,
+      "served_net_inflow": 409
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 59,
+      "zone_name": "West Village",
+      "initial_vehicles": 16,
+      "served_pickups": 791,
+      "served_destinations": 652,
+      "served_net_inflow": -139
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 60,
+      "zone_name": "World Trade Center",
+      "initial_vehicles": 15,
+      "served_pickups": 280,
+      "served_destinations": 179,
+      "served_net_inflow": -101
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 61,
+      "zone_name": "Yorkville East",
+      "initial_vehicles": 16,
+      "served_pickups": 675,
+      "served_destinations": 705,
+      "served_net_inflow": 30
+    },
+    {
+      "fleet": 1000,
+      "zone_id": 62,
+      "zone_name": "Yorkville West",
+      "initial_vehicles": 16,
+      "served_pickups": 1020,
+      "served_destinations": 938,
+      "served_net_inflow": -82
+    }
+  ],
+  "scoring_start": 28800,
+  "scoring_end_exclusive": 86400,
+  "warmup_seconds": 28800,
+  "demand_fraction": 0.25,
+  "sample_file": "2018-11-12_sample_25_calibration_seed1.csv"
+}

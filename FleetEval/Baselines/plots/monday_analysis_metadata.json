@@ -1,0 +1,21 @@
+{
+  "requests": 150017,
+  "factor": 2.532810987436982,
+  "duration_buckets": {
+    "0\u2013<5 min": 33258,
+    "5\u2013<10 min": 59317,
+    "10\u2013<15 min": 32947,
+    "15\u2013<20 min": 13603,
+    "20\u2013<30 min": 9442,
+    "30\u2013<45 min": 1322,
+    "45+ min": 128
+  },
+  "median_minutes": 8.400489774999324,
+  "mean_minutes": 9.728695606935577,
+  "top30_pickups": 128058,
+  "notes": [
+    "Destinations are grouped by request time; observed arrival times are absent.",
+    "Zone matrices use directed representative-node routes, not averages across zone pairs.",
+    "Zero zone-matrix diagonal is not a zero-time intrazonal trip assumption."
+  ]
+}

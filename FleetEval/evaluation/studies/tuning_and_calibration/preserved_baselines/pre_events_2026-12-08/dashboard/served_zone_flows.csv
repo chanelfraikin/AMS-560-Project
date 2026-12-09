@@ -1,0 +1,253 @@
+fleet,zone_id,zone_name,initial_vehicles,served_pickups,served_destinations,served_net_inflow
+20,0,Alphabet City,0,3,15,12
+20,1,Battery Park,0,2,0,-2
+20,2,Battery Park City,1,15,15,0
+20,3,Bloomingdale,0,6,11,5
+20,4,Central Harlem,0,18,10,-8
+20,5,Central Harlem North,0,10,12,2
+20,6,Central Park,0,35,26,-9
+20,7,Chinatown,0,3,6,3
+20,8,Clinton East,1,65,60,-5
+20,9,Clinton West,0,12,20,8
+20,10,East Chelsea,0,55,50,-5
+20,11,East Harlem North,0,11,22,11
+20,12,East Harlem South,0,25,40,15
+20,13,East Village,1,59,39,-20
+20,14,Financial District North,0,15,10,-5
+20,15,Financial District South,0,8,11,3
+20,16,Flatiron,1,29,28,-1
+20,17,Garment District,0,35,32,-3
+20,18,Gramercy,1,43,40,-3
+20,19,Greenwich Village North,1,29,33,4
+20,20,Greenwich Village South,0,24,19,-5
+20,21,Hamilton Heights,0,8,11,3
+20,22,Highbridge Park,1,0,0,0
+20,23,Hudson Sq,0,14,15,1
+20,24,Inwood,1,3,2,-1
+20,25,Inwood Hill Park,1,0,0,0
+20,26,Kips Bay,1,25,29,4
+20,27,Lenox Hill East,0,23,33,10
+20,28,Lenox Hill West,0,53,47,-6
+20,29,Lincoln Square East,0,65,54,-11
+20,30,Lincoln Square West,1,24,32,8
+20,31,Little Italy/NoLiTa,1,22,23,1
+20,32,Lower East Side,1,23,15,-8
+20,33,Manhattan Valley,0,15,20,5
+20,34,Manhattanville,0,4,7,3
+20,35,Meatpacking/West Village West,0,21,26,5
+20,36,Midtown Center,0,80,89,9
+20,37,Midtown East,1,86,67,-19
+20,38,Midtown North,0,50,47,-3
+20,39,Midtown South,0,44,44,0
+20,40,Morningside Heights,0,24,15,-9
+20,41,Murray Hill,0,43,65,22
+20,42,Penn Station/Madison Sq West,0,86,60,-26
+20,43,Seaport,0,1,3,2
+20,44,SoHo,0,21,17,-4
+20,45,Stuy Town/Peter Cooper Village,1,3,7,4
+20,46,Sutton Place/Turtle Bay North,0,42,46,4
+20,47,Times Sq/Theatre District,0,85,62,-23
+20,48,TriBeCa/Civic Center,1,33,36,3
+20,49,Two Bridges/Seward Park,0,1,11,10
+20,50,UN/Turtle Bay South,1,20,23,3
+20,51,Union Sq,0,63,61,-2
+20,52,Upper East Side North,0,92,88,-4
+20,53,Upper East Side South,0,80,90,10
+20,54,Upper West Side North,1,50,48,-2
+20,55,Upper West Side South,1,49,52,3
+20,56,Washington Heights North,1,5,7,2
+20,57,Washington Heights South,0,14,16,2
+20,58,West Chelsea/Hudson Yards,0,37,58,21
+20,59,West Village,0,37,33,-4
+20,60,World Trade Center,0,6,9,3
+20,61,Yorkville East,0,18,21,3
+20,62,Yorkville West,0,50,34,-16
+200,0,Alphabet City,3,11,63,52
+200,1,Battery Park,3,6,9,3
+200,2,Battery Park City,4,134,138,4
+200,3,Bloomingdale,3,83,74,-9
+200,4,Central Harlem,3,115,114,-1
+200,5,Central Harlem North,3,46,80,34
+200,6,Central Park,3,227,209,-18
+200,7,Chinatown,3,11,25,14
+200,8,Clinton East,3,497,432,-65
+200,9,Clinton West,3,116,169,53
+200,10,East Chelsea,3,346,354,8
+200,11,East Harlem North,3,83,156,73
+200,12,East Harlem South,3,177,267,90
+200,13,East Village,3,327,282,-45
+200,14,Financial District North,3,97,101,4
+200,15,Financial District South,3,45,60,15
+200,16,Flatiron,4,238,228,-10
+200,17,Garment District,3,301,228,-73
+200,18,Gramercy,3,336,277,-59
+200,19,Greenwich Village North,3,177,171,-6
+200,20,Greenwich Village South,3,173,145,-28
+200,21,Hamilton Heights,3,48,63,15
+200,22,Highbridge Park,3,0,1,1
+200,23,Hudson Sq,3,72,93,21
+200,24,Inwood,4,5,14,9
+200,25,Inwood Hill Park,4,0,0,0
+200,26,Kips Bay,4,133,188,55
+200,27,Lenox Hill East,3,301,312,11
+200,28,Lenox Hill West,3,372,399,27
+200,29,Lincoln Square East,3,459,457,-2
+200,30,Lincoln Square West,3,208,233,25
+200,31,Little Italy/NoLiTa,4,141,130,-11
+200,32,Lower East Side,4,108,102,-6
+200,33,Manhattan Valley,3,142,173,31
+200,34,Manhattanville,3,31,38,7
+200,35,Meatpacking/West Village West,3,132,153,21
+200,36,Midtown Center,3,589,669,80
+200,37,Midtown East,3,617,464,-153
+200,38,Midtown North,3,426,406,-20
+200,39,Midtown South,3,295,299,4
+200,40,Morningside Heights,3,189,165,-24
+200,41,Murray Hill,3,470,489,19
+200,42,Penn Station/Madison Sq West,3,573,453,-120
+200,43,Seaport,3,19,27,8
+200,44,SoHo,3,146,105,-41
+200,45,Stuy Town/Peter Cooper Village,3,20,56,36
+200,46,Sutton Place/Turtle Bay North,3,247,274,27
+200,47,Times Sq/Theatre District,3,504,421,-83
+200,48,TriBeCa/Civic Center,4,214,217,3
+200,49,Two Bridges/Seward Park,3,8,47,39
+200,50,UN/Turtle Bay South,4,152,219,67
+200,51,Union Sq,3,475,424,-51
+200,52,Upper East Side North,3,917,773,-144
+200,53,Upper East Side South,3,728,669,-59
+200,54,Upper West Side North,4,395,403,8
+200,55,Upper West Side South,3,473,470,-3
+200,56,Washington Heights North,4,10,38,28
+200,57,Washington Heights South,3,52,94,42
+200,58,West Chelsea/Hudson Yards,3,249,377,128
+200,59,West Village,3,250,227,-23
+200,60,World Trade Center,3,73,52,-21
+200,61,Yorkville East,3,159,201,42
+200,62,Yorkville West,3,344,315,-29
+500,0,Alphabet City,8,28,138,110
+500,1,Battery Park,8,10,27,17
+500,2,Battery Park City,8,313,311,-2
+500,3,Bloomingdale,7,144,137,-7
+500,4,Central Harlem,8,160,199,39
+500,5,Central Harlem North,8,66,130,64
+500,6,Central Park,8,552,528,-24
+500,7,Chinatown,8,26,65,39
+500,8,Clinton East,8,1029,850,-179
+500,9,Clinton West,8,269,357,88
+500,10,East Chelsea,8,727,720,-7
+500,11,East Harlem North,8,129,291,162
+500,12,East Harlem South,8,318,484,166
+500,13,East Village,8,662,556,-106
+500,14,Financial District North,8,215,232,17
+500,15,Financial District South,8,94,128,34
+500,16,Flatiron,8,555,459,-96
+500,17,Garment District,8,724,540,-184
+500,18,Gramercy,8,731,634,-97
+500,19,Greenwich Village North,8,484,430,-54
+500,20,Greenwich Village South,8,331,304,-27
+500,21,Hamilton Heights,8,48,95,47
+500,22,Highbridge Park,8,0,3,3
+500,23,Hudson Sq,8,175,187,12
+500,24,Inwood,8,5,21,16
+500,25,Inwood Hill Park,8,0,0,0
+500,26,Kips Bay,8,319,427,108
+500,27,Lenox Hill East,8,692,729,37
+500,28,Lenox Hill West,8,895,921,26
+500,29,Lincoln Square East,8,989,952,-37
+500,30,Lincoln Square West,8,431,496,65
+500,31,Little Italy/NoLiTa,8,272,268,-4
+500,32,Lower East Side,8,242,215,-27
+500,33,Manhattan Valley,8,291,330,39
+500,34,Manhattanville,8,45,66,21
+500,35,Meatpacking/West Village West,8,281,329,48
+500,36,Midtown Center,8,1293,1593,300
+500,37,Midtown East,8,1322,1188,-134
+500,38,Midtown North,8,939,928,-11
+500,39,Midtown South,8,669,700,31
+500,40,Morningside Heights,8,311,319,8
+500,41,Murray Hill,7,1089,1092,3
+500,42,Penn Station/Madison Sq West,8,1311,975,-336
+500,43,Seaport,8,54,70,16
+500,44,SoHo,8,308,261,-47
+500,45,Stuy Town/Peter Cooper Village,8,50,108,58
+500,46,Sutton Place/Turtle Bay North,8,631,643,12
+500,47,Times Sq/Theatre District,8,1024,971,-53
+500,48,TriBeCa/Civic Center,8,516,517,1
+500,49,Two Bridges/Seward Park,8,30,115,85
+500,50,UN/Turtle Bay South,8,395,488,93
+500,51,Union Sq,8,1027,948,-79
+500,52,Upper East Side North,8,2028,1780,-248
+500,53,Upper East Side South,7,1905,1646,-259
+500,54,Upper West Side North,8,810,835,25
+500,55,Upper West Side South,8,988,926,-62
+500,56,Washington Heights North,8,10,47,37
+500,57,Washington Heights South,8,52,150,98
+500,58,West Chelsea/Hudson Yards,8,553,856,303
+500,59,West Village,8,509,442,-67
+500,60,World Trade Center,7,187,121,-66
+500,61,Yorkville East,8,423,486,63
+500,62,Yorkville West,8,746,668,-78
+1000,0,Alphabet City,16,48,180,132
+1000,1,Battery Park,16,17,33,16
+1000,2,Battery Park City,16,461,430,-31
+1000,3,Bloomingdale,15,174,180,6
+1000,4,Central Harlem,16,166,256,90
+1000,5,Central Harlem North,15,66,146,80
+1000,6,Central Park,16,859,717,-142
+1000,7,Chinatown,16,43,89,46
+1000,8,Clinton East,16,1418,1194,-224
+1000,9,Clinton West,16,419,508,89
+1000,10,East Chelsea,16,1073,1023,-50
+1000,11,East Harlem North,16,147,368,221
+1000,12,East Harlem South,16,398,654,256
+1000,13,East Village,16,894,784,-110
+1000,14,Financial District North,16,305,325,20
+1000,15,Financial District South,16,139,179,40
+1000,16,Flatiron,16,815,645,-170
+1000,17,Garment District,16,1022,776,-246
+1000,18,Gramercy,16,1085,925,-160
+1000,19,Greenwich Village North,16,720,637,-83
+1000,20,Greenwich Village South,16,448,462,14
+1000,21,Hamilton Heights,16,48,110,62
+1000,22,Highbridge Park,16,0,4,4
+1000,23,Hudson Sq,16,245,271,26
+1000,24,Inwood,16,5,33,28
+1000,25,Inwood Hill Park,16,0,0,0
+1000,26,Kips Bay,16,517,599,82
+1000,27,Lenox Hill East,15,1111,1087,-24
+1000,28,Lenox Hill West,16,1390,1329,-61
+1000,29,Lincoln Square East,16,1546,1421,-125
+1000,30,Lincoln Square West,16,675,704,29
+1000,31,Little Italy/NoLiTa,16,386,391,5
+1000,32,Lower East Side,16,330,313,-17
+1000,33,Manhattan Valley,15,393,437,44
+1000,34,Manhattanville,16,45,74,29
+1000,35,Meatpacking/West Village West,16,398,470,72
+1000,36,Midtown Center,16,1769,2240,471
+1000,37,Midtown East,16,1778,1712,-66
+1000,38,Midtown North,16,1306,1337,31
+1000,39,Midtown South,16,1008,1019,11
+1000,40,Morningside Heights,16,332,420,88
+1000,41,Murray Hill,15,1495,1590,95
+1000,42,Penn Station/Madison Sq West,16,1904,1358,-546
+1000,43,Seaport,16,88,102,14
+1000,44,SoHo,16,400,391,-9
+1000,45,Stuy Town/Peter Cooper Village,16,102,162,60
+1000,46,Sutton Place/Turtle Bay North,16,888,896,8
+1000,47,Times Sq/Theatre District,16,1390,1378,-12
+1000,48,TriBeCa/Civic Center,16,733,735,2
+1000,49,Two Bridges/Seward Park,16,42,168,126
+1000,50,UN/Turtle Bay South,16,573,748,175
+1000,51,Union Sq,16,1522,1392,-130
+1000,52,Upper East Side North,16,2711,2571,-140
+1000,53,Upper East Side South,15,2868,2415,-453
+1000,54,Upper West Side North,16,1093,1157,64
+1000,55,Upper West Side South,16,1411,1372,-39
+1000,56,Washington Heights North,16,10,66,56
+1000,57,Washington Heights South,16,52,181,129
+1000,58,West Chelsea/Hudson Yards,15,801,1210,409
+1000,59,West Village,16,791,652,-139
+1000,60,World Trade Center,15,280,179,-101
+1000,61,Yorkville East,16,675,705,30
+1000,62,Yorkville West,16,1020,938,-82

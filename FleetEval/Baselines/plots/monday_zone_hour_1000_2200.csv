@@ -1,0 +1,757 @@
+zone_id,tlc_location_id,zone_name,hour_start,pickups,share_of_hour_percent
+53,237,Upper East Side South,10:00,648,6.1803
+53,237,Upper East Side South,11:00,738,6.7207
+53,237,Upper East Side South,12:00,803,7.05
+53,237,Upper East Side South,13:00,816,7.0907
+53,237,Upper East Side South,14:00,857,6.8005
+53,237,Upper East Side South,15:00,939,7.1007
+53,237,Upper East Side South,16:00,853,7.1327
+53,237,Upper East Side South,17:00,917,6.4976
+53,237,Upper East Side South,18:00,1023,6.3711
+53,237,Upper East Side South,19:00,736,5.3539
+53,237,Upper East Side South,20:00,684,5.6269
+53,237,Upper East Side South,21:00,554,4.6969
+52,236,Upper East Side North,10:00,663,6.3233
+52,236,Upper East Side North,11:00,724,6.5932
+52,236,Upper East Side North,12:00,727,6.3828
+52,236,Upper East Side North,13:00,688,5.9784
+52,236,Upper East Side North,14:00,795,6.3085
+52,236,Upper East Side North,15:00,1035,7.8267
+52,236,Upper East Side North,16:00,817,6.8317
+52,236,Upper East Side North,17:00,824,5.8386
+52,236,Upper East Side North,18:00,872,5.4307
+52,236,Upper East Side North,19:00,580,4.2191
+52,236,Upper East Side North,20:00,468,3.85
+52,236,Upper East Side North,21:00,350,2.9674
+36,161,Midtown Center,10:00,444,4.2346
+36,161,Midtown Center,11:00,529,4.8174
+36,161,Midtown Center,12:00,613,5.3819
+36,161,Midtown Center,13:00,641,5.57
+36,161,Midtown Center,14:00,742,5.888
+36,161,Midtown Center,15:00,620,4.6884
+36,161,Midtown Center,16:00,612,5.1175
+36,161,Midtown Center,17:00,738,5.2292
+36,161,Midtown Center,18:00,807,5.0258
+36,161,Midtown Center,19:00,943,6.8597
+36,161,Midtown Center,20:00,961,7.9056
+36,161,Midtown Center,21:00,774,6.5621
+37,162,Midtown East,10:00,436,4.1583
+37,162,Midtown East,11:00,415,3.7793
+37,162,Midtown East,12:00,422,3.705
+37,162,Midtown East,13:00,428,3.7192
+37,162,Midtown East,14:00,521,4.1343
+37,162,Midtown East,15:00,458,3.4634
+37,162,Midtown East,16:00,530,4.4318
+37,162,Midtown East,17:00,584,4.138
+37,162,Midtown East,18:00,827,5.1504
+37,162,Midtown East,19:00,767,5.5794
+37,162,Midtown East,20:00,706,5.8078
+37,162,Midtown East,21:00,650,5.5108
+42,186,Penn Station/Madison Sq West,10:00,498,4.7496
+42,186,Penn Station/Madison Sq West,11:00,493,4.4896
+42,186,Penn Station/Madison Sq West,12:00,510,4.4776
+42,186,Penn Station/Madison Sq West,13:00,438,3.806
+42,186,Penn Station/Madison Sq West,14:00,412,3.2693
+42,186,Penn Station/Madison Sq West,15:00,474,3.5844
+42,186,Penn Station/Madison Sq West,16:00,399,3.3364
+42,186,Penn Station/Madison Sq West,17:00,490,3.472
+42,186,Penn Station/Madison Sq West,18:00,552,3.4378
+42,186,Penn Station/Madison Sq West,19:00,537,3.9063
+42,186,Penn Station/Madison Sq West,20:00,408,3.3564
+42,186,Penn Station/Madison Sq West,21:00,619,5.248
+51,234,Union Sq,10:00,306,2.9185
+51,234,Union Sq,11:00,339,3.0872
+51,234,Union Sq,12:00,320,2.8095
+51,234,Union Sq,13:00,416,3.6149
+51,234,Union Sq,14:00,419,3.3249
+51,234,Union Sq,15:00,396,2.9946
+51,234,Union Sq,16:00,431,3.604
+51,234,Union Sq,17:00,596,4.2231
+51,234,Union Sq,18:00,654,4.073
+51,234,Union Sq,19:00,588,4.2773
+51,234,Union Sq,20:00,511,4.2037
+51,234,Union Sq,21:00,543,4.6036
+41,170,Murray Hill,10:00,433,4.1297
+41,170,Murray Hill,11:00,422,3.843
+41,170,Murray Hill,12:00,411,3.6084
+41,170,Murray Hill,13:00,479,4.1623
+41,170,Murray Hill,14:00,481,3.8169
+41,170,Murray Hill,15:00,467,3.5315
+41,170,Murray Hill,16:00,387,3.2361
+41,170,Murray Hill,17:00,476,3.3728
+41,170,Murray Hill,18:00,530,3.3007
+41,170,Murray Hill,19:00,518,3.7681
+41,170,Murray Hill,20:00,417,3.4304
+41,170,Murray Hill,21:00,305,2.5858
+47,230,Times Sq/Theatre District,10:00,317,3.0234
+47,230,Times Sq/Theatre District,11:00,325,2.9597
+47,230,Times Sq/Theatre District,12:00,322,2.827
+47,230,Times Sq/Theatre District,13:00,325,2.8241
+47,230,Times Sq/Theatre District,14:00,340,2.698
+47,230,Times Sq/Theatre District,15:00,393,2.9719
+47,230,Times Sq/Theatre District,16:00,336,2.8096
+47,230,Times Sq/Theatre District,17:00,504,3.5712
+47,230,Times Sq/Theatre District,18:00,660,4.1104
+47,230,Times Sq/Theatre District,19:00,629,4.5755
+47,230,Times Sq/Theatre District,20:00,560,4.6068
+47,230,Times Sq/Theatre District,21:00,596,5.053
+38,163,Midtown North,10:00,307,2.928
+38,163,Midtown North,11:00,368,3.3512
+38,163,Midtown North,12:00,370,3.2485
+38,163,Midtown North,13:00,370,3.2152
+38,163,Midtown North,14:00,391,3.1027
+38,163,Midtown North,15:00,417,3.1534
+38,163,Midtown North,16:00,366,3.0605
+38,163,Midtown North,17:00,523,3.7058
+38,163,Midtown North,18:00,648,4.0356
+38,163,Midtown North,19:00,528,3.8408
+38,163,Midtown North,20:00,484,3.9816
+38,163,Midtown North,21:00,513,4.3493
+29,142,Lincoln Square East,10:00,347,3.3095
+29,142,Lincoln Square East,11:00,341,3.1054
+29,142,Lincoln Square East,12:00,392,3.4416
+29,142,Lincoln Square East,13:00,399,3.4672
+29,142,Lincoln Square East,14:00,435,3.4518
+29,142,Lincoln Square East,15:00,467,3.5315
+29,142,Lincoln Square East,16:00,419,3.5036
+29,142,Lincoln Square East,17:00,526,3.7271
+29,142,Lincoln Square East,18:00,563,3.5063
+29,142,Lincoln Square East,19:00,494,3.5935
+29,142,Lincoln Square East,20:00,424,3.488
+29,142,Lincoln Square East,21:00,447,3.7897
+55,239,Upper West Side South,10:00,331,3.1569
+55,239,Upper West Side South,11:00,353,3.2146
+55,239,Upper West Side South,12:00,414,3.6348
+55,239,Upper West Side South,13:00,441,3.8321
+55,239,Upper West Side South,14:00,462,3.6661
+55,239,Upper West Side South,15:00,466,3.5239
+55,239,Upper West Side South,16:00,425,3.5538
+55,239,Upper West Side South,17:00,445,3.1531
+55,239,Upper West Side South,18:00,533,3.3194
+55,239,Upper West Side South,19:00,409,2.9752
+55,239,Upper West Side South,20:00,313,2.5749
+55,239,Upper West Side South,21:00,265,2.2467
+28,141,Lenox Hill West,10:00,349,3.3286
+28,141,Lenox Hill West,11:00,346,3.1509
+28,141,Lenox Hill West,12:00,354,3.108
+28,141,Lenox Hill West,13:00,333,2.8936
+28,141,Lenox Hill West,14:00,374,2.9678
+28,141,Lenox Hill West,15:00,384,2.9038
+28,141,Lenox Hill West,16:00,317,2.6507
+28,141,Lenox Hill West,17:00,373,2.643
+28,141,Lenox Hill West,18:00,409,2.5472
+28,141,Lenox Hill West,19:00,291,2.1168
+28,141,Lenox Hill West,20:00,256,2.106
+28,141,Lenox Hill West,21:00,207,1.755
+39,164,Midtown South,10:00,257,2.4511
+39,164,Midtown South,11:00,255,2.3222
+39,164,Midtown South,12:00,270,2.3705
+39,164,Midtown South,13:00,273,2.3723
+39,164,Midtown South,14:00,344,2.7297
+39,164,Midtown South,15:00,319,2.4123
+39,164,Midtown South,16:00,287,2.3999
+39,164,Midtown South,17:00,396,2.8059
+39,164,Midtown South,18:00,417,2.597
+39,164,Midtown South,19:00,368,2.6769
+39,164,Midtown South,20:00,364,2.9944
+39,164,Midtown South,21:00,396,3.3574
+8,48,Clinton East,10:00,269,2.5656
+8,48,Clinton East,11:00,314,2.8595
+8,48,Clinton East,12:00,262,2.3003
+8,48,Clinton East,13:00,276,2.3983
+8,48,Clinton East,14:00,259,2.0552
+8,48,Clinton East,15:00,294,2.2232
+8,48,Clinton East,16:00,257,2.149
+8,48,Clinton East,17:00,379,2.6855
+8,48,Clinton East,18:00,453,2.8212
+8,48,Clinton East,19:00,347,2.5242
+8,48,Clinton East,20:00,372,3.0602
+8,48,Clinton East,21:00,426,3.6117
+27,140,Lenox Hill East,10:00,312,2.9757
+27,140,Lenox Hill East,11:00,322,2.9323
+27,140,Lenox Hill East,12:00,307,2.6953
+27,140,Lenox Hill East,13:00,306,2.659
+27,140,Lenox Hill East,14:00,372,2.9519
+27,140,Lenox Hill East,15:00,412,3.1155
+27,140,Lenox Hill East,16:00,312,2.6089
+27,140,Lenox Hill East,17:00,335,2.3737
+27,140,Lenox Hill East,18:00,321,1.9991
+27,140,Lenox Hill East,19:00,303,2.2041
+27,140,Lenox Hill East,20:00,255,2.0977
+27,140,Lenox Hill East,21:00,200,1.6956
+10,68,East Chelsea,10:00,283,2.6991
+10,68,East Chelsea,11:00,265,2.4133
+10,68,East Chelsea,12:00,235,2.0632
+10,68,East Chelsea,13:00,244,2.1203
+10,68,East Chelsea,14:00,280,2.2219
+10,68,East Chelsea,15:00,302,2.2837
+10,68,East Chelsea,16:00,304,2.542
+10,68,East Chelsea,17:00,303,2.147
+10,68,East Chelsea,18:00,406,2.5285
+10,68,East Chelsea,19:00,337,2.4514
+10,68,East Chelsea,20:00,289,2.3774
+10,68,East Chelsea,21:00,381,3.2302
+54,238,Upper West Side North,10:00,282,2.6896
+54,238,Upper West Side North,11:00,302,2.7502
+54,238,Upper West Side North,12:00,273,2.3968
+54,238,Upper West Side North,13:00,284,2.4678
+54,238,Upper West Side North,14:00,311,2.4679
+54,238,Upper West Side North,15:00,387,2.9265
+54,238,Upper West Side North,16:00,358,2.9936
+54,238,Upper West Side North,17:00,383,2.7138
+54,238,Upper West Side North,18:00,358,2.2296
+54,238,Upper West Side North,19:00,292,2.1241
+54,238,Upper West Side North,20:00,208,1.7111
+54,238,Upper West Side North,21:00,147,1.2463
+18,107,Gramercy,10:00,243,2.3176
+18,107,Gramercy,11:00,232,2.1127
+18,107,Gramercy,12:00,243,2.1335
+18,107,Gramercy,13:00,230,1.9986
+18,107,Gramercy,14:00,313,2.4837
+18,107,Gramercy,15:00,258,1.951
+18,107,Gramercy,16:00,219,1.8313
+18,107,Gramercy,17:00,290,2.0548
+18,107,Gramercy,18:00,331,2.0614
+18,107,Gramercy,19:00,326,2.3714
+18,107,Gramercy,20:00,248,2.0401
+18,107,Gramercy,21:00,256,2.1704
+17,100,Garment District,10:00,244,2.3271
+17,100,Garment District,11:00,255,2.3222
+17,100,Garment District,12:00,246,2.1598
+17,100,Garment District,13:00,242,2.1029
+17,100,Garment District,14:00,259,2.0552
+17,100,Garment District,15:00,233,1.7619
+17,100,Garment District,16:00,225,1.8814
+17,100,Garment District,17:00,242,1.7147
+17,100,Garment District,18:00,337,2.0988
+17,100,Garment District,19:00,309,2.2478
+17,100,Garment District,20:00,270,2.2211
+17,100,Garment District,21:00,242,2.0517
+6,43,Central Park,10:00,197,1.8789
+6,43,Central Park,11:00,250,2.2767
+6,43,Central Park,12:00,268,2.3529
+6,43,Central Park,13:00,263,2.2854
+6,43,Central Park,14:00,358,2.8408
+6,43,Central Park,15:00,384,2.9038
+6,43,Central Park,16:00,334,2.7929
+6,43,Central Park,17:00,343,2.4304
+6,43,Central Park,18:00,223,1.3888
+6,43,Central Park,19:00,165,1.2003
+6,43,Central Park,20:00,146,1.2011
+6,43,Central Park,21:00,145,1.2293
+46,229,Sutton Place/Turtle Bay North,10:00,238,2.2699
+46,229,Sutton Place/Turtle Bay North,11:00,245,2.2311
+46,229,Sutton Place/Turtle Bay North,12:00,239,2.0983
+46,229,Sutton Place/Turtle Bay North,13:00,212,1.8422
+46,229,Sutton Place/Turtle Bay North,14:00,246,1.9521
+46,229,Sutton Place/Turtle Bay North,15:00,207,1.5653
+46,229,Sutton Place/Turtle Bay North,16:00,177,1.4801
+46,229,Sutton Place/Turtle Bay North,17:00,226,1.6014
+46,229,Sutton Place/Turtle Bay North,18:00,344,2.1424
+46,229,Sutton Place/Turtle Bay North,19:00,302,2.1968
+46,229,Sutton Place/Turtle Bay North,20:00,265,2.18
+46,229,Sutton Place/Turtle Bay North,21:00,229,1.9415
+62,263,Yorkville West,10:00,236,2.2508
+62,263,Yorkville West,11:00,229,2.0854
+62,263,Yorkville West,12:00,212,1.8613
+62,263,Yorkville West,13:00,213,1.8509
+62,263,Yorkville West,14:00,256,2.0314
+62,263,Yorkville West,15:00,248,1.8754
+62,263,Yorkville West,16:00,234,1.9567
+62,263,Yorkville West,17:00,289,2.0478
+62,263,Yorkville West,18:00,301,1.8746
+62,263,Yorkville West,19:00,237,1.724
+62,263,Yorkville West,20:00,207,1.7029
+62,263,Yorkville West,21:00,177,1.5006
+16,90,Flatiron,10:00,203,1.9361
+16,90,Flatiron,11:00,186,1.6938
+16,90,Flatiron,12:00,203,1.7823
+16,90,Flatiron,13:00,208,1.8074
+16,90,Flatiron,14:00,213,1.6902
+16,90,Flatiron,15:00,248,1.8754
+16,90,Flatiron,16:00,276,2.3079
+16,90,Flatiron,17:00,244,1.7289
+16,90,Flatiron,18:00,336,2.0925
+16,90,Flatiron,19:00,249,1.8113
+16,90,Flatiron,20:00,225,1.8509
+16,90,Flatiron,21:00,231,1.9585
+58,246,West Chelsea/Hudson Yards,10:00,149,1.4211
+58,246,West Chelsea/Hudson Yards,11:00,219,1.9944
+58,246,West Chelsea/Hudson Yards,12:00,262,2.3003
+58,246,West Chelsea/Hudson Yards,13:00,255,2.2158
+58,246,West Chelsea/Hudson Yards,14:00,294,2.333
+58,246,West Chelsea/Hudson Yards,15:00,285,2.1552
+58,246,West Chelsea/Hudson Yards,16:00,225,1.8814
+58,246,West Chelsea/Hudson Yards,17:00,298,2.1115
+58,246,West Chelsea/Hudson Yards,18:00,286,1.7812
+58,246,West Chelsea/Hudson Yards,19:00,222,1.6149
+58,246,West Chelsea/Hudson Yards,20:00,172,1.4149
+58,246,West Chelsea/Hudson Yards,21:00,154,1.3056
+48,231,TriBeCa/Civic Center,10:00,169,1.6118
+48,231,TriBeCa/Civic Center,11:00,144,1.3114
+48,231,TriBeCa/Civic Center,12:00,165,1.4486
+48,231,TriBeCa/Civic Center,13:00,161,1.399
+48,231,TriBeCa/Civic Center,14:00,193,1.5315
+48,231,TriBeCa/Civic Center,15:00,187,1.4141
+48,231,TriBeCa/Civic Center,16:00,186,1.5553
+48,231,TriBeCa/Civic Center,17:00,244,1.7289
+48,231,TriBeCa/Civic Center,18:00,293,1.8247
+48,231,TriBeCa/Civic Center,19:00,225,1.6367
+48,231,TriBeCa/Civic Center,20:00,213,1.7522
+48,231,TriBeCa/Civic Center,21:00,261,2.2128
+19,113,Greenwich Village North,10:00,165,1.5737
+19,113,Greenwich Village North,11:00,172,1.5663
+19,113,Greenwich Village North,12:00,194,1.7032
+19,113,Greenwich Village North,13:00,180,1.5641
+19,113,Greenwich Village North,14:00,186,1.476
+19,113,Greenwich Village North,15:00,201,1.52
+19,113,Greenwich Village North,16:00,173,1.4466
+19,113,Greenwich Village North,17:00,240,1.7006
+19,113,Greenwich Village North,18:00,277,1.7251
+19,113,Greenwich Village North,19:00,198,1.4403
+19,113,Greenwich Village North,20:00,223,1.8345
+19,113,Greenwich Village North,21:00,202,1.7126
+13,79,East Village,10:00,152,1.4497
+13,79,East Village,11:00,137,1.2476
+13,79,East Village,12:00,154,1.3521
+13,79,East Village,13:00,161,1.399
+13,79,East Village,14:00,180,1.4283
+13,79,East Village,15:00,172,1.3007
+13,79,East Village,16:00,155,1.2961
+13,79,East Village,17:00,174,1.2329
+13,79,East Village,18:00,262,1.6317
+13,79,East Village,19:00,219,1.5931
+13,79,East Village,20:00,242,1.9908
+13,79,East Village,21:00,328,2.7808
+59,249,West Village,10:00,136,1.2971
+59,249,West Village,11:00,126,1.1474
+59,249,West Village,12:00,176,1.5452
+59,249,West Village,13:00,168,1.4599
+59,249,West Village,14:00,143,1.1347
+59,249,West Village,15:00,167,1.2629
+59,249,West Village,16:00,159,1.3295
+59,249,West Village,17:00,165,1.1691
+59,249,West Village,18:00,229,1.4262
+59,249,West Village,19:00,242,1.7604
+59,249,West Village,20:00,237,1.9497
+59,249,West Village,21:00,292,2.4756
+30,143,Lincoln Square West,10:00,193,1.8407
+30,143,Lincoln Square West,11:00,173,1.5754
+30,143,Lincoln Square West,12:00,186,1.633
+30,143,Lincoln Square West,13:00,170,1.4772
+30,143,Lincoln Square West,14:00,198,1.5712
+30,143,Lincoln Square West,15:00,268,2.0266
+30,143,Lincoln Square West,16:00,220,1.8396
+30,143,Lincoln Square West,17:00,209,1.4809
+30,143,Lincoln Square West,18:00,229,1.4262
+30,143,Lincoln Square West,19:00,153,1.113
+30,143,Lincoln Square West,20:00,124,1.0201
+30,143,Lincoln Square West,21:00,85,0.7206
+61,262,Yorkville East,10:00,218,2.0792
+61,262,Yorkville East,11:00,195,1.7758
+61,262,Yorkville East,12:00,191,1.6769
+61,262,Yorkville East,13:00,190,1.651
+61,262,Yorkville East,14:00,179,1.4204
+61,262,Yorkville East,15:00,252,1.9056
+61,262,Yorkville East,16:00,188,1.572
+61,262,Yorkville East,17:00,214,1.5163
+61,262,Yorkville East,18:00,208,1.2954
+61,262,Yorkville East,19:00,184,1.3385
+61,262,Yorkville East,20:00,89,0.7321
+61,262,Yorkville East,21:00,58,0.4917
+50,233,UN/Turtle Bay South,10:00,165,1.5737
+50,233,UN/Turtle Bay South,11:00,154,1.4024
+50,233,UN/Turtle Bay South,12:00,162,1.4223
+50,233,UN/Turtle Bay South,13:00,160,1.3903
+50,233,UN/Turtle Bay South,14:00,180,1.4283
+50,233,UN/Turtle Bay South,15:00,158,1.1948
+50,233,UN/Turtle Bay South,16:00,130,1.087
+50,233,UN/Turtle Bay South,17:00,202,1.4313
+50,233,UN/Turtle Bay South,18:00,245,1.5258
+50,233,UN/Turtle Bay South,19:00,247,1.7968
+50,233,UN/Turtle Bay South,20:00,179,1.4725
+50,233,UN/Turtle Bay South,21:00,139,1.1785
+26,137,Kips Bay,10:00,146,1.3925
+26,137,Kips Bay,11:00,135,1.2294
+26,137,Kips Bay,12:00,145,1.273
+26,137,Kips Bay,13:00,153,1.3295
+26,137,Kips Bay,14:00,134,1.0633
+26,137,Kips Bay,15:00,148,1.1192
+26,137,Kips Bay,16:00,134,1.1205
+26,137,Kips Bay,17:00,157,1.1124
+26,137,Kips Bay,18:00,149,0.9279
+26,137,Kips Bay,19:00,154,1.1202
+26,137,Kips Bay,20:00,142,1.1681
+26,137,Kips Bay,21:00,120,1.0174
+20,114,Greenwich Village South,10:00,80,0.763
+20,114,Greenwich Village South,11:00,90,0.8196
+20,114,Greenwich Village South,12:00,92,0.8077
+20,114,Greenwich Village South,13:00,75,0.6517
+20,114,Greenwich Village South,14:00,101,0.8015
+20,114,Greenwich Village South,15:00,117,0.8848
+20,114,Greenwich Village South,16:00,120,1.0034
+20,114,Greenwich Village South,17:00,120,0.8503
+20,114,Greenwich Village South,18:00,149,0.9279
+20,114,Greenwich Village South,19:00,159,1.1566
+20,114,Greenwich Village South,20:00,157,1.2915
+20,114,Greenwich Village South,21:00,202,1.7126
+33,151,Manhattan Valley,10:00,123,1.1731
+33,151,Manhattan Valley,11:00,127,1.1565
+33,151,Manhattan Valley,12:00,130,1.1414
+33,151,Manhattan Valley,13:00,134,1.1644
+33,151,Manhattan Valley,14:00,117,0.9284
+33,151,Manhattan Valley,15:00,115,0.8696
+33,151,Manhattan Valley,16:00,110,0.9198
+33,151,Manhattan Valley,17:00,134,0.9495
+33,151,Manhattan Valley,18:00,155,0.9653
+33,151,Manhattan Valley,19:00,114,0.8293
+33,151,Manhattan Valley,20:00,64,0.5265
+33,151,Manhattan Valley,21:00,63,0.5341
+35,158,Meatpacking/West Village West,10:00,75,0.7153
+35,158,Meatpacking/West Village West,11:00,100,0.9107
+35,158,Meatpacking/West Village West,12:00,103,0.9043
+35,158,Meatpacking/West Village West,13:00,115,0.9993
+35,158,Meatpacking/West Village West,14:00,111,0.8808
+35,158,Meatpacking/West Village West,15:00,145,1.0965
+35,158,Meatpacking/West Village West,16:00,110,0.9198
+35,158,Meatpacking/West Village West,17:00,132,0.9353
+35,158,Meatpacking/West Village West,18:00,136,0.847
+35,158,Meatpacking/West Village West,19:00,95,0.6911
+35,158,Meatpacking/West Village West,20:00,114,0.9378
+35,158,Meatpacking/West Village West,21:00,148,1.2548
+2,13,Battery Park City,10:00,102,0.9728
+2,13,Battery Park City,11:00,106,0.9653
+2,13,Battery Park City,12:00,89,0.7814
+2,13,Battery Park City,13:00,112,0.9732
+2,13,Battery Park City,14:00,122,0.9681
+2,13,Battery Park City,15:00,107,0.8091
+2,13,Battery Park City,16:00,107,0.8947
+2,13,Battery Park City,17:00,146,1.0345
+2,13,Battery Park City,18:00,137,0.8532
+2,13,Battery Park City,19:00,131,0.9529
+2,13,Battery Park City,20:00,105,0.8638
+2,13,Battery Park City,21:00,94,0.7969
+9,50,Clinton West,10:00,111,1.0587
+9,50,Clinton West,11:00,102,0.9289
+9,50,Clinton West,12:00,88,0.7726
+9,50,Clinton West,13:00,101,0.8777
+9,50,Clinton West,14:00,91,0.7221
+9,50,Clinton West,15:00,109,0.8243
+9,50,Clinton West,16:00,116,0.97
+9,50,Clinton West,17:00,131,0.9282
+9,50,Clinton West,18:00,122,0.7598
+9,50,Clinton West,19:00,123,0.8947
+9,50,Clinton West,20:00,108,0.8885
+9,50,Clinton West,21:00,114,0.9665
+31,144,Little Italy/NoLiTa,10:00,62,0.5913
+31,144,Little Italy/NoLiTa,11:00,67,0.6101
+31,144,Little Italy/NoLiTa,12:00,86,0.755
+31,144,Little Italy/NoLiTa,13:00,89,0.7734
+31,144,Little Italy/NoLiTa,14:00,119,0.9443
+31,144,Little Italy/NoLiTa,15:00,107,0.8091
+31,144,Little Italy/NoLiTa,16:00,95,0.7944
+31,144,Little Italy/NoLiTa,17:00,99,0.7015
+31,144,Little Italy/NoLiTa,18:00,164,1.0214
+31,144,Little Italy/NoLiTa,19:00,163,1.1857
+31,144,Little Italy/NoLiTa,20:00,149,1.2257
+31,144,Little Italy/NoLiTa,21:00,112,0.9496
+44,211,SoHo,10:00,64,0.6104
+44,211,SoHo,11:00,78,0.7103
+44,211,SoHo,12:00,83,0.7287
+44,211,SoHo,13:00,97,0.8429
+44,211,SoHo,14:00,100,0.7935
+44,211,SoHo,15:00,105,0.794
+44,211,SoHo,16:00,111,0.9282
+44,211,SoHo,17:00,147,1.0416
+44,211,SoHo,18:00,164,1.0214
+44,211,SoHo,19:00,132,0.9602
+44,211,SoHo,20:00,124,1.0201
+44,211,SoHo,21:00,107,0.9072
+12,75,East Harlem South,10:00,82,0.7821
+12,75,East Harlem South,11:00,92,0.8378
+12,75,East Harlem South,12:00,96,0.8428
+12,75,East Harlem South,13:00,88,0.7647
+12,75,East Harlem South,14:00,103,0.8173
+12,75,East Harlem South,15:00,123,0.9301
+12,75,East Harlem South,16:00,114,0.9533
+12,75,East Harlem South,17:00,99,0.7015
+12,75,East Harlem South,18:00,93,0.5792
+12,75,East Harlem South,19:00,61,0.4437
+12,75,East Harlem South,20:00,64,0.5265
+12,75,East Harlem South,21:00,44,0.373
+40,166,Morningside Heights,10:00,43,0.4101
+40,166,Morningside Heights,11:00,71,0.6466
+40,166,Morningside Heights,12:00,75,0.6585
+40,166,Morningside Heights,13:00,61,0.5301
+40,166,Morningside Heights,14:00,76,0.6031
+40,166,Morningside Heights,15:00,104,0.7864
+40,166,Morningside Heights,16:00,103,0.8613
+40,166,Morningside Heights,17:00,139,0.9849
+40,166,Morningside Heights,18:00,103,0.6415
+40,166,Morningside Heights,19:00,81,0.5892
+40,166,Morningside Heights,20:00,70,0.5758
+40,166,Morningside Heights,21:00,90,0.763
+60,261,World Trade Center,10:00,58,0.5532
+60,261,World Trade Center,11:00,70,0.6375
+60,261,World Trade Center,12:00,67,0.5882
+60,261,World Trade Center,13:00,100,0.869
+60,261,World Trade Center,14:00,88,0.6983
+60,261,World Trade Center,15:00,81,0.6125
+60,261,World Trade Center,16:00,91,0.7609
+60,261,World Trade Center,17:00,91,0.6448
+60,261,World Trade Center,18:00,117,0.7287
+60,261,World Trade Center,19:00,58,0.4219
+60,261,World Trade Center,20:00,73,0.6005
+60,261,World Trade Center,21:00,67,0.568
+14,87,Financial District North,10:00,49,0.4673
+14,87,Financial District North,11:00,56,0.51
+14,87,Financial District North,12:00,75,0.6585
+14,87,Financial District North,13:00,65,0.5648
+14,87,Financial District North,14:00,85,0.6745
+14,87,Financial District North,15:00,63,0.4764
+14,87,Financial District North,16:00,63,0.5268
+14,87,Financial District North,17:00,99,0.7015
+14,87,Financial District North,18:00,107,0.6664
+14,87,Financial District North,19:00,93,0.6765
+14,87,Financial District North,20:00,85,0.6992
+14,87,Financial District North,21:00,76,0.6443
+23,125,Hudson Sq,10:00,49,0.4673
+23,125,Hudson Sq,11:00,53,0.4827
+23,125,Hudson Sq,12:00,51,0.4478
+23,125,Hudson Sq,13:00,52,0.4519
+23,125,Hudson Sq,14:00,58,0.4602
+23,125,Hudson Sq,15:00,67,0.5067
+23,125,Hudson Sq,16:00,68,0.5686
+23,125,Hudson Sq,17:00,78,0.5527
+23,125,Hudson Sq,18:00,113,0.7037
+23,125,Hudson Sq,19:00,108,0.7856
+23,125,Hudson Sq,20:00,72,0.5923
+23,125,Hudson Sq,21:00,74,0.6274
+32,148,Lower East Side,10:00,37,0.3529
+32,148,Lower East Side,11:00,51,0.4644
+32,148,Lower East Side,12:00,44,0.3863
+32,148,Lower East Side,13:00,39,0.3389
+32,148,Lower East Side,14:00,61,0.4841
+32,148,Lower East Side,15:00,55,0.4159
+32,148,Lower East Side,16:00,41,0.3428
+32,148,Lower East Side,17:00,57,0.4039
+32,148,Lower East Side,18:00,73,0.4546
+32,148,Lower East Side,19:00,76,0.5528
+32,148,Lower East Side,20:00,90,0.7404
+32,148,Lower East Side,21:00,92,0.78
+15,88,Financial District South,10:00,23,0.2194
+15,88,Financial District South,11:00,28,0.255
+15,88,Financial District South,12:00,42,0.3687
+15,88,Financial District South,13:00,41,0.3563
+15,88,Financial District South,14:00,38,0.3015
+15,88,Financial District South,15:00,42,0.3176
+15,88,Financial District South,16:00,44,0.3679
+15,88,Financial District South,17:00,47,0.333
+15,88,Financial District South,18:00,77,0.4795
+15,88,Financial District South,19:00,46,0.3346
+15,88,Financial District South,20:00,36,0.2962
+15,88,Financial District South,21:00,39,0.3306
+3,24,Bloomingdale,10:00,37,0.3529
+3,24,Bloomingdale,11:00,35,0.3187
+3,24,Bloomingdale,12:00,30,0.2634
+3,24,Bloomingdale,13:00,32,0.2781
+3,24,Bloomingdale,14:00,28,0.2222
+3,24,Bloomingdale,15:00,30,0.2269
+3,24,Bloomingdale,16:00,38,0.3178
+3,24,Bloomingdale,17:00,44,0.3118
+3,24,Bloomingdale,18:00,51,0.3176
+3,24,Bloomingdale,19:00,34,0.2473
+3,24,Bloomingdale,20:00,31,0.255
+3,24,Bloomingdale,21:00,20,0.1696
+4,41,Central Harlem,10:00,15,0.1431
+4,41,Central Harlem,11:00,22,0.2003
+4,41,Central Harlem,12:00,48,0.4214
+4,41,Central Harlem,13:00,30,0.2607
+4,41,Central Harlem,14:00,28,0.2222
+4,41,Central Harlem,15:00,29,0.2193
+4,41,Central Harlem,16:00,34,0.2843
+4,41,Central Harlem,17:00,57,0.4039
+4,41,Central Harlem,18:00,42,0.2616
+4,41,Central Harlem,19:00,44,0.3201
+4,41,Central Harlem,20:00,22,0.181
+4,41,Central Harlem,21:00,25,0.212
+11,74,East Harlem North,10:00,14,0.1335
+11,74,East Harlem North,11:00,30,0.2732
+11,74,East Harlem North,12:00,20,0.1756
+11,74,East Harlem North,13:00,22,0.1912
+11,74,East Harlem North,14:00,25,0.1984
+11,74,East Harlem North,15:00,36,0.2722
+11,74,East Harlem North,16:00,51,0.4265
+11,74,East Harlem North,17:00,30,0.2126
+11,74,East Harlem North,18:00,25,0.1557
+11,74,East Harlem North,19:00,19,0.1382
+11,74,East Harlem North,20:00,25,0.2057
+11,74,East Harlem North,21:00,19,0.1611
+45,224,Stuy Town/Peter Cooper Village,10:00,44,0.4196
+45,224,Stuy Town/Peter Cooper Village,11:00,32,0.2914
+45,224,Stuy Town/Peter Cooper Village,12:00,25,0.2195
+45,224,Stuy Town/Peter Cooper Village,13:00,26,0.2259
+45,224,Stuy Town/Peter Cooper Village,14:00,15,0.119
+45,224,Stuy Town/Peter Cooper Village,15:00,22,0.1664
+45,224,Stuy Town/Peter Cooper Village,16:00,16,0.1338
+45,224,Stuy Town/Peter Cooper Village,17:00,22,0.1559
+45,224,Stuy Town/Peter Cooper Village,18:00,17,0.1059
+45,224,Stuy Town/Peter Cooper Village,19:00,14,0.1018
+45,224,Stuy Town/Peter Cooper Village,20:00,11,0.0905
+45,224,Stuy Town/Peter Cooper Village,21:00,14,0.1187
+43,209,Seaport,10:00,10,0.0954
+43,209,Seaport,11:00,18,0.1639
+43,209,Seaport,12:00,23,0.2019
+43,209,Seaport,13:00,12,0.1043
+43,209,Seaport,14:00,20,0.1587
+43,209,Seaport,15:00,22,0.1664
+43,209,Seaport,16:00,22,0.184
+43,209,Seaport,17:00,19,0.1346
+43,209,Seaport,18:00,34,0.2117
+43,209,Seaport,19:00,22,0.16
+43,209,Seaport,20:00,17,0.1398
+43,209,Seaport,21:00,21,0.178
+7,45,Chinatown,10:00,8,0.0763
+7,45,Chinatown,11:00,6,0.0546
+7,45,Chinatown,12:00,10,0.0878
+7,45,Chinatown,13:00,16,0.139
+7,45,Chinatown,14:00,15,0.119
+7,45,Chinatown,15:00,15,0.1134
+7,45,Chinatown,16:00,9,0.0753
+7,45,Chinatown,17:00,14,0.0992
+7,45,Chinatown,18:00,16,0.0996
+7,45,Chinatown,19:00,16,0.1164
+7,45,Chinatown,20:00,19,0.1563
+7,45,Chinatown,21:00,14,0.1187
+0,4,Alphabet City,10:00,18,0.1717
+0,4,Alphabet City,11:00,11,0.1002
+0,4,Alphabet City,12:00,15,0.1317
+0,4,Alphabet City,13:00,18,0.1564
+0,4,Alphabet City,14:00,12,0.0952
+0,4,Alphabet City,15:00,11,0.0832
+0,4,Alphabet City,16:00,7,0.0585
+0,4,Alphabet City,17:00,9,0.0638
+0,4,Alphabet City,18:00,13,0.081
+0,4,Alphabet City,19:00,13,0.0946
+0,4,Alphabet City,20:00,7,0.0576
+0,4,Alphabet City,21:00,11,0.0933
+5,42,Central Harlem North,10:00,12,0.1144
+5,42,Central Harlem North,11:00,2,0.0182
+5,42,Central Harlem North,12:00,13,0.1141
+5,42,Central Harlem North,13:00,13,0.113
+5,42,Central Harlem North,14:00,11,0.0873
+5,42,Central Harlem North,15:00,17,0.1286
+5,42,Central Harlem North,16:00,8,0.0669
+5,42,Central Harlem North,17:00,15,0.1063
+5,42,Central Harlem North,18:00,13,0.081
+5,42,Central Harlem North,19:00,9,0.0655
+5,42,Central Harlem North,20:00,8,0.0658
+5,42,Central Harlem North,21:00,8,0.0678
+34,152,Manhattanville,10:00,6,0.0572
+34,152,Manhattanville,11:00,5,0.0455
+34,152,Manhattanville,12:00,6,0.0527
+34,152,Manhattanville,13:00,11,0.0956
+34,152,Manhattanville,14:00,8,0.0635
+34,152,Manhattanville,15:00,9,0.0681
+34,152,Manhattanville,16:00,11,0.092
+34,152,Manhattanville,17:00,16,0.1134
+34,152,Manhattanville,18:00,16,0.0996
+34,152,Manhattanville,19:00,15,0.1091
+34,152,Manhattanville,20:00,11,0.0905
+34,152,Manhattanville,21:00,9,0.0763
+49,232,Two Bridges/Seward Park,10:00,7,0.0668
+49,232,Two Bridges/Seward Park,11:00,7,0.0637
+49,232,Two Bridges/Seward Park,12:00,6,0.0527
+49,232,Two Bridges/Seward Park,13:00,9,0.0782
+49,232,Two Bridges/Seward Park,14:00,12,0.0952
+49,232,Two Bridges/Seward Park,15:00,7,0.0529
+49,232,Two Bridges/Seward Park,16:00,6,0.0502
+49,232,Two Bridges/Seward Park,17:00,11,0.0779
+49,232,Two Bridges/Seward Park,18:00,15,0.0934
+49,232,Two Bridges/Seward Park,19:00,8,0.0582
+49,232,Two Bridges/Seward Park,20:00,12,0.0987
+49,232,Two Bridges/Seward Park,21:00,20,0.1696
+57,244,Washington Heights South,10:00,7,0.0668
+57,244,Washington Heights South,11:00,7,0.0637
+57,244,Washington Heights South,12:00,5,0.0439
+57,244,Washington Heights South,13:00,9,0.0782
+57,244,Washington Heights South,14:00,11,0.0873
+57,244,Washington Heights South,15:00,13,0.0983
+57,244,Washington Heights South,16:00,5,0.0418
+57,244,Washington Heights South,17:00,15,0.1063
+57,244,Washington Heights South,18:00,7,0.0436
+57,244,Washington Heights South,19:00,5,0.0364
+57,244,Washington Heights South,20:00,11,0.0905
+57,244,Washington Heights South,21:00,8,0.0678
+21,116,Hamilton Heights,10:00,7,0.0668
+21,116,Hamilton Heights,11:00,8,0.0729
+21,116,Hamilton Heights,12:00,9,0.079
+21,116,Hamilton Heights,13:00,6,0.0521
+21,116,Hamilton Heights,14:00,7,0.0555
+21,116,Hamilton Heights,15:00,9,0.0681
+21,116,Hamilton Heights,16:00,4,0.0334
+21,116,Hamilton Heights,17:00,9,0.0638
+21,116,Hamilton Heights,18:00,11,0.0685
+21,116,Hamilton Heights,19:00,4,0.0291
+21,116,Hamilton Heights,20:00,8,0.0658
+21,116,Hamilton Heights,21:00,7,0.0593
+1,12,Battery Park,10:00,4,0.0381
+1,12,Battery Park,11:00,3,0.0273
+1,12,Battery Park,12:00,8,0.0702
+1,12,Battery Park,13:00,12,0.1043
+1,12,Battery Park,14:00,11,0.0873
+1,12,Battery Park,15:00,15,0.1134
+1,12,Battery Park,16:00,8,0.0669
+1,12,Battery Park,17:00,4,0.0283
+1,12,Battery Park,18:00,3,0.0187
+1,12,Battery Park,19:00,3,0.0218
+1,12,Battery Park,20:00,1,0.0082
+1,12,Battery Park,21:00,0,0.0
+56,243,Washington Heights North,10:00,0,0.0
+56,243,Washington Heights North,11:00,1,0.0091
+56,243,Washington Heights North,12:00,0,0.0
+56,243,Washington Heights North,13:00,0,0.0
+56,243,Washington Heights North,14:00,1,0.0079
+56,243,Washington Heights North,15:00,1,0.0076
+56,243,Washington Heights North,16:00,1,0.0084
+56,243,Washington Heights North,17:00,0,0.0
+56,243,Washington Heights North,18:00,1,0.0062
+56,243,Washington Heights North,19:00,2,0.0145
+56,243,Washington Heights North,20:00,0,0.0
+56,243,Washington Heights North,21:00,3,0.0254
+24,127,Inwood,10:00,2,0.0191
+24,127,Inwood,11:00,0,0.0
+24,127,Inwood,12:00,0,0.0
+24,127,Inwood,13:00,0,0.0
+24,127,Inwood,14:00,1,0.0079
+24,127,Inwood,15:00,2,0.0151
+24,127,Inwood,16:00,1,0.0084
+24,127,Inwood,17:00,0,0.0
+24,127,Inwood,18:00,0,0.0
+24,127,Inwood,19:00,0,0.0
+24,127,Inwood,20:00,0,0.0
+24,127,Inwood,21:00,2,0.017
+22,120,Highbridge Park,10:00,0,0.0
+22,120,Highbridge Park,11:00,0,0.0
+22,120,Highbridge Park,12:00,0,0.0
+22,120,Highbridge Park,13:00,0,0.0
+22,120,Highbridge Park,14:00,0,0.0
+22,120,Highbridge Park,15:00,0,0.0
+22,120,Highbridge Park,16:00,0,0.0
+22,120,Highbridge Park,17:00,0,0.0
+22,120,Highbridge Park,18:00,0,0.0
+22,120,Highbridge Park,19:00,0,0.0
+22,120,Highbridge Park,20:00,0,0.0
+22,120,Highbridge Park,21:00,0,0.0
+25,128,Inwood Hill Park,10:00,0,0.0
+25,128,Inwood Hill Park,11:00,0,0.0
+25,128,Inwood Hill Park,12:00,0,0.0
+25,128,Inwood Hill Park,13:00,0,0.0
+25,128,Inwood Hill Park,14:00,0,0.0
+25,128,Inwood Hill Park,15:00,0,0.0
+25,128,Inwood Hill Park,16:00,0,0.0
+25,128,Inwood Hill Park,17:00,0,0.0
+25,128,Inwood Hill Park,18:00,0,0.0
+25,128,Inwood Hill Park,19:00,0,0.0
+25,128,Inwood Hill Park,20:00,0,0.0
+25,128,Inwood Hill Park,21:00,0,0.0

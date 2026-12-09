@@ -1,0 +1,32 @@
+{
+  "event_information_available_from": "simulation start",
+  "attendance_full_scale": 4000,
+  "event_forecast_scale": 0.1,
+  "exact_generated_requests_disclosed": false,
+  "duration_used_by_builtin_model": false,
+  "model_changes": false,
+  "scenarios": [
+    {
+      "scenario_name": "monday_sample10_fleet400_event_midtown_xgboost_aware_seed0",
+      "rq_file": "2018-11-12_sample_10_1_event_midtown_1800_20min_seed0.csv",
+      "op_forecast_events_path": "studies/event_stress_tests/events/midtown_forecast_events.csv",
+      "op_forecast_event_scale": "0.1"
+    },
+    {
+      "scenario_name": "monday_sample10_fleet400_event_flatiron_xgboost_aware_seed0",
+      "rq_file": "2018-11-12_sample_10_1_event_flatiron_1800_20min_seed0.csv",
+      "op_forecast_events_path": "studies/event_stress_tests/events/flatiron_forecast_events.csv",
+      "op_forecast_event_scale": "0.1"
+    }
+  ],
+  "inputs": {
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/constant_config.yaml": "0e86eef78c7969750da68ad7f4bc80bae6c1137dc242fd0f3eac181b6f97bb3d",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/scenarios/events_aware.csv": "1c8e125fc45430e869db40fafbe6df797623388a7413d7d594e746b94f8f23fa",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/demand_manifest.json": "58fbcf2710cfbf75ebb07e39270ada5182198c5ef2d3bdbed7b6177aa4abab4c",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/midtown_forecast_events.csv": "9d6eafc8b67edc4f7d6e96fb5c8b1d1110d67463ac23cba7eec406ff9e747d29",
+    "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/evaluation/studies/event_stress_tests/events/flatiron_forecast_events.csv": "ee99f0154243103b61562e53b892b66e22bf8de7d1fe5cec69f57fde18832220",
+    "/Users/talhakhan/Documents/AMS-560-Project/Demand_Predictor/saved_models/model_median.json": "0834167b2d630a534081680e59a14da57754f69bec12348072d4120b301115a7",
+    "/Users/talhakhan/Documents/AMS-560-Project/Demand_Predictor/saved_models/metadata.json": "4a26d8dbddf9464583f719308cf9659b8fc4ec1e2978a6afb1352fb0750a3aa7",
+    "/Users/talhakhan/Documents/AMS-560-Project/Demand_Predictor/saved_models/event_uplift.json": "6c4ff33f4f3f2af7bac31efcb5962b08b4455d39347de133b6523b6c891ce6c1"
+  }
+}

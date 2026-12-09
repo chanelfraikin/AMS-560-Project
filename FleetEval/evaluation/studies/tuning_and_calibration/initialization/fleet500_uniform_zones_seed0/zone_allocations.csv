@@ -1,0 +1,64 @@
+zone_id,tlc_location_id,zone_name,node_index,vehicles
+0,4,Alphabet City,4348,8
+1,12,Battery Park,2407,8
+2,13,Battery Park City,99,8
+3,24,Bloomingdale,352,7
+4,41,Central Harlem,3971,8
+5,42,Central Harlem North,3916,8
+6,43,Central Park,1594,8
+7,45,Chinatown,4148,8
+8,48,Clinton East,2577,8
+9,50,Clinton West,4263,8
+10,68,East Chelsea,1477,8
+11,74,East Harlem North,3403,8
+12,75,East Harlem South,516,8
+13,79,East Village,1991,8
+14,87,Financial District North,2384,8
+15,88,Financial District South,3642,8
+16,90,Flatiron,1334,8
+17,100,Garment District,4189,8
+18,107,Gramercy,1127,8
+19,113,Greenwich Village North,1374,8
+20,114,Greenwich Village South,1586,8
+21,116,Hamilton Heights,1134,8
+22,120,Highbridge Park,1120,8
+23,125,Hudson Sq,32,8
+24,127,Inwood,2332,8
+25,128,Inwood Hill Park,3032,8
+26,137,Kips Bay,2746,8
+27,140,Lenox Hill East,2361,8
+28,141,Lenox Hill West,3602,8
+29,142,Lincoln Square East,3020,8
+30,143,Lincoln Square West,3462,8
+31,144,Little Italy/NoLiTa,3086,8
+32,148,Lower East Side,3461,8
+33,151,Manhattan Valley,2624,8
+34,152,Manhattanville,3830,8
+35,158,Meatpacking/West Village West,1660,8
+36,161,Midtown Center,1078,8
+37,162,Midtown East,1559,8
+38,163,Midtown North,3222,8
+39,164,Midtown South,778,8
+40,166,Morningside Heights,150,8
+41,170,Murray Hill,3296,7
+42,186,Penn Station/Madison Sq West,173,8
+43,209,Seaport,1033,8
+44,211,SoHo,1851,8
+45,224,Stuy Town/Peter Cooper Village,1410,8
+46,229,Sutton Place/Turtle Bay North,3668,8
+47,230,Times Sq/Theatre District,2458,8
+48,231,TriBeCa/Civic Center,3615,8
+49,232,Two Bridges/Seward Park,2216,8
+50,233,UN/Turtle Bay South,2014,8
+51,234,Union Sq,2435,8
+52,236,Upper East Side North,1367,8
+53,237,Upper East Side South,1307,7
+54,238,Upper West Side North,3493,8
+55,239,Upper West Side South,2587,8
+56,243,Washington Heights North,2758,8
+57,244,Washington Heights South,2710,8
+58,246,West Chelsea/Hudson Yards,785,8
+59,249,West Village,2557,8
+60,261,World Trade Center,401,7
+61,262,Yorkville East,2381,8
+62,263,Yorkville West,2835,8

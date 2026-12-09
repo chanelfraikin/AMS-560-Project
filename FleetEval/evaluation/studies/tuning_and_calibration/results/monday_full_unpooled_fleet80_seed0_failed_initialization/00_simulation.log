@@ -1,0 +1,30 @@
+34677-src.FleetSimulationBase-WARNING-ZONE SYSTEM /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/zones/Manhattan_Taxi_Zones_repositioning/Manhattan_2019_corrected IS LOADED: THIS IS NOT USED FOR REBALANCING ANYMORE!
+34677-src.FleetSimulationBase-INFO-Initialization of network and routing engine...
+34677-src.routing.road.NetworkTTMatrix-INFO-	 ... loading nodes from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/nodes.csv ...
+34677-src.routing.road.NetworkTTMatrix-INFO-	 ... loading edges from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/base/edges.csv ...
+34677-src.routing.road.NetworkTTMatrix-INFO-Loaded travel time scaling factors from /Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/networks/Manhattan_2019_corrected/2018-11-12_mean_tt_factor_hourly.csv
+34677-src.FleetSimulationBase-INFO-Initialization of line-based public transportation...
+34677-src.FleetSimulationBase-INFO-Initialization of travelers...
+34677-src.demand.demand-INFO-init(): 0/213996 requests removed (rq_time not in simulation time)
+34677-src.demand.demand-INFO-init(): 0/213996 requests removed (start == end)
+34677-src.FleetSimulationBase-INFO-Initialization of MoD fleets...
+34677-src.fleetctrl.FleetControlBase-INFO-Scenario monday_full_unpooled_fleet80_seed0
+Operator 0 control strategy: PoolingInsertionHeuristicOnly
+	 control function: {'func_key': 'distance_and_user_times_man', 'vot': 0.45833, 'dc': 0.0694}
+Operator 0 additional strategies:
+	 RV Heuristics: {}
+	 Stop-Insert Heuristics: {}
+	 Charging: None
+	 On-Street Parking: True
+	 Repositioning: None
+	 Dynamic Pricing: None
+	 Dynamic Fleet Sizing: None
+
+34677-src.fleetctrl.pooling.objectives-INFO- -> assignment_reward_per_rq for objective function: 100000.0
+34677-src.fleetctrl.pooling.objectives-INFO- -> ignore_reservation_stop: True
+34677-src.FleetSimulationBase-INFO-Simulation environment specific initializations...
+34677-src.FleetSimulationBase-INFO-Creating or loading initial vehicle states...
+34677-src.FleetSimulationBase-INFO-Initialization of scenario monday_full_unpooled_fleet80_seed0 successful.
+34677-src.FleetSimulationBase-INFO-No broker type specified, using default BrokerBasic
+34677-src.routing.road.NetworkTTMatrix-INFO-update network at 0
+34677-src.fleetctrl.FleetControlBase-WARNING-inform_network_travel_time_update not implemented for this operator

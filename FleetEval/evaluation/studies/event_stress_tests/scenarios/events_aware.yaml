@@ -1,0 +1,8 @@
+- scenario_name: monday_sample10_fleet400_event_midtown_xgboost_aware_seed0
+  rq_file: 2018-11-12_sample_10_1_event_midtown_1800_20min_seed0.csv
+  op_forecast_events_path: studies/event_stress_tests/events/midtown_forecast_events.csv
+  op_forecast_event_scale: 0.1
+- scenario_name: monday_sample10_fleet400_event_flatiron_xgboost_aware_seed0
+  rq_file: 2018-11-12_sample_10_1_event_flatiron_1800_20min_seed0.csv
+  op_forecast_events_path: studies/event_stress_tests/events/flatiron_forecast_events.csv
+  op_forecast_event_scale: 0.1

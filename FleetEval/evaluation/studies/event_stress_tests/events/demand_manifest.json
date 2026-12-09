@@ -1,0 +1,73 @@
+{
+  "config": {
+    "date": "2018-11-12",
+    "base_request_file": "2018-11-12_sample_10_1.csv",
+    "full_scale_people": 4000,
+    "sample_fraction": 0.1,
+    "sampled_requests": 400,
+    "arrival_model": "homogeneous_poisson_conditioned_on_fixed_count",
+    "start_time": "18:00",
+    "duration_minutes": 20,
+    "seed": 0,
+    "origin_placement": "zone_representative_node",
+    "destination_model": "empirical_destinations_of_same_zone_origins_in_base_daily_file",
+    "forecast_event_awareness": "unannounced",
+    "locations": [
+      {
+        "key": "midtown",
+        "zone_name": "Midtown Center",
+        "tlc_location_id": 161
+      },
+      {
+        "key": "flatiron",
+        "zone_name": "Flatiron",
+        "tlc_location_id": 90
+      }
+    ]
+  },
+  "base_sha256": "2f210fa0b5d981c7646c4e9adc52f043b484be8e1176ffd8cb10d2e782261690",
+  "base_requests": 21400,
+  "window_start_seconds": 64800,
+  "window_end_exclusive_seconds": 66000.0,
+  "mean_requests_per_minute": 20.0,
+  "notes": [
+    "Arrival times are uniform conditional on an exactly fixed count; this is not an unconditional Poisson count experiment.",
+    "Times and random destination quantiles are paired across locations; empirical destination pools differ by zone.",
+    "Destinations use all base-file trips starting in that zone; no served-trip selection.",
+    "Pickup positions are a single representative node per venue, not dispersed across the zone.",
+    "Request timestamps are integer seconds; FleetPy rounds to its 30-second simulation grid.",
+    "Background file order is preserved exactly. Event rows are appended, so at the same 30-second step background requests are processed before event requests; event time order is retained."
+  ],
+  "scenarios": [
+    {
+      "key": "midtown",
+      "zone_name": "Midtown Center",
+      "tlc_location_id": 161,
+      "zone_id": 36,
+      "origin_node": 1078,
+      "added_requests": 400,
+      "combined_requests": 21800,
+      "destination_pool_trips": 1074,
+      "unique_event_destinations": 286,
+      "request_file": "2018-11-12_sample_10_1_event_midtown_1800_20min_seed0.csv",
+      "request_sha256": "c4146302f98234d66b6bb8828a6b495f36f1f3f740a9df1dae256b5e6713fcf1",
+      "added_requests_file": "events/midtown_added_requests.csv",
+      "base_pickups_during_event": 21
+    },
+    {
+      "key": "flatiron",
+      "zone_name": "Flatiron",
+      "tlc_location_id": 90,
+      "zone_id": 16,
+      "origin_node": 1334,
+      "added_requests": 400,
+      "combined_requests": 21800,
+      "destination_pool_trips": 415,
+      "unique_event_destinations": 219,
+      "request_file": "2018-11-12_sample_10_1_event_flatiron_1800_20min_seed0.csv",
+      "request_sha256": "b4c3491bcc52bd9c7339986a9f236e6455c1a0dd1b98753c8418b59f571c9f84",
+      "added_requests_file": "events/flatiron_added_requests.csv",
+      "base_pickups_during_event": 4
+    }
+  ]
+}

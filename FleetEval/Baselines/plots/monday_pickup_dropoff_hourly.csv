@@ -1,0 +1,757 @@
+zone_id,tlc_location_id,zone_name,departure_hour,pickups,destinations
+53,237,Upper East Side South,10,648,657
+53,237,Upper East Side South,11,738,761
+53,237,Upper East Side South,12,803,828
+53,237,Upper East Side South,13,816,781
+53,237,Upper East Side South,14,857,803
+53,237,Upper East Side South,15,939,893
+53,237,Upper East Side South,16,853,743
+53,237,Upper East Side South,17,917,822
+53,237,Upper East Side South,18,1023,958
+53,237,Upper East Side South,19,736,622
+53,237,Upper East Side South,20,684,466
+53,237,Upper East Side South,21,554,452
+52,236,Upper East Side North,10,663,593
+52,236,Upper East Side North,11,724,754
+52,236,Upper East Side North,12,727,703
+52,236,Upper East Side North,13,688,722
+52,236,Upper East Side North,14,795,882
+52,236,Upper East Side North,15,1035,975
+52,236,Upper East Side North,16,817,791
+52,236,Upper East Side North,17,824,941
+52,236,Upper East Side North,18,872,969
+52,236,Upper East Side North,19,580,783
+52,236,Upper East Side North,20,468,614
+52,236,Upper East Side North,21,350,581
+36,161,Midtown Center,10,444,687
+36,161,Midtown Center,11,529,614
+36,161,Midtown Center,12,613,635
+36,161,Midtown Center,13,641,614
+36,161,Midtown Center,14,742,609
+36,161,Midtown Center,15,620,517
+36,161,Midtown Center,16,612,475
+36,161,Midtown Center,17,738,476
+36,161,Midtown Center,18,807,466
+36,161,Midtown Center,19,943,404
+36,161,Midtown Center,20,961,268
+36,161,Midtown Center,21,774,297
+37,162,Midtown East,10,436,451
+37,162,Midtown East,11,415,462
+37,162,Midtown East,12,422,422
+37,162,Midtown East,13,428,447
+37,162,Midtown East,14,521,425
+37,162,Midtown East,15,458,448
+37,162,Midtown East,16,530,351
+37,162,Midtown East,17,584,393
+37,162,Midtown East,18,827,384
+37,162,Midtown East,19,767,279
+37,162,Midtown East,20,706,282
+37,162,Midtown East,21,650,320
+42,186,Penn Station/Madison Sq West,10,498,312
+42,186,Penn Station/Madison Sq West,11,493,319
+42,186,Penn Station/Madison Sq West,12,510,302
+42,186,Penn Station/Madison Sq West,13,438,380
+42,186,Penn Station/Madison Sq West,14,412,470
+42,186,Penn Station/Madison Sq West,15,474,465
+42,186,Penn Station/Madison Sq West,16,399,462
+42,186,Penn Station/Madison Sq West,17,490,444
+42,186,Penn Station/Madison Sq West,18,552,495
+42,186,Penn Station/Madison Sq West,19,537,348
+42,186,Penn Station/Madison Sq West,20,408,330
+42,186,Penn Station/Madison Sq West,21,619,289
+51,234,Union Sq,10,306,417
+51,234,Union Sq,11,339,370
+51,234,Union Sq,12,320,413
+51,234,Union Sq,13,416,398
+51,234,Union Sq,14,419,392
+51,234,Union Sq,15,396,383
+51,234,Union Sq,16,431,342
+51,234,Union Sq,17,596,442
+51,234,Union Sq,18,654,535
+51,234,Union Sq,19,588,423
+51,234,Union Sq,20,511,321
+51,234,Union Sq,21,543,287
+41,170,Murray Hill,10,433,411
+41,170,Murray Hill,11,422,397
+41,170,Murray Hill,12,411,402
+41,170,Murray Hill,13,479,432
+41,170,Murray Hill,14,481,518
+41,170,Murray Hill,15,467,434
+41,170,Murray Hill,16,387,374
+41,170,Murray Hill,17,476,461
+41,170,Murray Hill,18,530,410
+41,170,Murray Hill,19,518,439
+41,170,Murray Hill,20,417,435
+41,170,Murray Hill,21,305,404
+47,230,Times Sq/Theatre District,10,317,284
+47,230,Times Sq/Theatre District,11,325,297
+47,230,Times Sq/Theatre District,12,322,332
+47,230,Times Sq/Theatre District,13,325,369
+47,230,Times Sq/Theatre District,14,340,332
+47,230,Times Sq/Theatre District,15,393,377
+47,230,Times Sq/Theatre District,16,336,328
+47,230,Times Sq/Theatre District,17,504,397
+47,230,Times Sq/Theatre District,18,660,416
+47,230,Times Sq/Theatre District,19,629,398
+47,230,Times Sq/Theatre District,20,560,268
+47,230,Times Sq/Theatre District,21,596,304
+38,163,Midtown North,10,307,373
+38,163,Midtown North,11,368,375
+38,163,Midtown North,12,370,401
+38,163,Midtown North,13,370,405
+38,163,Midtown North,14,391,377
+38,163,Midtown North,15,417,377
+38,163,Midtown North,16,366,344
+38,163,Midtown North,17,523,406
+38,163,Midtown North,18,648,399
+38,163,Midtown North,19,528,315
+38,163,Midtown North,20,484,242
+38,163,Midtown North,21,513,272
+29,142,Lincoln Square East,10,347,284
+29,142,Lincoln Square East,11,341,375
+29,142,Lincoln Square East,12,392,414
+29,142,Lincoln Square East,13,399,396
+29,142,Lincoln Square East,14,435,362
+29,142,Lincoln Square East,15,467,467
+29,142,Lincoln Square East,16,419,458
+29,142,Lincoln Square East,17,526,614
+29,142,Lincoln Square East,18,563,663
+29,142,Lincoln Square East,19,494,522
+29,142,Lincoln Square East,20,424,384
+29,142,Lincoln Square East,21,447,343
+55,239,Upper West Side South,10,331,319
+55,239,Upper West Side South,11,353,321
+55,239,Upper West Side South,12,414,338
+55,239,Upper West Side South,13,441,373
+55,239,Upper West Side South,14,462,424
+55,239,Upper West Side South,15,466,502
+55,239,Upper West Side South,16,425,473
+55,239,Upper West Side South,17,445,517
+55,239,Upper West Side South,18,533,561
+55,239,Upper West Side South,19,409,515
+55,239,Upper West Side South,20,313,425
+55,239,Upper West Side South,21,265,402
+28,141,Lenox Hill West,10,349,264
+28,141,Lenox Hill West,11,346,324
+28,141,Lenox Hill West,12,354,374
+28,141,Lenox Hill West,13,333,338
+28,141,Lenox Hill West,14,374,400
+28,141,Lenox Hill West,15,384,440
+28,141,Lenox Hill West,16,317,358
+28,141,Lenox Hill West,17,373,444
+28,141,Lenox Hill West,18,409,489
+28,141,Lenox Hill West,19,291,462
+28,141,Lenox Hill West,20,256,425
+28,141,Lenox Hill West,21,207,380
+39,164,Midtown South,10,257,254
+39,164,Midtown South,11,255,274
+39,164,Midtown South,12,270,309
+39,164,Midtown South,13,273,314
+39,164,Midtown South,14,344,285
+39,164,Midtown South,15,319,267
+39,164,Midtown South,16,287,291
+39,164,Midtown South,17,396,348
+39,164,Midtown South,18,417,333
+39,164,Midtown South,19,368,256
+39,164,Midtown South,20,364,260
+39,164,Midtown South,21,396,261
+8,48,Clinton East,10,269,142
+8,48,Clinton East,11,314,254
+8,48,Clinton East,12,262,258
+8,48,Clinton East,13,276,283
+8,48,Clinton East,14,259,299
+8,48,Clinton East,15,294,350
+8,48,Clinton East,16,257,306
+8,48,Clinton East,17,379,391
+8,48,Clinton East,18,453,454
+8,48,Clinton East,19,347,421
+8,48,Clinton East,20,372,400
+8,48,Clinton East,21,426,404
+27,140,Lenox Hill East,10,312,310
+27,140,Lenox Hill East,11,322,294
+27,140,Lenox Hill East,12,307,267
+27,140,Lenox Hill East,13,306,307
+27,140,Lenox Hill East,14,372,326
+27,140,Lenox Hill East,15,412,350
+27,140,Lenox Hill East,16,312,248
+27,140,Lenox Hill East,17,335,279
+27,140,Lenox Hill East,18,321,411
+27,140,Lenox Hill East,19,303,274
+27,140,Lenox Hill East,20,255,236
+27,140,Lenox Hill East,21,200,216
+10,68,East Chelsea,10,283,231
+10,68,East Chelsea,11,265,256
+10,68,East Chelsea,12,235,232
+10,68,East Chelsea,13,244,238
+10,68,East Chelsea,14,280,251
+10,68,East Chelsea,15,302,273
+10,68,East Chelsea,16,304,278
+10,68,East Chelsea,17,303,329
+10,68,East Chelsea,18,406,421
+10,68,East Chelsea,19,337,346
+10,68,East Chelsea,20,289,315
+10,68,East Chelsea,21,381,295
+54,238,Upper West Side North,10,282,192
+54,238,Upper West Side North,11,302,221
+54,238,Upper West Side North,12,273,274
+54,238,Upper West Side North,13,284,257
+54,238,Upper West Side North,14,311,350
+54,238,Upper West Side North,15,387,365
+54,238,Upper West Side North,16,358,385
+54,238,Upper West Side North,17,383,448
+54,238,Upper West Side North,18,358,517
+54,238,Upper West Side North,19,292,460
+54,238,Upper West Side North,20,208,393
+54,238,Upper West Side North,21,147,370
+18,107,Gramercy,10,243,168
+18,107,Gramercy,11,232,198
+18,107,Gramercy,12,243,267
+18,107,Gramercy,13,230,213
+18,107,Gramercy,14,313,236
+18,107,Gramercy,15,258,250
+18,107,Gramercy,16,219,253
+18,107,Gramercy,17,290,279
+18,107,Gramercy,18,331,372
+18,107,Gramercy,19,326,360
+18,107,Gramercy,20,248,344
+18,107,Gramercy,21,256,334
+17,100,Garment District,10,244,215
+17,100,Garment District,11,255,209
+17,100,Garment District,12,246,203
+17,100,Garment District,13,242,192
+17,100,Garment District,14,259,250
+17,100,Garment District,15,233,223
+17,100,Garment District,16,225,185
+17,100,Garment District,17,242,254
+17,100,Garment District,18,337,222
+17,100,Garment District,19,309,178
+17,100,Garment District,20,270,152
+17,100,Garment District,21,242,148
+6,43,Central Park,10,197,209
+6,43,Central Park,11,250,314
+6,43,Central Park,12,268,258
+6,43,Central Park,13,263,230
+6,43,Central Park,14,358,282
+6,43,Central Park,15,384,253
+6,43,Central Park,16,334,227
+6,43,Central Park,17,343,194
+6,43,Central Park,18,223,162
+6,43,Central Park,19,165,148
+6,43,Central Park,20,146,125
+6,43,Central Park,21,145,127
+46,229,Sutton Place/Turtle Bay North,10,238,205
+46,229,Sutton Place/Turtle Bay North,11,245,205
+46,229,Sutton Place/Turtle Bay North,12,239,200
+46,229,Sutton Place/Turtle Bay North,13,212,191
+46,229,Sutton Place/Turtle Bay North,14,246,240
+46,229,Sutton Place/Turtle Bay North,15,207,257
+46,229,Sutton Place/Turtle Bay North,16,177,243
+46,229,Sutton Place/Turtle Bay North,17,226,271
+46,229,Sutton Place/Turtle Bay North,18,344,356
+46,229,Sutton Place/Turtle Bay North,19,302,361
+46,229,Sutton Place/Turtle Bay North,20,265,362
+46,229,Sutton Place/Turtle Bay North,21,229,325
+62,263,Yorkville West,10,236,176
+62,263,Yorkville West,11,229,188
+62,263,Yorkville West,12,212,197
+62,263,Yorkville West,13,213,197
+62,263,Yorkville West,14,256,238
+62,263,Yorkville West,15,248,291
+62,263,Yorkville West,16,234,286
+62,263,Yorkville West,17,289,313
+62,263,Yorkville West,18,301,393
+62,263,Yorkville West,19,237,430
+62,263,Yorkville West,20,207,350
+62,263,Yorkville West,21,177,298
+16,90,Flatiron,10,203,126
+16,90,Flatiron,11,186,145
+16,90,Flatiron,12,203,158
+16,90,Flatiron,13,208,158
+16,90,Flatiron,14,213,161
+16,90,Flatiron,15,248,192
+16,90,Flatiron,16,276,177
+16,90,Flatiron,17,244,210
+16,90,Flatiron,18,336,232
+16,90,Flatiron,19,249,233
+16,90,Flatiron,20,225,243
+16,90,Flatiron,21,231,193
+58,246,West Chelsea/Hudson Yards,10,149,539
+58,246,West Chelsea/Hudson Yards,11,219,346
+58,246,West Chelsea/Hudson Yards,12,262,275
+58,246,West Chelsea/Hudson Yards,13,255,259
+58,246,West Chelsea/Hudson Yards,14,294,270
+58,246,West Chelsea/Hudson Yards,15,285,269
+58,246,West Chelsea/Hudson Yards,16,225,191
+58,246,West Chelsea/Hudson Yards,17,298,266
+58,246,West Chelsea/Hudson Yards,18,286,343
+58,246,West Chelsea/Hudson Yards,19,222,248
+58,246,West Chelsea/Hudson Yards,20,172,222
+58,246,West Chelsea/Hudson Yards,21,154,197
+48,231,TriBeCa/Civic Center,10,169,181
+48,231,TriBeCa/Civic Center,11,144,150
+48,231,TriBeCa/Civic Center,12,165,161
+48,231,TriBeCa/Civic Center,13,161,157
+48,231,TriBeCa/Civic Center,14,193,182
+48,231,TriBeCa/Civic Center,15,187,202
+48,231,TriBeCa/Civic Center,16,186,180
+48,231,TriBeCa/Civic Center,17,244,221
+48,231,TriBeCa/Civic Center,18,293,277
+48,231,TriBeCa/Civic Center,19,225,249
+48,231,TriBeCa/Civic Center,20,213,233
+48,231,TriBeCa/Civic Center,21,261,244
+19,113,Greenwich Village North,10,165,165
+19,113,Greenwich Village North,11,172,165
+19,113,Greenwich Village North,12,194,185
+19,113,Greenwich Village North,13,180,159
+19,113,Greenwich Village North,14,186,173
+19,113,Greenwich Village North,15,201,219
+19,113,Greenwich Village North,16,173,166
+19,113,Greenwich Village North,17,240,214
+19,113,Greenwich Village North,18,277,278
+19,113,Greenwich Village North,19,198,245
+19,113,Greenwich Village North,20,223,205
+19,113,Greenwich Village North,21,202,228
+13,79,East Village,10,152,95
+13,79,East Village,11,137,119
+13,79,East Village,12,154,158
+13,79,East Village,13,161,162
+13,79,East Village,14,180,170
+13,79,East Village,15,172,182
+13,79,East Village,16,155,206
+13,79,East Village,17,174,290
+13,79,East Village,18,262,398
+13,79,East Village,19,219,392
+13,79,East Village,20,242,370
+13,79,East Village,21,328,372
+59,249,West Village,10,136,127
+59,249,West Village,11,126,127
+59,249,West Village,12,176,150
+59,249,West Village,13,168,147
+59,249,West Village,14,143,151
+59,249,West Village,15,167,166
+59,249,West Village,16,159,175
+59,249,West Village,17,165,234
+59,249,West Village,18,229,337
+59,249,West Village,19,242,295
+59,249,West Village,20,237,278
+59,249,West Village,21,292,266
+30,143,Lincoln Square West,10,193,134
+30,143,Lincoln Square West,11,173,129
+30,143,Lincoln Square West,12,186,158
+30,143,Lincoln Square West,13,170,163
+30,143,Lincoln Square West,14,198,239
+30,143,Lincoln Square West,15,268,260
+30,143,Lincoln Square West,16,220,219
+30,143,Lincoln Square West,17,209,277
+30,143,Lincoln Square West,18,229,329
+30,143,Lincoln Square West,19,153,248
+30,143,Lincoln Square West,20,124,273
+30,143,Lincoln Square West,21,85,227
+61,262,Yorkville East,10,218,105
+61,262,Yorkville East,11,195,116
+61,262,Yorkville East,12,191,132
+61,262,Yorkville East,13,190,152
+61,262,Yorkville East,14,179,233
+61,262,Yorkville East,15,252,273
+61,262,Yorkville East,16,188,262
+61,262,Yorkville East,17,214,297
+61,262,Yorkville East,18,208,303
+61,262,Yorkville East,19,184,260
+61,262,Yorkville East,20,89,225
+61,262,Yorkville East,21,58,250
+50,233,UN/Turtle Bay South,10,165,193
+50,233,UN/Turtle Bay South,11,154,143
+50,233,UN/Turtle Bay South,12,162,150
+50,233,UN/Turtle Bay South,13,160,167
+50,233,UN/Turtle Bay South,14,180,221
+50,233,UN/Turtle Bay South,15,158,192
+50,233,UN/Turtle Bay South,16,130,156
+50,233,UN/Turtle Bay South,17,202,227
+50,233,UN/Turtle Bay South,18,245,241
+50,233,UN/Turtle Bay South,19,247,234
+50,233,UN/Turtle Bay South,20,179,200
+50,233,UN/Turtle Bay South,21,139,206
+26,137,Kips Bay,10,146,141
+26,137,Kips Bay,11,135,123
+26,137,Kips Bay,12,145,158
+26,137,Kips Bay,13,153,166
+26,137,Kips Bay,14,134,169
+26,137,Kips Bay,15,148,145
+26,137,Kips Bay,16,134,135
+26,137,Kips Bay,17,157,157
+26,137,Kips Bay,18,149,190
+26,137,Kips Bay,19,154,195
+26,137,Kips Bay,20,142,198
+26,137,Kips Bay,21,120,197
+20,114,Greenwich Village South,10,80,85
+20,114,Greenwich Village South,11,90,112
+20,114,Greenwich Village South,12,92,121
+20,114,Greenwich Village South,13,75,103
+20,114,Greenwich Village South,14,101,115
+20,114,Greenwich Village South,15,117,116
+20,114,Greenwich Village South,16,120,99
+20,114,Greenwich Village South,17,120,166
+20,114,Greenwich Village South,18,149,199
+20,114,Greenwich Village South,19,159,164
+20,114,Greenwich Village South,20,157,135
+20,114,Greenwich Village South,21,202,139
+33,151,Manhattan Valley,10,123,53
+33,151,Manhattan Valley,11,127,68
+33,151,Manhattan Valley,12,130,72
+33,151,Manhattan Valley,13,134,110
+33,151,Manhattan Valley,14,117,120
+33,151,Manhattan Valley,15,115,143
+33,151,Manhattan Valley,16,110,136
+33,151,Manhattan Valley,17,134,175
+33,151,Manhattan Valley,18,155,155
+33,151,Manhattan Valley,19,114,169
+33,151,Manhattan Valley,20,64,164
+33,151,Manhattan Valley,21,63,150
+35,158,Meatpacking/West Village West,10,75,117
+35,158,Meatpacking/West Village West,11,100,127
+35,158,Meatpacking/West Village West,12,103,134
+35,158,Meatpacking/West Village West,13,115,127
+35,158,Meatpacking/West Village West,14,111,139
+35,158,Meatpacking/West Village West,15,145,161
+35,158,Meatpacking/West Village West,16,110,142
+35,158,Meatpacking/West Village West,17,132,173
+35,158,Meatpacking/West Village West,18,136,209
+35,158,Meatpacking/West Village West,19,95,156
+35,158,Meatpacking/West Village West,20,114,138
+35,158,Meatpacking/West Village West,21,148,141
+2,13,Battery Park City,10,102,132
+2,13,Battery Park City,11,106,131
+2,13,Battery Park City,12,89,118
+2,13,Battery Park City,13,112,124
+2,13,Battery Park City,14,122,110
+2,13,Battery Park City,15,107,122
+2,13,Battery Park City,16,107,90
+2,13,Battery Park City,17,146,90
+2,13,Battery Park City,18,137,121
+2,13,Battery Park City,19,131,104
+2,13,Battery Park City,20,105,101
+2,13,Battery Park City,21,94,109
+9,50,Clinton West,10,111,96
+9,50,Clinton West,11,102,107
+9,50,Clinton West,12,88,82
+9,50,Clinton West,13,101,104
+9,50,Clinton West,14,91,124
+9,50,Clinton West,15,109,119
+9,50,Clinton West,16,116,137
+9,50,Clinton West,17,131,161
+9,50,Clinton West,18,122,241
+9,50,Clinton West,19,123,217
+9,50,Clinton West,20,108,178
+9,50,Clinton West,21,114,187
+31,144,Little Italy/NoLiTa,10,62,85
+31,144,Little Italy/NoLiTa,11,67,131
+31,144,Little Italy/NoLiTa,12,86,95
+31,144,Little Italy/NoLiTa,13,89,109
+31,144,Little Italy/NoLiTa,14,119,124
+31,144,Little Italy/NoLiTa,15,107,106
+31,144,Little Italy/NoLiTa,16,95,88
+31,144,Little Italy/NoLiTa,17,99,108
+31,144,Little Italy/NoLiTa,18,164,174
+31,144,Little Italy/NoLiTa,19,163,130
+31,144,Little Italy/NoLiTa,20,149,108
+31,144,Little Italy/NoLiTa,21,112,98
+44,211,SoHo,10,64,118
+44,211,SoHo,11,78,117
+44,211,SoHo,12,83,127
+44,211,SoHo,13,97,121
+44,211,SoHo,14,100,118
+44,211,SoHo,15,105,85
+44,211,SoHo,16,111,122
+44,211,SoHo,17,147,131
+44,211,SoHo,18,164,169
+44,211,SoHo,19,132,104
+44,211,SoHo,20,124,111
+44,211,SoHo,21,107,89
+12,75,East Harlem South,10,82,127
+12,75,East Harlem South,11,92,130
+12,75,East Harlem South,12,96,135
+12,75,East Harlem South,13,88,147
+12,75,East Harlem South,14,103,153
+12,75,East Harlem South,15,123,164
+12,75,East Harlem South,16,114,181
+12,75,East Harlem South,17,99,168
+12,75,East Harlem South,18,93,180
+12,75,East Harlem South,19,61,157
+12,75,East Harlem South,20,64,132
+12,75,East Harlem South,21,44,137
+40,166,Morningside Heights,10,43,100
+40,166,Morningside Heights,11,71,112
+40,166,Morningside Heights,12,75,127
+40,166,Morningside Heights,13,61,97
+40,166,Morningside Heights,14,76,132
+40,166,Morningside Heights,15,104,140
+40,166,Morningside Heights,16,103,120
+40,166,Morningside Heights,17,139,131
+40,166,Morningside Heights,18,103,115
+40,166,Morningside Heights,19,81,89
+40,166,Morningside Heights,20,70,96
+40,166,Morningside Heights,21,90,86
+60,261,World Trade Center,10,58,66
+60,261,World Trade Center,11,70,53
+60,261,World Trade Center,12,67,49
+60,261,World Trade Center,13,100,57
+60,261,World Trade Center,14,88,52
+60,261,World Trade Center,15,81,43
+60,261,World Trade Center,16,91,47
+60,261,World Trade Center,17,91,36
+60,261,World Trade Center,18,117,51
+60,261,World Trade Center,19,58,43
+60,261,World Trade Center,20,73,45
+60,261,World Trade Center,21,67,49
+14,87,Financial District North,10,49,74
+14,87,Financial District North,11,56,64
+14,87,Financial District North,12,75,57
+14,87,Financial District North,13,65,68
+14,87,Financial District North,14,85,85
+14,87,Financial District North,15,63,70
+14,87,Financial District North,16,63,54
+14,87,Financial District North,17,99,73
+14,87,Financial District North,18,107,83
+14,87,Financial District North,19,93,106
+14,87,Financial District North,20,85,114
+14,87,Financial District North,21,76,127
+23,125,Hudson Sq,10,49,87
+23,125,Hudson Sq,11,53,52
+23,125,Hudson Sq,12,51,70
+23,125,Hudson Sq,13,52,53
+23,125,Hudson Sq,14,58,57
+23,125,Hudson Sq,15,67,61
+23,125,Hudson Sq,16,68,66
+23,125,Hudson Sq,17,78,75
+23,125,Hudson Sq,18,113,61
+23,125,Hudson Sq,19,108,57
+23,125,Hudson Sq,20,72,65
+23,125,Hudson Sq,21,74,55
+32,148,Lower East Side,10,37,47
+32,148,Lower East Side,11,51,57
+32,148,Lower East Side,12,44,68
+32,148,Lower East Side,13,39,74
+32,148,Lower East Side,14,61,79
+32,148,Lower East Side,15,55,85
+32,148,Lower East Side,16,41,72
+32,148,Lower East Side,17,57,92
+32,148,Lower East Side,18,73,173
+32,148,Lower East Side,19,76,152
+32,148,Lower East Side,20,90,137
+32,148,Lower East Side,21,92,144
+15,88,Financial District South,10,23,63
+15,88,Financial District South,11,28,49
+15,88,Financial District South,12,42,37
+15,88,Financial District South,13,41,43
+15,88,Financial District South,14,38,43
+15,88,Financial District South,15,42,28
+15,88,Financial District South,16,44,25
+15,88,Financial District South,17,47,35
+15,88,Financial District South,18,77,24
+15,88,Financial District South,19,46,31
+15,88,Financial District South,20,36,28
+15,88,Financial District South,21,39,27
+3,24,Bloomingdale,10,37,11
+3,24,Bloomingdale,11,35,26
+3,24,Bloomingdale,12,30,34
+3,24,Bloomingdale,13,32,29
+3,24,Bloomingdale,14,28,34
+3,24,Bloomingdale,15,30,43
+3,24,Bloomingdale,16,38,44
+3,24,Bloomingdale,17,44,58
+3,24,Bloomingdale,18,51,66
+3,24,Bloomingdale,19,34,68
+3,24,Bloomingdale,20,31,46
+3,24,Bloomingdale,21,20,57
+4,41,Central Harlem,10,15,34
+4,41,Central Harlem,11,22,39
+4,41,Central Harlem,12,48,57
+4,41,Central Harlem,13,30,51
+4,41,Central Harlem,14,28,53
+4,41,Central Harlem,15,29,68
+4,41,Central Harlem,16,34,71
+4,41,Central Harlem,17,57,101
+4,41,Central Harlem,18,42,113
+4,41,Central Harlem,19,44,84
+4,41,Central Harlem,20,22,96
+4,41,Central Harlem,21,25,85
+11,74,East Harlem North,10,14,52
+11,74,East Harlem North,11,30,52
+11,74,East Harlem North,12,20,56
+11,74,East Harlem North,13,22,60
+11,74,East Harlem North,14,25,71
+11,74,East Harlem North,15,36,91
+11,74,East Harlem North,16,51,111
+11,74,East Harlem North,17,30,105
+11,74,East Harlem North,18,25,108
+11,74,East Harlem North,19,19,103
+11,74,East Harlem North,20,25,96
+11,74,East Harlem North,21,19,92
+45,224,Stuy Town/Peter Cooper Village,10,44,19
+45,224,Stuy Town/Peter Cooper Village,11,32,27
+45,224,Stuy Town/Peter Cooper Village,12,25,22
+45,224,Stuy Town/Peter Cooper Village,13,26,33
+45,224,Stuy Town/Peter Cooper Village,14,15,37
+45,224,Stuy Town/Peter Cooper Village,15,22,47
+45,224,Stuy Town/Peter Cooper Village,16,16,43
+45,224,Stuy Town/Peter Cooper Village,17,22,73
+45,224,Stuy Town/Peter Cooper Village,18,17,81
+45,224,Stuy Town/Peter Cooper Village,19,14,87
+45,224,Stuy Town/Peter Cooper Village,20,11,90
+45,224,Stuy Town/Peter Cooper Village,21,14,98
+43,209,Seaport,10,10,22
+43,209,Seaport,11,18,30
+43,209,Seaport,12,23,19
+43,209,Seaport,13,12,35
+43,209,Seaport,14,20,20
+43,209,Seaport,15,22,32
+43,209,Seaport,16,22,30
+43,209,Seaport,17,19,30
+43,209,Seaport,18,34,38
+43,209,Seaport,19,22,29
+43,209,Seaport,20,17,43
+43,209,Seaport,21,21,42
+7,45,Chinatown,10,8,16
+7,45,Chinatown,11,6,21
+7,45,Chinatown,12,10,29
+7,45,Chinatown,13,16,28
+7,45,Chinatown,14,15,18
+7,45,Chinatown,15,15,33
+7,45,Chinatown,16,9,10
+7,45,Chinatown,17,14,35
+7,45,Chinatown,18,16,40
+7,45,Chinatown,19,16,27
+7,45,Chinatown,20,19,28
+7,45,Chinatown,21,14,30
+0,4,Alphabet City,10,18,10
+0,4,Alphabet City,11,11,22
+0,4,Alphabet City,12,15,32
+0,4,Alphabet City,13,18,24
+0,4,Alphabet City,14,12,47
+0,4,Alphabet City,15,11,36
+0,4,Alphabet City,16,7,48
+0,4,Alphabet City,17,9,55
+0,4,Alphabet City,18,13,84
+0,4,Alphabet City,19,13,74
+0,4,Alphabet City,20,7,58
+0,4,Alphabet City,21,11,76
+5,42,Central Harlem North,10,12,19
+5,42,Central Harlem North,11,2,17
+5,42,Central Harlem North,12,13,23
+5,42,Central Harlem North,13,13,28
+5,42,Central Harlem North,14,11,29
+5,42,Central Harlem North,15,17,45
+5,42,Central Harlem North,16,8,42
+5,42,Central Harlem North,17,15,37
+5,42,Central Harlem North,18,13,59
+5,42,Central Harlem North,19,9,45
+5,42,Central Harlem North,20,8,61
+5,42,Central Harlem North,21,8,47
+34,152,Manhattanville,10,6,14
+34,152,Manhattanville,11,5,11
+34,152,Manhattanville,12,6,11
+34,152,Manhattanville,13,11,14
+34,152,Manhattanville,14,8,7
+34,152,Manhattanville,15,9,16
+34,152,Manhattanville,16,11,10
+34,152,Manhattanville,17,16,14
+34,152,Manhattanville,18,16,15
+34,152,Manhattanville,19,15,16
+34,152,Manhattanville,20,11,14
+34,152,Manhattanville,21,9,18
+49,232,Two Bridges/Seward Park,10,7,18
+49,232,Two Bridges/Seward Park,11,7,23
+49,232,Two Bridges/Seward Park,12,6,28
+49,232,Two Bridges/Seward Park,13,9,29
+49,232,Two Bridges/Seward Park,14,12,39
+49,232,Two Bridges/Seward Park,15,7,29
+49,232,Two Bridges/Seward Park,16,6,44
+49,232,Two Bridges/Seward Park,17,11,57
+49,232,Two Bridges/Seward Park,18,15,102
+49,232,Two Bridges/Seward Park,19,8,72
+49,232,Two Bridges/Seward Park,20,12,85
+49,232,Two Bridges/Seward Park,21,20,81
+57,244,Washington Heights South,10,7,32
+57,244,Washington Heights South,11,7,26
+57,244,Washington Heights South,12,5,36
+57,244,Washington Heights South,13,9,36
+57,244,Washington Heights South,14,11,31
+57,244,Washington Heights South,15,13,36
+57,244,Washington Heights South,16,5,19
+57,244,Washington Heights South,17,15,26
+57,244,Washington Heights South,18,7,26
+57,244,Washington Heights South,19,5,31
+57,244,Washington Heights South,20,11,40
+57,244,Washington Heights South,21,8,38
+21,116,Hamilton Heights,10,7,4
+21,116,Hamilton Heights,11,8,13
+21,116,Hamilton Heights,12,9,13
+21,116,Hamilton Heights,13,6,19
+21,116,Hamilton Heights,14,7,17
+21,116,Hamilton Heights,15,9,17
+21,116,Hamilton Heights,16,4,23
+21,116,Hamilton Heights,17,9,29
+21,116,Hamilton Heights,18,11,32
+21,116,Hamilton Heights,19,4,39
+21,116,Hamilton Heights,20,8,45
+21,116,Hamilton Heights,21,7,35
+1,12,Battery Park,10,4,12
+1,12,Battery Park,11,3,9
+1,12,Battery Park,12,8,15
+1,12,Battery Park,13,12,10
+1,12,Battery Park,14,11,11
+1,12,Battery Park,15,15,5
+1,12,Battery Park,16,8,4
+1,12,Battery Park,17,4,3
+1,12,Battery Park,18,3,1
+1,12,Battery Park,19,3,4
+1,12,Battery Park,20,1,3
+1,12,Battery Park,21,0,2
+56,243,Washington Heights North,10,0,8
+56,243,Washington Heights North,11,1,7
+56,243,Washington Heights North,12,0,5
+56,243,Washington Heights North,13,0,6
+56,243,Washington Heights North,14,1,12
+56,243,Washington Heights North,15,1,16
+56,243,Washington Heights North,16,1,9
+56,243,Washington Heights North,17,0,15
+56,243,Washington Heights North,18,1,16
+56,243,Washington Heights North,19,2,35
+56,243,Washington Heights North,20,0,42
+56,243,Washington Heights North,21,3,45
+24,127,Inwood,10,2,2
+24,127,Inwood,11,0,2
+24,127,Inwood,12,0,3
+24,127,Inwood,13,0,2
+24,127,Inwood,14,1,5
+24,127,Inwood,15,2,8
+24,127,Inwood,16,1,2
+24,127,Inwood,17,0,5
+24,127,Inwood,18,0,7
+24,127,Inwood,19,0,11
+24,127,Inwood,20,0,11
+24,127,Inwood,21,2,22
+22,120,Highbridge Park,10,0,1
+22,120,Highbridge Park,11,0,0
+22,120,Highbridge Park,12,0,1
+22,120,Highbridge Park,13,0,0
+22,120,Highbridge Park,14,0,0
+22,120,Highbridge Park,15,0,1
+22,120,Highbridge Park,16,0,1
+22,120,Highbridge Park,17,0,0
+22,120,Highbridge Park,18,0,0
+22,120,Highbridge Park,19,0,0
+22,120,Highbridge Park,20,0,0
+22,120,Highbridge Park,21,0,0
+25,128,Inwood Hill Park,10,0,1
+25,128,Inwood Hill Park,11,0,1
+25,128,Inwood Hill Park,12,0,0
+25,128,Inwood Hill Park,13,0,0
+25,128,Inwood Hill Park,14,0,0
+25,128,Inwood Hill Park,15,0,1
+25,128,Inwood Hill Park,16,0,1
+25,128,Inwood Hill Park,17,0,0
+25,128,Inwood Hill Park,18,0,0
+25,128,Inwood Hill Park,19,0,0
+25,128,Inwood Hill Park,20,0,2
+25,128,Inwood Hill Park,21,0,0

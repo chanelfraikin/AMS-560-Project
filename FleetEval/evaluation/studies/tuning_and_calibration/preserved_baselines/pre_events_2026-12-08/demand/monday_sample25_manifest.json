@@ -1,0 +1,12 @@
+{
+  "source": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/demand/Manhattan_2018/matched/Manhattan_2019_corrected/2018-11-12.csv",
+  "source_sha256": "4e814168d2657ce3fc53bd1540e19056e3be3e39bf6ece868a86e918f1362011",
+  "sample_file": "2018-11-12_sample_25_calibration_seed1.csv",
+  "sample_sha256": "f74c47ee60cd524cec50e66b9a94c347b5cba32e92d43513271e7789717caaf4",
+  "fraction": 0.25,
+  "sampling_seed": 1,
+  "method": "pandas.DataFrame.sample(frac=0.25, random_state=1), without replacement; sorted by rq_time and request_id",
+  "source_requests": 213996,
+  "sample_requests": 53499,
+  "scored_requests": 47483
+}

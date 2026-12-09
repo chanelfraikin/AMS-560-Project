@@ -1,0 +1,118 @@
+{
+  "demand": 19043,
+  "served": 18800,
+  "served_percent": 98.72394055558473,
+  "rejected": 243,
+  "rejection_percent": 1.2760594444152706,
+  "other_unfinished": 0,
+  "wait_mean_seconds": 160.10127393617023,
+  "wait_median_seconds": 121.58000000000175,
+  "wait_p95_seconds": 427.2704999999969,
+  "wait_over_300_percent": 17.02659574468085,
+  "wait_max_seconds": 479.929999999993,
+  "ride_mean_seconds": 620.2603063829788,
+  "direct_mean_seconds_served": 590.2357640411961,
+  "mean_onboard_minus_direct_seconds": 30.024542341782553,
+  "mean_onboard_direct_ratio": 1.0834851493426243,
+  "direct_zero_count": 0,
+  "unfinished_at_midnight": 92,
+  "completions_after_midnight": 92,
+  "policy": "greedy_xgboost",
+  "label": "Greedy + XGBoost",
+  "fleet": 400,
+  "scenario": "monday_sample10_fleet400_greedy_xgboost_seed0",
+  "activity": {
+    "warmup": {
+      "start_seconds": 0,
+      "end_seconds": 28800,
+      "fleet_hours": 3200.0,
+      "time_seconds": {
+        "carrying": 1412755.3800000001,
+        "empty_driving": 211292.72999999995,
+        "boarding": 132022.38999999998,
+        "other": 0.0,
+        "idle": 9526318.54,
+        "repositioning": 237610.96000000002
+      },
+      "time_percent": {
+        "carrying": 12.2635015625,
+        "empty_driving": 1.8341382812499998,
+        "boarding": 1.146027690972222,
+        "other": 0.0,
+        "idle": 82.69373732638888,
+        "repositioning": 2.0625951388888892
+      },
+      "vehicle_km": 9097.929209769542,
+      "empty_km": 2144.4080194894914,
+      "empty_distance_percent": 23.57028693064332,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 1170.7639371848595,
+      "reposition_dispatches": 665
+    },
+    "scoring": {
+      "start_seconds": 28800,
+      "end_seconds": 86400,
+      "fleet_hours": 6400.0,
+      "time_seconds": {
+        "carrying": 11143187.969999999,
+        "empty_driving": 1886224.1999999997,
+        "boarding": 1116193.8399999999,
+        "other": -2.3283064365386963e-10,
+        "idle": 7885537.889999999,
+        "repositioning": 1008856.1000000001
+      },
+      "time_percent": {
+        "carrying": 48.364531119791664,
+        "empty_driving": 8.186736979166666,
+        "boarding": 4.844591319444444,
+        "other": -1.010549668636587e-15,
+        "idle": 34.22542486979166,
+        "repositioning": 4.378715711805556
+      },
+      "vehicle_km": 68314.84870278827,
+      "empty_km": 13772.875384320536,
+      "empty_distance_percent": 20.16088104687319,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 4923.433569204017,
+      "reposition_dispatches": 3033
+    },
+    "drain": {
+      "start_seconds": 86400,
+      "end_seconds": 88852.21,
+      "fleet_hours": 272.4677777777785,
+      "time_seconds": {
+        "carrying": 52060.40000000004,
+        "empty_driving": 318.3999999999942,
+        "boarding": 3053.7699999999895,
+        "other": 0.0,
+        "idle": 925451.4300000025,
+        "repositioning": 0.0
+      },
+      "time_percent": {
+        "carrying": 5.307498134335956,
+        "empty_driving": 0.032460515208729404,
+        "boarding": 0.31132835279196946,
+        "other": 0.0,
+        "idle": 94.34871299766334,
+        "repositioning": 0.0
+      },
+      "vehicle_km": 258.8577384422035,
+      "empty_km": 1.4916291899718728,
+      "empty_distance_percent": 0.5762351162257862,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time.",
+      "reposition_km": 0.0,
+      "reposition_dispatches": 0
+    }
+  },
+  "trips_per_vehicle_hour": 2.9375,
+  "runtime_seconds": {
+    "initialization": 10,
+    "simulation": 307,
+    "evaluation": 1
+  },
+  "rejection_reasons": {
+    "no_vehicle_available": 243
+  },
+  "moved_vehicles_whole_day": 400,
+  "reposition_dispatches_whole_day": 3698
+}

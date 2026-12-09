@@ -1,0 +1,49 @@
+,MoD_0
+operator_id,0.0
+number users,21177.0
+number travelers,21177.0
+modal split,0.9714220183486239
+modal split rq,0.9714220183486239
+reservation users,0.0
+reservation pax,0.0
+served reservation users [%],100.0
+served reservation pax [%],100.0
+online users,21177.0
+online pax,21177.0
+served online users [%],97.14220183486239
+served online pax [%],97.14220183486239
+% created offers,100.0
+utility,
+travel time,625.7037805166
+travel distance,
+waiting time,154.73391415214618
+waiting time from ept,154.7339141521417
+waiting time (median),116.5099999999984
+waiting time (90% quantile),365.984000000004
+detour time,0.024956743649948265
+rel detour,0.004176636083802924
+% fleet utilization,49.65915384838151
+rides per veh rev hours,4.790072893424457
+rides per veh rev hours rq,4.790072893424457
+total vkm,77720.83728299999
+occupancy,0.7948964934853223
+occupancy rq,0.7948964934853223
+% empty vkm,20.510350651467775
+% repositioning vkm,7.847139383689174
+customer direct distance [km],61764.541277
+saved distance [%],-25.834071906143706
+trip distance per fleet distance,0.7946973223165451
+trip distance per fleet distance (no reloc),0.8623685873685029
+avg driving velocity [km/h],17.52553789117648
+avg trip velocity [km/h],0.01678063941963562
+vehicle revenue hours [Fzg h],4421.0183166670795
+total toll,0.0
+mod revenue,2117700.0
+mod fix costs,1000000.0
+mod var costs,1943011.0
+total CO2 emissions [t],0.04352366887848
+total external emission costs,631.0
+parking cost,
+toll,0.0
+customer in vehicle distance,2917.316948906833
+shared rides [%],0.0

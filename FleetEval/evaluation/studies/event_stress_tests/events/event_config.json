@@ -1,0 +1,18 @@
+{
+  "date": "2018-11-12",
+  "base_request_file": "2018-11-12_sample_10_1.csv",
+  "full_scale_people": 4000,
+  "sample_fraction": 0.1,
+  "sampled_requests": 400,
+  "arrival_model": "homogeneous_poisson_conditioned_on_fixed_count",
+  "start_time": "18:00",
+  "duration_minutes": 20,
+  "seed": 0,
+  "origin_placement": "zone_representative_node",
+  "destination_model": "empirical_destinations_of_same_zone_origins_in_base_daily_file",
+  "forecast_event_awareness": "unannounced",
+  "locations": [
+    {"key": "midtown", "zone_name": "Midtown Center", "tlc_location_id": 161},
+    {"key": "flatiron", "zone_name": "Flatiron", "tlc_location_id": 90}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source": "/Users/talhakhan/Documents/AMS-560-Project/FleetEval/FleetPy/data/demand/Manhattan_2018/matched/Manhattan_2019_corrected/2018-11-12_sample_10_1.csv",
+  "sha256": "2f210fa0b5d981c7646c4e9adc52f043b484be8e1176ffd8cb10d2e782261690",
+  "sampling_seed": 1,
+  "fraction": 0.1,
+  "requests": 21400,
+  "fleet": 400,
+  "previous_fraction": 0.25,
+  "previous_fleet": 1000
+}

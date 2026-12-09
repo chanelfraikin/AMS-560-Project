@@ -1,0 +1,4033 @@
+fleet,zone_id,zone_name,tlc_location_id,hour,idle_vehicle_hours,idle_fleet_time_percent
+20,0,Alphabet City,4,8,0.0,0.0
+20,0,Alphabet City,4,9,0.0,0.0
+20,0,Alphabet City,4,10,0.0,0.0
+20,0,Alphabet City,4,11,0.0,0.0
+20,0,Alphabet City,4,12,0.0,0.0
+20,0,Alphabet City,4,13,0.0,0.0
+20,0,Alphabet City,4,14,0.0,0.0
+20,0,Alphabet City,4,15,0.0,0.0
+20,0,Alphabet City,4,16,0.014530555555554908,0.07265277777777454
+20,0,Alphabet City,4,17,0.0,0.0
+20,0,Alphabet City,4,18,0.0,0.0
+20,0,Alphabet City,4,19,0.0,0.0
+20,0,Alphabet City,4,20,0.0,0.0
+20,0,Alphabet City,4,21,0.0,0.0
+20,0,Alphabet City,4,22,0.0,0.0
+20,0,Alphabet City,4,23,0.0,0.0
+20,1,Battery Park,12,8,0.0,0.0
+20,1,Battery Park,12,9,0.0,0.0
+20,1,Battery Park,12,10,0.0,0.0
+20,1,Battery Park,12,11,0.0,0.0
+20,1,Battery Park,12,12,0.0,0.0
+20,1,Battery Park,12,13,0.0,0.0
+20,1,Battery Park,12,14,0.0,0.0
+20,1,Battery Park,12,15,0.0,0.0
+20,1,Battery Park,12,16,0.0,0.0
+20,1,Battery Park,12,17,0.0,0.0
+20,1,Battery Park,12,18,0.0,0.0
+20,1,Battery Park,12,19,0.0,0.0
+20,1,Battery Park,12,20,0.0,0.0
+20,1,Battery Park,12,21,0.0,0.0
+20,1,Battery Park,12,22,0.0,0.0
+20,1,Battery Park,12,23,0.0,0.0
+20,2,Battery Park City,13,8,0.0,0.0
+20,2,Battery Park City,13,9,0.0,0.0
+20,2,Battery Park City,13,10,0.0,0.0
+20,2,Battery Park City,13,11,0.0,0.0
+20,2,Battery Park City,13,12,0.0,0.0
+20,2,Battery Park City,13,13,0.0,0.0
+20,2,Battery Park City,13,14,0.0,0.0
+20,2,Battery Park City,13,15,0.0,0.0
+20,2,Battery Park City,13,16,0.0,0.0
+20,2,Battery Park City,13,17,0.0,0.0
+20,2,Battery Park City,13,18,0.0,0.0
+20,2,Battery Park City,13,19,0.0,0.0
+20,2,Battery Park City,13,20,0.0,0.0
+20,2,Battery Park City,13,21,0.0,0.0
+20,2,Battery Park City,13,22,0.0,0.0
+20,2,Battery Park City,13,23,0.0,0.0
+20,3,Bloomingdale,24,8,0.0,0.0
+20,3,Bloomingdale,24,9,0.0,0.0
+20,3,Bloomingdale,24,10,0.0,0.0
+20,3,Bloomingdale,24,11,0.0,0.0
+20,3,Bloomingdale,24,12,0.0,0.0
+20,3,Bloomingdale,24,13,0.0,0.0
+20,3,Bloomingdale,24,14,0.0,0.0
+20,3,Bloomingdale,24,15,0.0,0.0
+20,3,Bloomingdale,24,16,0.0,0.0
+20,3,Bloomingdale,24,17,0.0,0.0
+20,3,Bloomingdale,24,18,0.0,0.0
+20,3,Bloomingdale,24,19,0.0,0.0
+20,3,Bloomingdale,24,20,0.0,0.0
+20,3,Bloomingdale,24,21,0.0,0.0
+20,3,Bloomingdale,24,22,0.0,0.0
+20,3,Bloomingdale,24,23,0.0,0.0
+20,4,Central Harlem,41,8,0.0,0.0
+20,4,Central Harlem,41,9,0.0,0.0
+20,4,Central Harlem,41,10,0.0,0.0
+20,4,Central Harlem,41,11,0.0,0.0
+20,4,Central Harlem,41,12,0.0,0.0
+20,4,Central Harlem,41,13,0.0,0.0
+20,4,Central Harlem,41,14,0.0,0.0
+20,4,Central Harlem,41,15,0.0,0.0
+20,4,Central Harlem,41,16,0.0,0.0
+20,4,Central Harlem,41,17,0.0,0.0
+20,4,Central Harlem,41,18,0.0,0.0
+20,4,Central Harlem,41,19,0.0,0.0
+20,4,Central Harlem,41,20,0.0,0.0
+20,4,Central Harlem,41,21,0.0,0.0
+20,4,Central Harlem,41,22,0.0,0.0
+20,4,Central Harlem,41,23,0.00839722222222109,0.04198611111110545
+20,5,Central Harlem North,42,8,0.0,0.0
+20,5,Central Harlem North,42,9,0.0,0.0
+20,5,Central Harlem North,42,10,0.0,0.0
+20,5,Central Harlem North,42,11,0.0,0.0
+20,5,Central Harlem North,42,12,0.0,0.0
+20,5,Central Harlem North,42,13,0.0,0.0
+20,5,Central Harlem North,42,14,0.0,0.0
+20,5,Central Harlem North,42,15,0.0,0.0
+20,5,Central Harlem North,42,16,0.0,0.0
+20,5,Central Harlem North,42,17,0.0,0.0
+20,5,Central Harlem North,42,18,0.0,0.0
+20,5,Central Harlem North,42,19,0.0,0.0
+20,5,Central Harlem North,42,20,0.054766666666667636,0.27383333333333815
+20,5,Central Harlem North,42,21,0.016666666666666666,0.08333333333333333
+20,5,Central Harlem North,42,22,0.0,0.0
+20,5,Central Harlem North,42,23,0.0,0.0
+20,6,Central Park,43,8,0.0,0.0
+20,6,Central Park,43,9,0.0,0.0
+20,6,Central Park,43,10,0.0,0.0
+20,6,Central Park,43,11,0.0,0.0
+20,6,Central Park,43,12,0.0,0.0
+20,6,Central Park,43,13,0.0,0.0
+20,6,Central Park,43,14,0.0,0.0
+20,6,Central Park,43,15,0.0,0.0
+20,6,Central Park,43,16,0.0,0.0
+20,6,Central Park,43,17,0.0,0.0
+20,6,Central Park,43,18,0.0,0.0
+20,6,Central Park,43,19,0.0,0.0
+20,6,Central Park,43,20,0.0,0.0
+20,6,Central Park,43,21,0.0,0.0
+20,6,Central Park,43,22,0.0,0.0
+20,6,Central Park,43,23,0.0,0.0
+20,7,Chinatown,45,8,0.0,0.0
+20,7,Chinatown,45,9,0.0,0.0
+20,7,Chinatown,45,10,0.0,0.0
+20,7,Chinatown,45,11,0.0,0.0
+20,7,Chinatown,45,12,0.0,0.0
+20,7,Chinatown,45,13,0.0,0.0
+20,7,Chinatown,45,14,0.0,0.0
+20,7,Chinatown,45,15,0.0,0.0
+20,7,Chinatown,45,16,0.0,0.0
+20,7,Chinatown,45,17,0.0,0.0
+20,7,Chinatown,45,18,0.0,0.0
+20,7,Chinatown,45,19,0.0,0.0
+20,7,Chinatown,45,20,0.0,0.0
+20,7,Chinatown,45,21,0.0,0.0
+20,7,Chinatown,45,22,0.0,0.0
+20,7,Chinatown,45,23,0.0,0.0
+20,8,Clinton East,48,8,0.0,0.0
+20,8,Clinton East,48,9,0.0,0.0
+20,8,Clinton East,48,10,0.0,0.0
+20,8,Clinton East,48,11,0.0,0.0
+20,8,Clinton East,48,12,0.0,0.0
+20,8,Clinton East,48,13,0.0,0.0
+20,8,Clinton East,48,14,0.0,0.0
+20,8,Clinton East,48,15,0.0,0.0
+20,8,Clinton East,48,16,0.0,0.0
+20,8,Clinton East,48,17,0.0,0.0
+20,8,Clinton East,48,18,0.0,0.0
+20,8,Clinton East,48,19,0.0,0.0
+20,8,Clinton East,48,20,0.0,0.0
+20,8,Clinton East,48,21,0.0,0.0
+20,8,Clinton East,48,22,0.0,0.0
+20,8,Clinton East,48,23,0.0,0.0
+20,9,Clinton West,50,8,0.0,0.0
+20,9,Clinton West,50,9,0.0,0.0
+20,9,Clinton West,50,10,0.0,0.0
+20,9,Clinton West,50,11,0.0,0.0
+20,9,Clinton West,50,12,0.0,0.0
+20,9,Clinton West,50,13,0.0,0.0
+20,9,Clinton West,50,14,0.0,0.0
+20,9,Clinton West,50,15,0.0,0.0
+20,9,Clinton West,50,16,0.0,0.0
+20,9,Clinton West,50,17,0.0,0.0
+20,9,Clinton West,50,18,0.0,0.0
+20,9,Clinton West,50,19,0.0,0.0
+20,9,Clinton West,50,20,0.0,0.0
+20,9,Clinton West,50,21,0.0,0.0
+20,9,Clinton West,50,22,0.0,0.0
+20,9,Clinton West,50,23,0.0,0.0
+20,10,East Chelsea,68,8,0.0,0.0
+20,10,East Chelsea,68,9,0.0,0.0
+20,10,East Chelsea,68,10,0.0,0.0
+20,10,East Chelsea,68,11,0.0,0.0
+20,10,East Chelsea,68,12,0.0,0.0
+20,10,East Chelsea,68,13,0.0,0.0
+20,10,East Chelsea,68,14,0.0,0.0
+20,10,East Chelsea,68,15,0.0,0.0
+20,10,East Chelsea,68,16,0.0,0.0
+20,10,East Chelsea,68,17,0.0,0.0
+20,10,East Chelsea,68,18,0.0,0.0
+20,10,East Chelsea,68,19,0.0,0.0
+20,10,East Chelsea,68,20,0.0,0.0
+20,10,East Chelsea,68,21,0.0,0.0
+20,10,East Chelsea,68,22,0.0,0.0
+20,10,East Chelsea,68,23,0.0,0.0
+20,11,East Harlem North,74,8,0.0,0.0
+20,11,East Harlem North,74,9,0.0,0.0
+20,11,East Harlem North,74,10,0.0,0.0
+20,11,East Harlem North,74,11,0.0,0.0
+20,11,East Harlem North,74,12,0.0,0.0
+20,11,East Harlem North,74,13,0.0,0.0
+20,11,East Harlem North,74,14,0.0,0.0
+20,11,East Harlem North,74,15,0.0,0.0
+20,11,East Harlem North,74,16,0.0,0.0
+20,11,East Harlem North,74,17,0.0,0.0
+20,11,East Harlem North,74,18,0.0,0.0
+20,11,East Harlem North,74,19,0.0,0.0
+20,11,East Harlem North,74,20,0.0,0.0
+20,11,East Harlem North,74,21,0.031897222222226754,0.15948611111113378
+20,11,East Harlem North,74,22,0.0,0.0
+20,11,East Harlem North,74,23,0.0,0.0
+20,12,East Harlem South,75,8,0.0,0.0
+20,12,East Harlem South,75,9,0.0,0.0
+20,12,East Harlem South,75,10,0.0,0.0
+20,12,East Harlem South,75,11,0.0,0.0
+20,12,East Harlem South,75,12,0.0,0.0
+20,12,East Harlem South,75,13,0.0,0.0
+20,12,East Harlem South,75,14,0.0,0.0
+20,12,East Harlem South,75,15,0.0,0.0
+20,12,East Harlem South,75,16,0.0,0.0
+20,12,East Harlem South,75,17,0.0,0.0
+20,12,East Harlem South,75,18,0.0,0.0
+20,12,East Harlem South,75,19,0.0,0.0
+20,12,East Harlem South,75,20,0.0,0.0
+20,12,East Harlem South,75,21,0.0,0.0
+20,12,East Harlem South,75,22,0.0,0.0
+20,12,East Harlem South,75,23,0.0,0.0
+20,13,East Village,79,8,0.0,0.0
+20,13,East Village,79,9,0.0,0.0
+20,13,East Village,79,10,0.0,0.0
+20,13,East Village,79,11,0.0,0.0
+20,13,East Village,79,12,0.0,0.0
+20,13,East Village,79,13,0.0,0.0
+20,13,East Village,79,14,0.0,0.0
+20,13,East Village,79,15,0.0,0.0
+20,13,East Village,79,16,0.0,0.0
+20,13,East Village,79,17,0.0,0.0
+20,13,East Village,79,18,0.0,0.0
+20,13,East Village,79,19,0.0,0.0
+20,13,East Village,79,20,0.0,0.0
+20,13,East Village,79,21,0.0,0.0
+20,13,East Village,79,22,0.0,0.0
+20,13,East Village,79,23,0.0,0.0
+20,14,Financial District North,87,8,0.0,0.0
+20,14,Financial District North,87,9,0.0,0.0
+20,14,Financial District North,87,10,0.0,0.0
+20,14,Financial District North,87,11,0.0,0.0
+20,14,Financial District North,87,12,0.0,0.0
+20,14,Financial District North,87,13,0.0,0.0
+20,14,Financial District North,87,14,0.0,0.0
+20,14,Financial District North,87,15,0.0,0.0
+20,14,Financial District North,87,16,0.0,0.0
+20,14,Financial District North,87,17,0.0,0.0
+20,14,Financial District North,87,18,0.0,0.0
+20,14,Financial District North,87,19,0.0,0.0
+20,14,Financial District North,87,20,0.0,0.0
+20,14,Financial District North,87,21,0.0,0.0
+20,14,Financial District North,87,22,0.0,0.0
+20,14,Financial District North,87,23,0.0,0.0
+20,15,Financial District South,88,8,0.0,0.0
+20,15,Financial District South,88,9,0.0,0.0
+20,15,Financial District South,88,10,0.0,0.0
+20,15,Financial District South,88,11,0.0,0.0
+20,15,Financial District South,88,12,0.0,0.0
+20,15,Financial District South,88,13,0.0,0.0
+20,15,Financial District South,88,14,0.0,0.0
+20,15,Financial District South,88,15,0.0,0.0
+20,15,Financial District South,88,16,0.0,0.0
+20,15,Financial District South,88,17,0.0,0.0
+20,15,Financial District South,88,18,0.0,0.0
+20,15,Financial District South,88,19,0.0,0.0
+20,15,Financial District South,88,20,0.0,0.0
+20,15,Financial District South,88,21,0.0,0.0
+20,15,Financial District South,88,22,0.0,0.0
+20,15,Financial District South,88,23,0.0,0.0
+20,16,Flatiron,90,8,0.0,0.0
+20,16,Flatiron,90,9,0.0,0.0
+20,16,Flatiron,90,10,0.0,0.0
+20,16,Flatiron,90,11,0.0,0.0
+20,16,Flatiron,90,12,0.0,0.0
+20,16,Flatiron,90,13,0.0,0.0
+20,16,Flatiron,90,14,0.0,0.0
+20,16,Flatiron,90,15,0.0,0.0
+20,16,Flatiron,90,16,0.0,0.0
+20,16,Flatiron,90,17,0.0,0.0
+20,16,Flatiron,90,18,0.0,0.0
+20,16,Flatiron,90,19,0.0,0.0
+20,16,Flatiron,90,20,0.0,0.0
+20,16,Flatiron,90,21,0.0,0.0
+20,16,Flatiron,90,22,0.0,0.0
+20,16,Flatiron,90,23,0.0,0.0
+20,17,Garment District,100,8,0.0,0.0
+20,17,Garment District,100,9,0.0,0.0
+20,17,Garment District,100,10,0.0,0.0
+20,17,Garment District,100,11,0.0,0.0
+20,17,Garment District,100,12,0.0,0.0
+20,17,Garment District,100,13,0.0,0.0
+20,17,Garment District,100,14,0.0,0.0
+20,17,Garment District,100,15,0.0,0.0
+20,17,Garment District,100,16,0.0,0.0
+20,17,Garment District,100,17,0.0,0.0
+20,17,Garment District,100,18,0.0,0.0
+20,17,Garment District,100,19,0.0,0.0
+20,17,Garment District,100,20,0.0,0.0
+20,17,Garment District,100,21,0.0,0.0
+20,17,Garment District,100,22,0.0,0.0
+20,17,Garment District,100,23,0.0,0.0
+20,18,Gramercy,107,8,0.0,0.0
+20,18,Gramercy,107,9,0.0,0.0
+20,18,Gramercy,107,10,0.0,0.0
+20,18,Gramercy,107,11,0.0,0.0
+20,18,Gramercy,107,12,0.0,0.0
+20,18,Gramercy,107,13,0.0,0.0
+20,18,Gramercy,107,14,0.0,0.0
+20,18,Gramercy,107,15,0.0,0.0
+20,18,Gramercy,107,16,0.0,0.0
+20,18,Gramercy,107,17,0.0,0.0
+20,18,Gramercy,107,18,0.0,0.0
+20,18,Gramercy,107,19,0.0,0.0
+20,18,Gramercy,107,20,0.0,0.0
+20,18,Gramercy,107,21,0.0,0.0
+20,18,Gramercy,107,22,0.0,0.0
+20,18,Gramercy,107,23,0.0,0.0
+20,19,Greenwich Village North,113,8,0.0,0.0
+20,19,Greenwich Village North,113,9,0.0,0.0
+20,19,Greenwich Village North,113,10,0.0,0.0
+20,19,Greenwich Village North,113,11,0.0,0.0
+20,19,Greenwich Village North,113,12,0.0,0.0
+20,19,Greenwich Village North,113,13,0.0,0.0
+20,19,Greenwich Village North,113,14,0.0,0.0
+20,19,Greenwich Village North,113,15,0.0,0.0
+20,19,Greenwich Village North,113,16,0.0,0.0
+20,19,Greenwich Village North,113,17,0.0,0.0
+20,19,Greenwich Village North,113,18,0.0,0.0
+20,19,Greenwich Village North,113,19,0.0,0.0
+20,19,Greenwich Village North,113,20,0.0,0.0
+20,19,Greenwich Village North,113,21,0.0,0.0
+20,19,Greenwich Village North,113,22,0.0,0.0
+20,19,Greenwich Village North,113,23,0.0,0.0
+20,20,Greenwich Village South,114,8,0.0,0.0
+20,20,Greenwich Village South,114,9,0.0,0.0
+20,20,Greenwich Village South,114,10,0.0,0.0
+20,20,Greenwich Village South,114,11,0.0,0.0
+20,20,Greenwich Village South,114,12,0.0,0.0
+20,20,Greenwich Village South,114,13,0.0,0.0
+20,20,Greenwich Village South,114,14,0.0,0.0
+20,20,Greenwich Village South,114,15,0.0,0.0
+20,20,Greenwich Village South,114,16,0.0,0.0
+20,20,Greenwich Village South,114,17,0.0,0.0
+20,20,Greenwich Village South,114,18,0.0,0.0
+20,20,Greenwich Village South,114,19,0.0,0.0
+20,20,Greenwich Village South,114,20,0.0,0.0
+20,20,Greenwich Village South,114,21,0.0,0.0
+20,20,Greenwich Village South,114,22,0.0,0.0
+20,20,Greenwich Village South,114,23,0.0,0.0
+20,21,Hamilton Heights,116,8,0.0,0.0
+20,21,Hamilton Heights,116,9,0.0,0.0
+20,21,Hamilton Heights,116,10,0.0,0.0
+20,21,Hamilton Heights,116,11,0.0,0.0
+20,21,Hamilton Heights,116,12,0.0,0.0
+20,21,Hamilton Heights,116,13,0.0,0.0
+20,21,Hamilton Heights,116,14,0.0,0.0
+20,21,Hamilton Heights,116,15,0.0,0.0
+20,21,Hamilton Heights,116,16,0.020802777777777615,0.10401388888888809
+20,21,Hamilton Heights,116,17,0.0,0.0
+20,21,Hamilton Heights,116,18,0.0,0.0
+20,21,Hamilton Heights,116,19,0.0,0.0
+20,21,Hamilton Heights,116,20,0.0,0.0
+20,21,Hamilton Heights,116,21,0.0,0.0
+20,21,Hamilton Heights,116,22,0.0,0.0
+20,21,Hamilton Heights,116,23,0.0,0.0
+20,22,Highbridge Park,120,8,0.0,0.0
+20,22,Highbridge Park,120,9,0.0,0.0
+20,22,Highbridge Park,120,10,0.0,0.0
+20,22,Highbridge Park,120,11,0.0,0.0
+20,22,Highbridge Park,120,12,0.0,0.0
+20,22,Highbridge Park,120,13,0.0,0.0
+20,22,Highbridge Park,120,14,0.0,0.0
+20,22,Highbridge Park,120,15,0.0,0.0
+20,22,Highbridge Park,120,16,0.0,0.0
+20,22,Highbridge Park,120,17,0.0,0.0
+20,22,Highbridge Park,120,18,0.0,0.0
+20,22,Highbridge Park,120,19,0.0,0.0
+20,22,Highbridge Park,120,20,0.0,0.0
+20,22,Highbridge Park,120,21,0.0,0.0
+20,22,Highbridge Park,120,22,0.0,0.0
+20,22,Highbridge Park,120,23,0.0,0.0
+20,23,Hudson Sq,125,8,0.0,0.0
+20,23,Hudson Sq,125,9,0.0,0.0
+20,23,Hudson Sq,125,10,0.0,0.0
+20,23,Hudson Sq,125,11,0.0,0.0
+20,23,Hudson Sq,125,12,0.0,0.0
+20,23,Hudson Sq,125,13,0.0,0.0
+20,23,Hudson Sq,125,14,0.0,0.0
+20,23,Hudson Sq,125,15,0.0,0.0
+20,23,Hudson Sq,125,16,0.0,0.0
+20,23,Hudson Sq,125,17,0.0,0.0
+20,23,Hudson Sq,125,18,0.0,0.0
+20,23,Hudson Sq,125,19,0.0,0.0
+20,23,Hudson Sq,125,20,0.0,0.0
+20,23,Hudson Sq,125,21,0.0,0.0
+20,23,Hudson Sq,125,22,0.0,0.0
+20,23,Hudson Sq,125,23,0.0,0.0
+20,24,Inwood,127,8,1.0,5.0
+20,24,Inwood,127,9,1.0,5.0
+20,24,Inwood,127,10,1.0,5.0
+20,24,Inwood,127,11,1.0,5.0
+20,24,Inwood,127,12,1.0,5.0
+20,24,Inwood,127,13,1.9537305555555555,9.768652777777778
+20,24,Inwood,127,14,1.5083333333333333,7.541666666666666
+20,24,Inwood,127,15,0.35,1.7499999999999998
+20,24,Inwood,127,16,0.0,0.0
+20,24,Inwood,127,17,0.0,0.0
+20,24,Inwood,127,18,0.0,0.0
+20,24,Inwood,127,19,0.0,0.0
+20,24,Inwood,127,20,0.0,0.0
+20,24,Inwood,127,21,0.0,0.0
+20,24,Inwood,127,22,0.0,0.0
+20,24,Inwood,127,23,0.0,0.0
+20,25,Inwood Hill Park,128,8,1.0,5.0
+20,25,Inwood Hill Park,128,9,0.4666666666666667,2.3333333333333335
+20,25,Inwood Hill Park,128,10,0.0,0.0
+20,25,Inwood Hill Park,128,11,0.0,0.0
+20,25,Inwood Hill Park,128,12,0.0,0.0
+20,25,Inwood Hill Park,128,13,0.0,0.0
+20,25,Inwood Hill Park,128,14,0.0,0.0
+20,25,Inwood Hill Park,128,15,0.0,0.0
+20,25,Inwood Hill Park,128,16,0.0,0.0
+20,25,Inwood Hill Park,128,17,0.0,0.0
+20,25,Inwood Hill Park,128,18,0.0,0.0
+20,25,Inwood Hill Park,128,19,0.0,0.0
+20,25,Inwood Hill Park,128,20,0.0,0.0
+20,25,Inwood Hill Park,128,21,0.0,0.0
+20,25,Inwood Hill Park,128,22,0.0,0.0
+20,25,Inwood Hill Park,128,23,0.0,0.0
+20,26,Kips Bay,137,8,0.0,0.0
+20,26,Kips Bay,137,9,0.0,0.0
+20,26,Kips Bay,137,10,0.0,0.0
+20,26,Kips Bay,137,11,0.0,0.0
+20,26,Kips Bay,137,12,0.0,0.0
+20,26,Kips Bay,137,13,0.0,0.0
+20,26,Kips Bay,137,14,0.0,0.0
+20,26,Kips Bay,137,15,0.0,0.0
+20,26,Kips Bay,137,16,0.0,0.0
+20,26,Kips Bay,137,17,0.0,0.0
+20,26,Kips Bay,137,18,0.0,0.0
+20,26,Kips Bay,137,19,0.0,0.0
+20,26,Kips Bay,137,20,0.0,0.0
+20,26,Kips Bay,137,21,0.0,0.0
+20,26,Kips Bay,137,22,0.0,0.0
+20,26,Kips Bay,137,23,0.0,0.0
+20,27,Lenox Hill East,140,8,0.0,0.0
+20,27,Lenox Hill East,140,9,0.0,0.0
+20,27,Lenox Hill East,140,10,0.0,0.0
+20,27,Lenox Hill East,140,11,0.0,0.0
+20,27,Lenox Hill East,140,12,0.0,0.0
+20,27,Lenox Hill East,140,13,0.0,0.0
+20,27,Lenox Hill East,140,14,0.0,0.0
+20,27,Lenox Hill East,140,15,0.0,0.0
+20,27,Lenox Hill East,140,16,0.0,0.0
+20,27,Lenox Hill East,140,17,0.0,0.0
+20,27,Lenox Hill East,140,18,0.0,0.0
+20,27,Lenox Hill East,140,19,0.0,0.0
+20,27,Lenox Hill East,140,20,0.0,0.0
+20,27,Lenox Hill East,140,21,0.0,0.0
+20,27,Lenox Hill East,140,22,0.0,0.0
+20,27,Lenox Hill East,140,23,0.0,0.0
+20,28,Lenox Hill West,141,8,0.0,0.0
+20,28,Lenox Hill West,141,9,0.0,0.0
+20,28,Lenox Hill West,141,10,0.0,0.0
+20,28,Lenox Hill West,141,11,0.0,0.0
+20,28,Lenox Hill West,141,12,0.0,0.0
+20,28,Lenox Hill West,141,13,0.0,0.0
+20,28,Lenox Hill West,141,14,0.0,0.0
+20,28,Lenox Hill West,141,15,0.0,0.0
+20,28,Lenox Hill West,141,16,0.0,0.0
+20,28,Lenox Hill West,141,17,0.0,0.0
+20,28,Lenox Hill West,141,18,0.0,0.0
+20,28,Lenox Hill West,141,19,0.0,0.0
+20,28,Lenox Hill West,141,20,0.0,0.0
+20,28,Lenox Hill West,141,21,0.0,0.0
+20,28,Lenox Hill West,141,22,0.0,0.0
+20,28,Lenox Hill West,141,23,0.0,0.0
+20,29,Lincoln Square East,142,8,0.0,0.0
+20,29,Lincoln Square East,142,9,0.0,0.0
+20,29,Lincoln Square East,142,10,0.0,0.0
+20,29,Lincoln Square East,142,11,0.0,0.0
+20,29,Lincoln Square East,142,12,0.0,0.0
+20,29,Lincoln Square East,142,13,0.0,0.0
+20,29,Lincoln Square East,142,14,0.0,0.0
+20,29,Lincoln Square East,142,15,0.0,0.0
+20,29,Lincoln Square East,142,16,0.0,0.0
+20,29,Lincoln Square East,142,17,0.0,0.0
+20,29,Lincoln Square East,142,18,0.0,0.0
+20,29,Lincoln Square East,142,19,0.0,0.0
+20,29,Lincoln Square East,142,20,0.0,0.0
+20,29,Lincoln Square East,142,21,0.0,0.0
+20,29,Lincoln Square East,142,22,0.0,0.0
+20,29,Lincoln Square East,142,23,0.0,0.0
+20,30,Lincoln Square West,143,8,0.0,0.0
+20,30,Lincoln Square West,143,9,0.0,0.0
+20,30,Lincoln Square West,143,10,0.0,0.0
+20,30,Lincoln Square West,143,11,0.0,0.0
+20,30,Lincoln Square West,143,12,0.0,0.0
+20,30,Lincoln Square West,143,13,0.0,0.0
+20,30,Lincoln Square West,143,14,0.0,0.0
+20,30,Lincoln Square West,143,15,0.0,0.0
+20,30,Lincoln Square West,143,16,0.0,0.0
+20,30,Lincoln Square West,143,17,0.0,0.0
+20,30,Lincoln Square West,143,18,0.0,0.0
+20,30,Lincoln Square West,143,19,0.0,0.0
+20,30,Lincoln Square West,143,20,0.0,0.0
+20,30,Lincoln Square West,143,21,0.0,0.0
+20,30,Lincoln Square West,143,22,0.0,0.0
+20,30,Lincoln Square West,143,23,0.0,0.0
+20,31,Little Italy/NoLiTa,144,8,0.0,0.0
+20,31,Little Italy/NoLiTa,144,9,0.0,0.0
+20,31,Little Italy/NoLiTa,144,10,0.0,0.0
+20,31,Little Italy/NoLiTa,144,11,0.0,0.0
+20,31,Little Italy/NoLiTa,144,12,0.0,0.0
+20,31,Little Italy/NoLiTa,144,13,0.0,0.0
+20,31,Little Italy/NoLiTa,144,14,0.0,0.0
+20,31,Little Italy/NoLiTa,144,15,0.0,0.0
+20,31,Little Italy/NoLiTa,144,16,0.0,0.0
+20,31,Little Italy/NoLiTa,144,17,0.0,0.0
+20,31,Little Italy/NoLiTa,144,18,0.0,0.0
+20,31,Little Italy/NoLiTa,144,19,0.0,0.0
+20,31,Little Italy/NoLiTa,144,20,0.0,0.0
+20,31,Little Italy/NoLiTa,144,21,0.0,0.0
+20,31,Little Italy/NoLiTa,144,22,0.0,0.0
+20,31,Little Italy/NoLiTa,144,23,0.0,0.0
+20,32,Lower East Side,148,8,0.0,0.0
+20,32,Lower East Side,148,9,0.0,0.0
+20,32,Lower East Side,148,10,0.0,0.0
+20,32,Lower East Side,148,11,0.0,0.0
+20,32,Lower East Side,148,12,0.0,0.0
+20,32,Lower East Side,148,13,0.0,0.0
+20,32,Lower East Side,148,14,0.0,0.0
+20,32,Lower East Side,148,15,0.0,0.0
+20,32,Lower East Side,148,16,0.0,0.0
+20,32,Lower East Side,148,17,0.0,0.0
+20,32,Lower East Side,148,18,0.0,0.0
+20,32,Lower East Side,148,19,0.0,0.0
+20,32,Lower East Side,148,20,0.0,0.0
+20,32,Lower East Side,148,21,0.0,0.0
+20,32,Lower East Side,148,22,0.0,0.0
+20,32,Lower East Side,148,23,0.0,0.0
+20,33,Manhattan Valley,151,8,0.0,0.0
+20,33,Manhattan Valley,151,9,0.0,0.0
+20,33,Manhattan Valley,151,10,0.0,0.0
+20,33,Manhattan Valley,151,11,0.0,0.0
+20,33,Manhattan Valley,151,12,0.0,0.0
+20,33,Manhattan Valley,151,13,0.0,0.0
+20,33,Manhattan Valley,151,14,0.0,0.0
+20,33,Manhattan Valley,151,15,0.0,0.0
+20,33,Manhattan Valley,151,16,0.0,0.0
+20,33,Manhattan Valley,151,17,0.0,0.0
+20,33,Manhattan Valley,151,18,0.0,0.0
+20,33,Manhattan Valley,151,19,0.0,0.0
+20,33,Manhattan Valley,151,20,0.0,0.0
+20,33,Manhattan Valley,151,21,0.0,0.0
+20,33,Manhattan Valley,151,22,0.0,0.0
+20,33,Manhattan Valley,151,23,0.0,0.0
+20,34,Manhattanville,152,8,0.0,0.0
+20,34,Manhattanville,152,9,0.0,0.0
+20,34,Manhattanville,152,10,0.0,0.0
+20,34,Manhattanville,152,11,0.0,0.0
+20,34,Manhattanville,152,12,0.0,0.0
+20,34,Manhattanville,152,13,0.0,0.0
+20,34,Manhattanville,152,14,0.0,0.0
+20,34,Manhattanville,152,15,0.0,0.0
+20,34,Manhattanville,152,16,0.0,0.0
+20,34,Manhattanville,152,17,0.0,0.0
+20,34,Manhattanville,152,18,0.0,0.0
+20,34,Manhattanville,152,19,0.0,0.0
+20,34,Manhattanville,152,20,0.0,0.0
+20,34,Manhattanville,152,21,0.0,0.0
+20,34,Manhattanville,152,22,0.0,0.0
+20,34,Manhattanville,152,23,0.0,0.0
+20,35,Meatpacking/West Village West,158,8,0.0,0.0
+20,35,Meatpacking/West Village West,158,9,0.0,0.0
+20,35,Meatpacking/West Village West,158,10,0.0,0.0
+20,35,Meatpacking/West Village West,158,11,0.0,0.0
+20,35,Meatpacking/West Village West,158,12,0.0,0.0
+20,35,Meatpacking/West Village West,158,13,0.0,0.0
+20,35,Meatpacking/West Village West,158,14,0.0,0.0
+20,35,Meatpacking/West Village West,158,15,0.0,0.0
+20,35,Meatpacking/West Village West,158,16,0.0,0.0
+20,35,Meatpacking/West Village West,158,17,0.0,0.0
+20,35,Meatpacking/West Village West,158,18,0.0,0.0
+20,35,Meatpacking/West Village West,158,19,0.0,0.0
+20,35,Meatpacking/West Village West,158,20,0.0,0.0
+20,35,Meatpacking/West Village West,158,21,0.0,0.0
+20,35,Meatpacking/West Village West,158,22,0.0,0.0
+20,35,Meatpacking/West Village West,158,23,0.0,0.0
+20,36,Midtown Center,161,8,0.0,0.0
+20,36,Midtown Center,161,9,0.0,0.0
+20,36,Midtown Center,161,10,0.0,0.0
+20,36,Midtown Center,161,11,0.0,0.0
+20,36,Midtown Center,161,12,0.0,0.0
+20,36,Midtown Center,161,13,0.0,0.0
+20,36,Midtown Center,161,14,0.0,0.0
+20,36,Midtown Center,161,15,0.0,0.0
+20,36,Midtown Center,161,16,0.0,0.0
+20,36,Midtown Center,161,17,0.0,0.0
+20,36,Midtown Center,161,18,0.0,0.0
+20,36,Midtown Center,161,19,0.0,0.0
+20,36,Midtown Center,161,20,0.0,0.0
+20,36,Midtown Center,161,21,0.0,0.0
+20,36,Midtown Center,161,22,0.0,0.0
+20,36,Midtown Center,161,23,0.0,0.0
+20,37,Midtown East,162,8,0.0,0.0
+20,37,Midtown East,162,9,0.0,0.0
+20,37,Midtown East,162,10,0.0,0.0
+20,37,Midtown East,162,11,0.0,0.0
+20,37,Midtown East,162,12,0.0,0.0
+20,37,Midtown East,162,13,0.0,0.0
+20,37,Midtown East,162,14,0.0,0.0
+20,37,Midtown East,162,15,0.0,0.0
+20,37,Midtown East,162,16,0.0,0.0
+20,37,Midtown East,162,17,0.0,0.0
+20,37,Midtown East,162,18,0.0,0.0
+20,37,Midtown East,162,19,0.0,0.0
+20,37,Midtown East,162,20,0.0,0.0
+20,37,Midtown East,162,21,0.0,0.0
+20,37,Midtown East,162,22,0.0,0.0
+20,37,Midtown East,162,23,0.0,0.0
+20,38,Midtown North,163,8,0.0,0.0
+20,38,Midtown North,163,9,0.0,0.0
+20,38,Midtown North,163,10,0.0,0.0
+20,38,Midtown North,163,11,0.0,0.0
+20,38,Midtown North,163,12,0.0,0.0
+20,38,Midtown North,163,13,0.0,0.0
+20,38,Midtown North,163,14,0.0,0.0
+20,38,Midtown North,163,15,0.0,0.0
+20,38,Midtown North,163,16,0.0,0.0
+20,38,Midtown North,163,17,0.0,0.0
+20,38,Midtown North,163,18,0.0,0.0
+20,38,Midtown North,163,19,0.0,0.0
+20,38,Midtown North,163,20,0.0,0.0
+20,38,Midtown North,163,21,0.0,0.0
+20,38,Midtown North,163,22,0.0,0.0
+20,38,Midtown North,163,23,0.0,0.0
+20,39,Midtown South,164,8,0.0,0.0
+20,39,Midtown South,164,9,0.0,0.0
+20,39,Midtown South,164,10,0.0,0.0
+20,39,Midtown South,164,11,0.0,0.0
+20,39,Midtown South,164,12,0.0,0.0
+20,39,Midtown South,164,13,0.0,0.0
+20,39,Midtown South,164,14,0.0,0.0
+20,39,Midtown South,164,15,0.0,0.0
+20,39,Midtown South,164,16,0.0,0.0
+20,39,Midtown South,164,17,0.0,0.0
+20,39,Midtown South,164,18,0.0,0.0
+20,39,Midtown South,164,19,0.0,0.0
+20,39,Midtown South,164,20,0.0,0.0
+20,39,Midtown South,164,21,0.0,0.0
+20,39,Midtown South,164,22,0.0,0.0
+20,39,Midtown South,164,23,0.0,0.0
+20,40,Morningside Heights,166,8,0.0,0.0
+20,40,Morningside Heights,166,9,0.0,0.0
+20,40,Morningside Heights,166,10,0.0,0.0
+20,40,Morningside Heights,166,11,0.0,0.0
+20,40,Morningside Heights,166,12,0.0,0.0
+20,40,Morningside Heights,166,13,0.0,0.0
+20,40,Morningside Heights,166,14,0.0,0.0
+20,40,Morningside Heights,166,15,0.0,0.0
+20,40,Morningside Heights,166,16,0.0,0.0
+20,40,Morningside Heights,166,17,0.0,0.0
+20,40,Morningside Heights,166,18,0.0,0.0
+20,40,Morningside Heights,166,19,0.0,0.0
+20,40,Morningside Heights,166,20,0.0,0.0
+20,40,Morningside Heights,166,21,0.0,0.0
+20,40,Morningside Heights,166,22,0.0,0.0
+20,40,Morningside Heights,166,23,0.0,0.0
+20,41,Murray Hill,170,8,0.0,0.0
+20,41,Murray Hill,170,9,0.0,0.0
+20,41,Murray Hill,170,10,0.0,0.0
+20,41,Murray Hill,170,11,0.0,0.0
+20,41,Murray Hill,170,12,0.0,0.0
+20,41,Murray Hill,170,13,0.0,0.0
+20,41,Murray Hill,170,14,0.0,0.0
+20,41,Murray Hill,170,15,0.0,0.0
+20,41,Murray Hill,170,16,0.0,0.0
+20,41,Murray Hill,170,17,0.0,0.0
+20,41,Murray Hill,170,18,0.0,0.0
+20,41,Murray Hill,170,19,0.0,0.0
+20,41,Murray Hill,170,20,0.0,0.0
+20,41,Murray Hill,170,21,0.0,0.0
+20,41,Murray Hill,170,22,0.0,0.0
+20,41,Murray Hill,170,23,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,8,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,9,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,10,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,11,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,12,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,13,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,14,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,15,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,16,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,17,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,18,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,19,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,20,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,21,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,22,0.0,0.0
+20,42,Penn Station/Madison Sq West,186,23,0.0,0.0
+20,43,Seaport,209,8,0.0,0.0
+20,43,Seaport,209,9,0.0,0.0
+20,43,Seaport,209,10,0.0,0.0
+20,43,Seaport,209,11,0.0,0.0
+20,43,Seaport,209,12,0.0,0.0
+20,43,Seaport,209,13,0.0,0.0
+20,43,Seaport,209,14,0.0,0.0
+20,43,Seaport,209,15,0.0,0.0
+20,43,Seaport,209,16,0.0,0.0
+20,43,Seaport,209,17,0.0,0.0
+20,43,Seaport,209,18,0.0,0.0
+20,43,Seaport,209,19,0.0,0.0
+20,43,Seaport,209,20,0.0,0.0
+20,43,Seaport,209,21,0.0,0.0
+20,43,Seaport,209,22,0.0,0.0
+20,43,Seaport,209,23,0.0,0.0
+20,44,SoHo,211,8,0.0,0.0
+20,44,SoHo,211,9,0.0,0.0
+20,44,SoHo,211,10,0.0,0.0
+20,44,SoHo,211,11,0.0,0.0
+20,44,SoHo,211,12,0.0,0.0
+20,44,SoHo,211,13,0.0,0.0
+20,44,SoHo,211,14,0.0,0.0
+20,44,SoHo,211,15,0.0,0.0
+20,44,SoHo,211,16,0.0,0.0
+20,44,SoHo,211,17,0.0,0.0
+20,44,SoHo,211,18,0.0,0.0
+20,44,SoHo,211,19,0.0,0.0
+20,44,SoHo,211,20,0.0,0.0
+20,44,SoHo,211,21,0.0,0.0
+20,44,SoHo,211,22,0.0,0.0
+20,44,SoHo,211,23,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,8,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,9,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,10,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,11,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,12,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,13,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,14,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,15,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,16,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,17,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,18,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,19,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,20,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,21,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,22,0.0,0.0
+20,45,Stuy Town/Peter Cooper Village,224,23,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,8,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,9,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,10,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,11,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,12,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,13,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,14,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,15,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,16,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,17,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,18,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,19,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,20,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,21,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,22,0.0,0.0
+20,46,Sutton Place/Turtle Bay North,229,23,0.0,0.0
+20,47,Times Sq/Theatre District,230,8,0.0,0.0
+20,47,Times Sq/Theatre District,230,9,0.0,0.0
+20,47,Times Sq/Theatre District,230,10,0.0,0.0
+20,47,Times Sq/Theatre District,230,11,0.0,0.0
+20,47,Times Sq/Theatre District,230,12,0.0,0.0
+20,47,Times Sq/Theatre District,230,13,0.0,0.0
+20,47,Times Sq/Theatre District,230,14,0.0,0.0
+20,47,Times Sq/Theatre District,230,15,0.0,0.0
+20,47,Times Sq/Theatre District,230,16,0.0,0.0
+20,47,Times Sq/Theatre District,230,17,0.0,0.0
+20,47,Times Sq/Theatre District,230,18,0.0,0.0
+20,47,Times Sq/Theatre District,230,19,0.0,0.0
+20,47,Times Sq/Theatre District,230,20,0.0,0.0
+20,47,Times Sq/Theatre District,230,21,0.0,0.0
+20,47,Times Sq/Theatre District,230,22,0.0,0.0
+20,47,Times Sq/Theatre District,230,23,0.0,0.0
+20,48,TriBeCa/Civic Center,231,8,0.0,0.0
+20,48,TriBeCa/Civic Center,231,9,0.0,0.0
+20,48,TriBeCa/Civic Center,231,10,0.0,0.0
+20,48,TriBeCa/Civic Center,231,11,0.0,0.0
+20,48,TriBeCa/Civic Center,231,12,0.0,0.0
+20,48,TriBeCa/Civic Center,231,13,0.0,0.0
+20,48,TriBeCa/Civic Center,231,14,0.0,0.0
+20,48,TriBeCa/Civic Center,231,15,0.0,0.0
+20,48,TriBeCa/Civic Center,231,16,0.0,0.0
+20,48,TriBeCa/Civic Center,231,17,0.0,0.0
+20,48,TriBeCa/Civic Center,231,18,0.0,0.0
+20,48,TriBeCa/Civic Center,231,19,0.0,0.0
+20,48,TriBeCa/Civic Center,231,20,0.0,0.0
+20,48,TriBeCa/Civic Center,231,21,0.0,0.0
+20,48,TriBeCa/Civic Center,231,22,0.0,0.0
+20,48,TriBeCa/Civic Center,231,23,0.0,0.0
+20,49,Two Bridges/Seward Park,232,8,0.0,0.0
+20,49,Two Bridges/Seward Park,232,9,0.0,0.0
+20,49,Two Bridges/Seward Park,232,10,0.0,0.0
+20,49,Two Bridges/Seward Park,232,11,0.0,0.0
+20,49,Two Bridges/Seward Park,232,12,0.0,0.0
+20,49,Two Bridges/Seward Park,232,13,0.0,0.0
+20,49,Two Bridges/Seward Park,232,14,0.0,0.0
+20,49,Two Bridges/Seward Park,232,15,0.0,0.0
+20,49,Two Bridges/Seward Park,232,16,0.0,0.0
+20,49,Two Bridges/Seward Park,232,17,0.0,0.0
+20,49,Two Bridges/Seward Park,232,18,0.0,0.0
+20,49,Two Bridges/Seward Park,232,19,0.0,0.0
+20,49,Two Bridges/Seward Park,232,20,0.0,0.0
+20,49,Two Bridges/Seward Park,232,21,0.0,0.0
+20,49,Two Bridges/Seward Park,232,22,0.0,0.0
+20,49,Two Bridges/Seward Park,232,23,0.0,0.0
+20,50,UN/Turtle Bay South,233,8,0.0,0.0
+20,50,UN/Turtle Bay South,233,9,0.0,0.0
+20,50,UN/Turtle Bay South,233,10,0.0,0.0
+20,50,UN/Turtle Bay South,233,11,0.0,0.0
+20,50,UN/Turtle Bay South,233,12,0.0,0.0
+20,50,UN/Turtle Bay South,233,13,0.0,0.0
+20,50,UN/Turtle Bay South,233,14,0.0,0.0
+20,50,UN/Turtle Bay South,233,15,0.0,0.0
+20,50,UN/Turtle Bay South,233,16,0.0,0.0
+20,50,UN/Turtle Bay South,233,17,0.0,0.0
+20,50,UN/Turtle Bay South,233,18,0.0,0.0
+20,50,UN/Turtle Bay South,233,19,0.0,0.0
+20,50,UN/Turtle Bay South,233,20,0.0,0.0
+20,50,UN/Turtle Bay South,233,21,0.0,0.0
+20,50,UN/Turtle Bay South,233,22,0.0,0.0
+20,50,UN/Turtle Bay South,233,23,0.0,0.0
+20,51,Union Sq,234,8,0.0,0.0
+20,51,Union Sq,234,9,0.0,0.0
+20,51,Union Sq,234,10,0.0,0.0
+20,51,Union Sq,234,11,0.0,0.0
+20,51,Union Sq,234,12,0.0,0.0
+20,51,Union Sq,234,13,0.0,0.0
+20,51,Union Sq,234,14,0.0,0.0
+20,51,Union Sq,234,15,0.0,0.0
+20,51,Union Sq,234,16,0.0,0.0
+20,51,Union Sq,234,17,0.0,0.0
+20,51,Union Sq,234,18,0.0,0.0
+20,51,Union Sq,234,19,0.0,0.0
+20,51,Union Sq,234,20,0.0,0.0
+20,51,Union Sq,234,21,0.0,0.0
+20,51,Union Sq,234,22,0.0,0.0
+20,51,Union Sq,234,23,0.0,0.0
+20,52,Upper East Side North,236,8,0.0,0.0
+20,52,Upper East Side North,236,9,0.0,0.0
+20,52,Upper East Side North,236,10,0.0,0.0
+20,52,Upper East Side North,236,11,0.0,0.0
+20,52,Upper East Side North,236,12,0.0,0.0
+20,52,Upper East Side North,236,13,0.0,0.0
+20,52,Upper East Side North,236,14,0.0,0.0
+20,52,Upper East Side North,236,15,0.0,0.0
+20,52,Upper East Side North,236,16,0.0,0.0
+20,52,Upper East Side North,236,17,0.0,0.0
+20,52,Upper East Side North,236,18,0.0,0.0
+20,52,Upper East Side North,236,19,0.0,0.0
+20,52,Upper East Side North,236,20,0.0,0.0
+20,52,Upper East Side North,236,21,0.0,0.0
+20,52,Upper East Side North,236,22,0.0,0.0
+20,52,Upper East Side North,236,23,0.0,0.0
+20,53,Upper East Side South,237,8,0.0,0.0
+20,53,Upper East Side South,237,9,0.0,0.0
+20,53,Upper East Side South,237,10,0.0,0.0
+20,53,Upper East Side South,237,11,0.0,0.0
+20,53,Upper East Side South,237,12,0.0,0.0
+20,53,Upper East Side South,237,13,0.0,0.0
+20,53,Upper East Side South,237,14,0.0,0.0
+20,53,Upper East Side South,237,15,0.0,0.0
+20,53,Upper East Side South,237,16,0.0,0.0
+20,53,Upper East Side South,237,17,0.0,0.0
+20,53,Upper East Side South,237,18,0.0,0.0
+20,53,Upper East Side South,237,19,0.0,0.0
+20,53,Upper East Side South,237,20,0.0,0.0
+20,53,Upper East Side South,237,21,0.0,0.0
+20,53,Upper East Side South,237,22,0.0,0.0
+20,53,Upper East Side South,237,23,0.0,0.0
+20,54,Upper West Side North,238,8,0.0,0.0
+20,54,Upper West Side North,238,9,0.0,0.0
+20,54,Upper West Side North,238,10,0.0,0.0
+20,54,Upper West Side North,238,11,0.0,0.0
+20,54,Upper West Side North,238,12,0.0,0.0
+20,54,Upper West Side North,238,13,0.0,0.0
+20,54,Upper West Side North,238,14,0.0,0.0
+20,54,Upper West Side North,238,15,0.0,0.0
+20,54,Upper West Side North,238,16,0.0,0.0
+20,54,Upper West Side North,238,17,0.0,0.0
+20,54,Upper West Side North,238,18,0.0,0.0
+20,54,Upper West Side North,238,19,0.0,0.0
+20,54,Upper West Side North,238,20,0.0,0.0
+20,54,Upper West Side North,238,21,0.0,0.0
+20,54,Upper West Side North,238,22,0.0,0.0
+20,54,Upper West Side North,238,23,0.0,0.0
+20,55,Upper West Side South,239,8,0.0,0.0
+20,55,Upper West Side South,239,9,0.0,0.0
+20,55,Upper West Side South,239,10,0.0,0.0
+20,55,Upper West Side South,239,11,0.0,0.0
+20,55,Upper West Side South,239,12,0.0,0.0
+20,55,Upper West Side South,239,13,0.0,0.0
+20,55,Upper West Side South,239,14,0.0,0.0
+20,55,Upper West Side South,239,15,0.0,0.0
+20,55,Upper West Side South,239,16,0.0,0.0
+20,55,Upper West Side South,239,17,0.0,0.0
+20,55,Upper West Side South,239,18,0.0,0.0
+20,55,Upper West Side South,239,19,0.0,0.0
+20,55,Upper West Side South,239,20,0.0,0.0
+20,55,Upper West Side South,239,21,0.0,0.0
+20,55,Upper West Side South,239,22,0.0,0.0
+20,55,Upper West Side South,239,23,0.0,0.0
+20,56,Washington Heights North,243,8,0.0,0.0
+20,56,Washington Heights North,243,9,0.06443611111111143,0.32218055555555714
+20,56,Washington Heights North,243,10,0.0,0.0
+20,56,Washington Heights North,243,11,0.0,0.0
+20,56,Washington Heights North,243,12,0.0,0.0
+20,56,Washington Heights North,243,13,0.0,0.0
+20,56,Washington Heights North,243,14,0.0,0.0
+20,56,Washington Heights North,243,15,0.0,0.0
+20,56,Washington Heights North,243,16,0.0,0.0
+20,56,Washington Heights North,243,17,0.0,0.0
+20,56,Washington Heights North,243,18,0.0,0.0
+20,56,Washington Heights North,243,19,0.0,0.0
+20,56,Washington Heights North,243,20,0.0,0.0
+20,56,Washington Heights North,243,21,0.0,0.0
+20,56,Washington Heights North,243,22,0.0,0.0
+20,56,Washington Heights North,243,23,0.0,0.0
+20,57,Washington Heights South,244,8,0.0,0.0
+20,57,Washington Heights South,244,9,0.0,0.0
+20,57,Washington Heights South,244,10,0.1718305555555546,0.8591527777777729
+20,57,Washington Heights South,244,11,0.08286111111111193,0.4143055555555596
+20,57,Washington Heights South,244,12,0.0,0.0
+20,57,Washington Heights South,244,13,0.0,0.0
+20,57,Washington Heights South,244,14,0.0480583333333339,0.24029166666666946
+20,57,Washington Heights South,244,15,0.0,0.0
+20,57,Washington Heights South,244,16,0.10801388888888848,0.5400694444444424
+20,57,Washington Heights South,244,17,0.04709999999999935,0.23549999999999674
+20,57,Washington Heights South,244,18,0.0,0.0
+20,57,Washington Heights South,244,19,0.0,0.0
+20,57,Washington Heights South,244,20,0.2590583333333335,1.2952916666666674
+20,57,Washington Heights South,244,21,0.09137777777777956,0.45688888888889784
+20,57,Washington Heights South,244,22,0.0,0.0
+20,57,Washington Heights South,244,23,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,8,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,9,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,10,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,11,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,12,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,13,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,14,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,15,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,16,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,17,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,18,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,19,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,20,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,21,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,22,0.0,0.0
+20,58,West Chelsea/Hudson Yards,246,23,0.0,0.0
+20,59,West Village,249,8,0.0,0.0
+20,59,West Village,249,9,0.0,0.0
+20,59,West Village,249,10,0.0,0.0
+20,59,West Village,249,11,0.0,0.0
+20,59,West Village,249,12,0.0,0.0
+20,59,West Village,249,13,0.0,0.0
+20,59,West Village,249,14,0.0,0.0
+20,59,West Village,249,15,0.0,0.0
+20,59,West Village,249,16,0.0,0.0
+20,59,West Village,249,17,0.0,0.0
+20,59,West Village,249,18,0.0,0.0
+20,59,West Village,249,19,0.0,0.0
+20,59,West Village,249,20,0.0,0.0
+20,59,West Village,249,21,0.0,0.0
+20,59,West Village,249,22,0.0,0.0
+20,59,West Village,249,23,0.0,0.0
+20,60,World Trade Center,261,8,0.0,0.0
+20,60,World Trade Center,261,9,0.0,0.0
+20,60,World Trade Center,261,10,0.0,0.0
+20,60,World Trade Center,261,11,0.0,0.0
+20,60,World Trade Center,261,12,0.0,0.0
+20,60,World Trade Center,261,13,0.0,0.0
+20,60,World Trade Center,261,14,0.0,0.0
+20,60,World Trade Center,261,15,0.0,0.0
+20,60,World Trade Center,261,16,0.0,0.0
+20,60,World Trade Center,261,17,0.0,0.0
+20,60,World Trade Center,261,18,0.0,0.0
+20,60,World Trade Center,261,19,0.0,0.0
+20,60,World Trade Center,261,20,0.0,0.0
+20,60,World Trade Center,261,21,0.0,0.0
+20,60,World Trade Center,261,22,0.0,0.0
+20,60,World Trade Center,261,23,0.0,0.0
+20,61,Yorkville East,262,8,0.0,0.0
+20,61,Yorkville East,262,9,0.0,0.0
+20,61,Yorkville East,262,10,0.0,0.0
+20,61,Yorkville East,262,11,0.0,0.0
+20,61,Yorkville East,262,12,0.0,0.0
+20,61,Yorkville East,262,13,0.0,0.0
+20,61,Yorkville East,262,14,0.0,0.0
+20,61,Yorkville East,262,15,0.0,0.0
+20,61,Yorkville East,262,16,0.0,0.0
+20,61,Yorkville East,262,17,0.0,0.0
+20,61,Yorkville East,262,18,0.0,0.0
+20,61,Yorkville East,262,19,0.0,0.0
+20,61,Yorkville East,262,20,0.0,0.0
+20,61,Yorkville East,262,21,0.0,0.0
+20,61,Yorkville East,262,22,0.0,0.0
+20,61,Yorkville East,262,23,0.0,0.0
+20,62,Yorkville West,263,8,0.0,0.0
+20,62,Yorkville West,263,9,0.0,0.0
+20,62,Yorkville West,263,10,0.0,0.0
+20,62,Yorkville West,263,11,0.0,0.0
+20,62,Yorkville West,263,12,0.0,0.0
+20,62,Yorkville West,263,13,0.0,0.0
+20,62,Yorkville West,263,14,0.0,0.0
+20,62,Yorkville West,263,15,0.0,0.0
+20,62,Yorkville West,263,16,0.0,0.0
+20,62,Yorkville West,263,17,0.0,0.0
+20,62,Yorkville West,263,18,0.0,0.0
+20,62,Yorkville West,263,19,0.0,0.0
+20,62,Yorkville West,263,20,0.0,0.0
+20,62,Yorkville West,263,21,0.0,0.0
+20,62,Yorkville West,263,22,0.0,0.0
+20,62,Yorkville West,263,23,0.0,0.0
+200,0,Alphabet City,4,8,0.0,0.0
+200,0,Alphabet City,4,9,0.0,0.0
+200,0,Alphabet City,4,10,0.0,0.0
+200,0,Alphabet City,4,11,0.079588888888888,0.039794444444444
+200,0,Alphabet City,4,12,0.0,0.0
+200,0,Alphabet City,4,13,0.0,0.0
+200,0,Alphabet City,4,14,0.0,0.0
+200,0,Alphabet City,4,15,0.03706388888888897,0.018531944444444486
+200,0,Alphabet City,4,16,0.0,0.0
+200,0,Alphabet City,4,17,0.0,0.0
+200,0,Alphabet City,4,18,0.0,0.0
+200,0,Alphabet City,4,19,0.0,0.0
+200,0,Alphabet City,4,20,0.0,0.0
+200,0,Alphabet City,4,21,0.0,0.0
+200,0,Alphabet City,4,22,0.0,0.0
+200,0,Alphabet City,4,23,0.0,0.0
+200,1,Battery Park,12,8,0.0,0.0
+200,1,Battery Park,12,9,0.018530555555555314,0.009265277777777657
+200,1,Battery Park,12,10,0.008333333333333333,0.004166666666666667
+200,1,Battery Park,12,11,0.0,0.0
+200,1,Battery Park,12,12,0.0,0.0
+200,1,Battery Park,12,13,0.0,0.0
+200,1,Battery Park,12,14,0.0,0.0
+200,1,Battery Park,12,15,0.0,0.0
+200,1,Battery Park,12,16,0.0,0.0
+200,1,Battery Park,12,17,0.0,0.0
+200,1,Battery Park,12,18,0.0,0.0
+200,1,Battery Park,12,19,0.0,0.0
+200,1,Battery Park,12,20,0.0,0.0
+200,1,Battery Park,12,21,0.0,0.0
+200,1,Battery Park,12,22,0.0,0.0
+200,1,Battery Park,12,23,0.0,0.0
+200,2,Battery Park City,13,8,0.0,0.0
+200,2,Battery Park City,13,9,0.021369444444444524,0.010684722222222262
+200,2,Battery Park City,13,10,0.016666666666666666,0.008333333333333333
+200,2,Battery Park City,13,11,0.0,0.0
+200,2,Battery Park City,13,12,0.0,0.0
+200,2,Battery Park City,13,13,0.0,0.0
+200,2,Battery Park City,13,14,0.0,0.0
+200,2,Battery Park City,13,15,0.0,0.0
+200,2,Battery Park City,13,16,0.0,0.0
+200,2,Battery Park City,13,17,0.0,0.0
+200,2,Battery Park City,13,18,0.0,0.0
+200,2,Battery Park City,13,19,0.0,0.0
+200,2,Battery Park City,13,20,0.0,0.0
+200,2,Battery Park City,13,21,0.0,0.0
+200,2,Battery Park City,13,22,0.0,0.0
+200,2,Battery Park City,13,23,0.0,0.0
+200,3,Bloomingdale,24,8,0.0,0.0
+200,3,Bloomingdale,24,9,0.0,0.0
+200,3,Bloomingdale,24,10,0.0,0.0
+200,3,Bloomingdale,24,11,0.0,0.0
+200,3,Bloomingdale,24,12,0.0,0.0
+200,3,Bloomingdale,24,13,0.0,0.0
+200,3,Bloomingdale,24,14,0.0,0.0
+200,3,Bloomingdale,24,15,0.0,0.0
+200,3,Bloomingdale,24,16,0.00248333333333398,0.00124166666666699
+200,3,Bloomingdale,24,17,0.0,0.0
+200,3,Bloomingdale,24,18,0.0,0.0
+200,3,Bloomingdale,24,19,0.0,0.0
+200,3,Bloomingdale,24,20,0.0,0.0
+200,3,Bloomingdale,24,21,0.042947222222222387,0.021473611111111193
+200,3,Bloomingdale,24,22,0.055852777777779715,0.027926388888889854
+200,3,Bloomingdale,24,23,1.054044444444444,0.527022222222222
+200,4,Central Harlem,41,8,0.0,0.0
+200,4,Central Harlem,41,9,0.0,0.0
+200,4,Central Harlem,41,10,0.0,0.0
+200,4,Central Harlem,41,11,0.0,0.0
+200,4,Central Harlem,41,12,0.0,0.0
+200,4,Central Harlem,41,13,0.014197222222222384,0.007098611111111192
+200,4,Central Harlem,41,14,0.0,0.0
+200,4,Central Harlem,41,15,0.0,0.0
+200,4,Central Harlem,41,16,0.03117777777777721,0.015588888888888605
+200,4,Central Harlem,41,17,0.0,0.0
+200,4,Central Harlem,41,18,0.0,0.0
+200,4,Central Harlem,41,19,0.0,0.0
+200,4,Central Harlem,41,20,0.0,0.0
+200,4,Central Harlem,41,21,0.10958055555555297,0.05479027777777649
+200,4,Central Harlem,41,22,0.6877388888888891,0.34386944444444456
+200,4,Central Harlem,41,23,1.161297222222222,0.580648611111111
+200,5,Central Harlem North,42,8,1.7666666666666666,0.8833333333333334
+200,5,Central Harlem North,42,9,0.0,0.0
+200,5,Central Harlem North,42,10,0.29708333333333536,0.14854166666666768
+200,5,Central Harlem North,42,11,0.2603305555555562,0.1301652777777781
+200,5,Central Harlem North,42,12,0.06597500000000056,0.03298750000000028
+200,5,Central Harlem North,42,13,0.0,0.0
+200,5,Central Harlem North,42,14,0.011483333333332364,0.005741666666666182
+200,5,Central Harlem North,42,15,0.00731944444444404,0.00365972222222202
+200,5,Central Harlem North,42,16,0.5488166666666661,0.27440833333333303
+200,5,Central Harlem North,42,17,0.7829555555555555,0.39147777777777776
+200,5,Central Harlem North,42,18,0.05267222222222295,0.026336111111111477
+200,5,Central Harlem North,42,19,0.14236388888889145,0.07118194444444573
+200,5,Central Harlem North,42,20,1.1801444444444456,0.5900722222222228
+200,5,Central Harlem North,42,21,3.675436111111113,1.8377180555555568
+200,5,Central Harlem North,42,22,3.591316666666664,1.795658333333332
+200,5,Central Harlem North,42,23,2.5329750000000018,1.2664875000000009
+200,6,Central Park,43,8,0.0,0.0
+200,6,Central Park,43,9,0.0,0.0
+200,6,Central Park,43,10,0.0,0.0
+200,6,Central Park,43,11,0.0,0.0
+200,6,Central Park,43,12,0.0,0.0
+200,6,Central Park,43,13,0.0,0.0
+200,6,Central Park,43,14,0.008433333333333496,0.004216666666666748
+200,6,Central Park,43,15,0.0,0.0
+200,6,Central Park,43,16,0.0,0.0
+200,6,Central Park,43,17,0.0,0.0
+200,6,Central Park,43,18,0.0,0.0
+200,6,Central Park,43,19,0.0,0.0
+200,6,Central Park,43,20,0.0,0.0
+200,6,Central Park,43,21,0.0,0.0
+200,6,Central Park,43,22,0.005969444444445899,0.0029847222222229497
+200,6,Central Park,43,23,0.0,0.0
+200,7,Chinatown,45,8,0.0,0.0
+200,7,Chinatown,45,9,0.0,0.0
+200,7,Chinatown,45,10,0.0,0.0
+200,7,Chinatown,45,11,0.0,0.0
+200,7,Chinatown,45,12,0.0,0.0
+200,7,Chinatown,45,13,0.0,0.0
+200,7,Chinatown,45,14,0.0,0.0
+200,7,Chinatown,45,15,0.0,0.0
+200,7,Chinatown,45,16,0.0,0.0
+200,7,Chinatown,45,17,0.0,0.0
+200,7,Chinatown,45,18,0.0,0.0
+200,7,Chinatown,45,19,0.0,0.0
+200,7,Chinatown,45,20,0.0,0.0
+200,7,Chinatown,45,21,0.0,0.0
+200,7,Chinatown,45,22,0.0,0.0
+200,7,Chinatown,45,23,0.0,0.0
+200,8,Clinton East,48,8,0.0,0.0
+200,8,Clinton East,48,9,0.0,0.0
+200,8,Clinton East,48,10,0.0,0.0
+200,8,Clinton East,48,11,0.0,0.0
+200,8,Clinton East,48,12,0.0,0.0
+200,8,Clinton East,48,13,0.0,0.0
+200,8,Clinton East,48,14,0.0,0.0
+200,8,Clinton East,48,15,0.0,0.0
+200,8,Clinton East,48,16,0.0,0.0
+200,8,Clinton East,48,17,0.0,0.0
+200,8,Clinton East,48,18,0.0,0.0
+200,8,Clinton East,48,19,0.0,0.0
+200,8,Clinton East,48,20,0.0,0.0
+200,8,Clinton East,48,21,0.0,0.0
+200,8,Clinton East,48,22,0.0,0.0
+200,8,Clinton East,48,23,0.0,0.0
+200,9,Clinton West,50,8,0.0,0.0
+200,9,Clinton West,50,9,0.0,0.0
+200,9,Clinton West,50,10,0.0,0.0
+200,9,Clinton West,50,11,0.0,0.0
+200,9,Clinton West,50,12,0.0,0.0
+200,9,Clinton West,50,13,0.0,0.0
+200,9,Clinton West,50,14,0.0,0.0
+200,9,Clinton West,50,15,0.0,0.0
+200,9,Clinton West,50,16,0.0,0.0
+200,9,Clinton West,50,17,0.0,0.0
+200,9,Clinton West,50,18,0.0,0.0
+200,9,Clinton West,50,19,0.0,0.0
+200,9,Clinton West,50,20,0.0,0.0
+200,9,Clinton West,50,21,0.0,0.0
+200,9,Clinton West,50,22,0.0,0.0
+200,9,Clinton West,50,23,0.0,0.0
+200,10,East Chelsea,68,8,0.0,0.0
+200,10,East Chelsea,68,9,0.0,0.0
+200,10,East Chelsea,68,10,0.0,0.0
+200,10,East Chelsea,68,11,0.0,0.0
+200,10,East Chelsea,68,12,0.0,0.0
+200,10,East Chelsea,68,13,0.0,0.0
+200,10,East Chelsea,68,14,0.0,0.0
+200,10,East Chelsea,68,15,0.0,0.0
+200,10,East Chelsea,68,16,0.0,0.0
+200,10,East Chelsea,68,17,0.0,0.0
+200,10,East Chelsea,68,18,0.0,0.0
+200,10,East Chelsea,68,19,0.0,0.0
+200,10,East Chelsea,68,20,0.0,0.0
+200,10,East Chelsea,68,21,0.0,0.0
+200,10,East Chelsea,68,22,0.0,0.0
+200,10,East Chelsea,68,23,0.0,0.0
+200,11,East Harlem North,74,8,0.2592777777777782,0.1296388888888891
+200,11,East Harlem North,74,9,0.0,0.0
+200,11,East Harlem North,74,10,0.0,0.0
+200,11,East Harlem North,74,11,0.0,0.0
+200,11,East Harlem North,74,12,0.17919444444444405,0.08959722222222202
+200,11,East Harlem North,74,13,0.15049444444444413,0.07524722222222206
+200,11,East Harlem North,74,14,0.039422222222221734,0.019711111111110867
+200,11,East Harlem North,74,15,0.029344444444444284,0.014672222222222142
+200,11,East Harlem North,74,16,0.2212444444444433,0.11062222222222165
+200,11,East Harlem North,74,17,0.0830583333333339,0.04152916666666695
+200,11,East Harlem North,74,18,0.0,0.0
+200,11,East Harlem North,74,19,0.10563333333332897,0.05281666666666449
+200,11,East Harlem North,74,20,0.349358333333334,0.174679166666667
+200,11,East Harlem North,74,21,1.9281472222222187,0.9640736111111093
+200,11,East Harlem North,74,22,3.677227777777778,1.838613888888889
+200,11,East Harlem North,74,23,1.674227777777778,0.8371138888888889
+200,12,East Harlem South,75,8,0.0,0.0
+200,12,East Harlem South,75,9,0.0,0.0
+200,12,East Harlem South,75,10,0.0,0.0
+200,12,East Harlem South,75,11,0.0,0.0
+200,12,East Harlem South,75,12,0.0,0.0
+200,12,East Harlem South,75,13,0.0,0.0
+200,12,East Harlem South,75,14,0.0,0.0
+200,12,East Harlem South,75,15,0.0,0.0
+200,12,East Harlem South,75,16,0.0,0.0
+200,12,East Harlem South,75,17,0.0,0.0
+200,12,East Harlem South,75,18,0.0,0.0
+200,12,East Harlem South,75,19,0.0,0.0
+200,12,East Harlem South,75,20,0.0,0.0
+200,12,East Harlem South,75,21,0.0012083333333349502,0.0006041666666674751
+200,12,East Harlem South,75,22,0.0,0.0
+200,12,East Harlem South,75,23,0.31093888888888616,0.15546944444444308
+200,13,East Village,79,8,0.0,0.0
+200,13,East Village,79,9,0.0,0.0
+200,13,East Village,79,10,0.0,0.0
+200,13,East Village,79,11,0.0,0.0
+200,13,East Village,79,12,0.0,0.0
+200,13,East Village,79,13,0.0,0.0
+200,13,East Village,79,14,0.0,0.0
+200,13,East Village,79,15,0.0,0.0
+200,13,East Village,79,16,0.0,0.0
+200,13,East Village,79,17,0.0,0.0
+200,13,East Village,79,18,0.0,0.0
+200,13,East Village,79,19,0.0,0.0
+200,13,East Village,79,20,0.0,0.0
+200,13,East Village,79,21,0.0,0.0
+200,13,East Village,79,22,0.0,0.0
+200,13,East Village,79,23,0.0,0.0
+200,14,Financial District North,87,8,0.0,0.0
+200,14,Financial District North,87,9,0.0,0.0
+200,14,Financial District North,87,10,0.03395555555555499,0.016977777777777495
+200,14,Financial District North,87,11,0.0,0.0
+200,14,Financial District North,87,12,0.0,0.0
+200,14,Financial District North,87,13,0.0,0.0
+200,14,Financial District North,87,14,0.0,0.0
+200,14,Financial District North,87,15,0.0,0.0
+200,14,Financial District North,87,16,0.0,0.0
+200,14,Financial District North,87,17,0.0,0.0
+200,14,Financial District North,87,18,0.0,0.0
+200,14,Financial District North,87,19,0.0,0.0
+200,14,Financial District North,87,20,0.0,0.0
+200,14,Financial District North,87,21,0.0,0.0
+200,14,Financial District North,87,22,0.0,0.0
+200,14,Financial District North,87,23,0.0,0.0
+200,15,Financial District South,88,8,0.0,0.0
+200,15,Financial District South,88,9,0.0,0.0
+200,15,Financial District South,88,10,0.012969444444445092,0.006484722222222545
+200,15,Financial District South,88,11,0.0,0.0
+200,15,Financial District South,88,12,0.0,0.0
+200,15,Financial District South,88,13,0.0,0.0
+200,15,Financial District South,88,14,0.0,0.0
+200,15,Financial District South,88,15,0.0,0.0
+200,15,Financial District South,88,16,0.0,0.0
+200,15,Financial District South,88,17,0.0,0.0
+200,15,Financial District South,88,18,0.0,0.0
+200,15,Financial District South,88,19,0.0,0.0
+200,15,Financial District South,88,20,0.0,0.0
+200,15,Financial District South,88,21,0.0,0.0
+200,15,Financial District South,88,22,0.0,0.0
+200,15,Financial District South,88,23,0.0,0.0
+200,16,Flatiron,90,8,0.0,0.0
+200,16,Flatiron,90,9,0.0,0.0
+200,16,Flatiron,90,10,0.0,0.0
+200,16,Flatiron,90,11,0.0,0.0
+200,16,Flatiron,90,12,0.0,0.0
+200,16,Flatiron,90,13,0.0,0.0
+200,16,Flatiron,90,14,0.0,0.0
+200,16,Flatiron,90,15,0.0,0.0
+200,16,Flatiron,90,16,0.0,0.0
+200,16,Flatiron,90,17,0.0,0.0
+200,16,Flatiron,90,18,0.0,0.0
+200,16,Flatiron,90,19,0.0,0.0
+200,16,Flatiron,90,20,0.0,0.0
+200,16,Flatiron,90,21,0.0,0.0
+200,16,Flatiron,90,22,0.0,0.0
+200,16,Flatiron,90,23,0.0,0.0
+200,17,Garment District,100,8,0.0,0.0
+200,17,Garment District,100,9,0.0,0.0
+200,17,Garment District,100,10,0.0,0.0
+200,17,Garment District,100,11,0.0,0.0
+200,17,Garment District,100,12,0.0,0.0
+200,17,Garment District,100,13,0.0,0.0
+200,17,Garment District,100,14,0.0,0.0
+200,17,Garment District,100,15,0.0,0.0
+200,17,Garment District,100,16,0.0,0.0
+200,17,Garment District,100,17,0.0,0.0
+200,17,Garment District,100,18,0.0,0.0
+200,17,Garment District,100,19,0.0,0.0
+200,17,Garment District,100,20,0.0,0.0
+200,17,Garment District,100,21,0.0,0.0
+200,17,Garment District,100,22,0.0,0.0
+200,17,Garment District,100,23,0.0,0.0
+200,18,Gramercy,107,8,0.0,0.0
+200,18,Gramercy,107,9,0.0,0.0
+200,18,Gramercy,107,10,0.0,0.0
+200,18,Gramercy,107,11,0.0,0.0
+200,18,Gramercy,107,12,0.0,0.0
+200,18,Gramercy,107,13,0.0,0.0
+200,18,Gramercy,107,14,0.0,0.0
+200,18,Gramercy,107,15,0.0,0.0
+200,18,Gramercy,107,16,0.0,0.0
+200,18,Gramercy,107,17,0.0,0.0
+200,18,Gramercy,107,18,0.0,0.0
+200,18,Gramercy,107,19,0.0,0.0
+200,18,Gramercy,107,20,0.0,0.0
+200,18,Gramercy,107,21,0.0,0.0
+200,18,Gramercy,107,22,0.0,0.0
+200,18,Gramercy,107,23,0.0,0.0
+200,19,Greenwich Village North,113,8,0.0,0.0
+200,19,Greenwich Village North,113,9,0.0,0.0
+200,19,Greenwich Village North,113,10,0.0,0.0
+200,19,Greenwich Village North,113,11,0.0,0.0
+200,19,Greenwich Village North,113,12,0.0,0.0
+200,19,Greenwich Village North,113,13,0.0,0.0
+200,19,Greenwich Village North,113,14,0.0,0.0
+200,19,Greenwich Village North,113,15,0.0,0.0
+200,19,Greenwich Village North,113,16,0.0,0.0
+200,19,Greenwich Village North,113,17,0.0,0.0
+200,19,Greenwich Village North,113,18,0.0,0.0
+200,19,Greenwich Village North,113,19,0.0,0.0
+200,19,Greenwich Village North,113,20,0.0,0.0
+200,19,Greenwich Village North,113,21,0.0,0.0
+200,19,Greenwich Village North,113,22,0.0,0.0
+200,19,Greenwich Village North,113,23,0.0,0.0
+200,20,Greenwich Village South,114,8,0.0,0.0
+200,20,Greenwich Village South,114,9,0.0,0.0
+200,20,Greenwich Village South,114,10,0.0,0.0
+200,20,Greenwich Village South,114,11,0.0,0.0
+200,20,Greenwich Village South,114,12,0.0,0.0
+200,20,Greenwich Village South,114,13,0.0,0.0
+200,20,Greenwich Village South,114,14,0.0,0.0
+200,20,Greenwich Village South,114,15,0.0,0.0
+200,20,Greenwich Village South,114,16,0.0,0.0
+200,20,Greenwich Village South,114,17,0.0,0.0
+200,20,Greenwich Village South,114,18,0.0,0.0
+200,20,Greenwich Village South,114,19,0.0,0.0
+200,20,Greenwich Village South,114,20,0.0,0.0
+200,20,Greenwich Village South,114,21,0.0,0.0
+200,20,Greenwich Village South,114,22,0.0,0.0
+200,20,Greenwich Village South,114,23,0.0,0.0
+200,21,Hamilton Heights,116,8,5.547263888888889,2.7736319444444444
+200,21,Hamilton Heights,116,9,0.08333333333333333,0.041666666666666664
+200,21,Hamilton Heights,116,10,0.0225666666666661,0.01128333333333305
+200,21,Hamilton Heights,116,11,0.2483027777777776,0.1241513888888888
+200,21,Hamilton Heights,116,12,0.0,0.0
+200,21,Hamilton Heights,116,13,0.06813888888888969,0.034069444444444846
+200,21,Hamilton Heights,116,14,0.0,0.0
+200,21,Hamilton Heights,116,15,0.0,0.0
+200,21,Hamilton Heights,116,16,0.1932888888888879,0.09664444444444395
+200,21,Hamilton Heights,116,17,0.45143333333333435,0.22571666666666718
+200,21,Hamilton Heights,116,18,0.0,0.0
+200,21,Hamilton Heights,116,19,0.017263888888891313,0.008631944444445656
+200,21,Hamilton Heights,116,20,0.15694722222222077,0.07847361111111038
+200,21,Hamilton Heights,116,21,0.5987111111111113,0.29935555555555565
+200,21,Hamilton Heights,116,22,0.18866666666666587,0.09433333333333294
+200,21,Hamilton Heights,116,23,0.5338527777777764,0.2669263888888882
+200,22,Highbridge Park,120,8,1.0,0.5
+200,22,Highbridge Park,120,9,1.0,0.5
+200,22,Highbridge Park,120,10,1.0,0.5
+200,22,Highbridge Park,120,11,1.0,0.5
+200,22,Highbridge Park,120,12,1.0,0.5
+200,22,Highbridge Park,120,13,1.0,0.5
+200,22,Highbridge Park,120,14,1.0,0.5
+200,22,Highbridge Park,120,15,1.2819055555555559,0.6409527777777779
+200,22,Highbridge Park,120,16,2.0,1.0
+200,22,Highbridge Park,120,17,2.0,1.0
+200,22,Highbridge Park,120,18,2.0,1.0
+200,22,Highbridge Park,120,19,2.0,1.0
+200,22,Highbridge Park,120,20,2.0,1.0
+200,22,Highbridge Park,120,21,2.0,1.0
+200,22,Highbridge Park,120,22,2.0,1.0
+200,22,Highbridge Park,120,23,2.0,1.0
+200,23,Hudson Sq,125,8,0.0,0.0
+200,23,Hudson Sq,125,9,0.0,0.0
+200,23,Hudson Sq,125,10,0.0,0.0
+200,23,Hudson Sq,125,11,0.0,0.0
+200,23,Hudson Sq,125,12,0.0,0.0
+200,23,Hudson Sq,125,13,0.0,0.0
+200,23,Hudson Sq,125,14,0.0,0.0
+200,23,Hudson Sq,125,15,0.0,0.0
+200,23,Hudson Sq,125,16,0.0,0.0
+200,23,Hudson Sq,125,17,0.0,0.0
+200,23,Hudson Sq,125,18,0.0,0.0
+200,23,Hudson Sq,125,19,0.0,0.0
+200,23,Hudson Sq,125,20,0.0,0.0
+200,23,Hudson Sq,125,21,0.0,0.0
+200,23,Hudson Sq,125,22,0.0,0.0
+200,23,Hudson Sq,125,23,0.0,0.0
+200,24,Inwood,127,8,6.0,3.0
+200,24,Inwood,127,9,5.9015916666666675,2.9507958333333337
+200,24,Inwood,127,10,6.0,3.0
+200,24,Inwood,127,11,6.0,3.0
+200,24,Inwood,127,12,6.0,3.0
+200,24,Inwood,127,13,6.0,3.0
+200,24,Inwood,127,14,5.508333333333333,2.7541666666666664
+200,24,Inwood,127,15,4.419791666666667,2.2098958333333334
+200,24,Inwood,127,16,4.0,2.0
+200,24,Inwood,127,17,4.132813888888888,2.066406944444444
+200,24,Inwood,127,18,5.0,2.5
+200,24,Inwood,127,19,5.846283333333332,2.923141666666666
+200,24,Inwood,127,20,6.0,3.0
+200,24,Inwood,127,21,5.917199999999999,2.9585999999999997
+200,24,Inwood,127,22,7.468102777777777,3.7340513888888887
+200,24,Inwood,127,23,8.88429166666667,4.442145833333335
+200,25,Inwood Hill Park,128,8,4.0,2.0
+200,25,Inwood Hill Park,128,9,4.0,2.0
+200,25,Inwood Hill Park,128,10,4.0,2.0
+200,25,Inwood Hill Park,128,11,4.0,2.0
+200,25,Inwood Hill Park,128,12,4.0,2.0
+200,25,Inwood Hill Park,128,13,4.0,2.0
+200,25,Inwood Hill Park,128,14,4.0,2.0
+200,25,Inwood Hill Park,128,15,4.0,2.0
+200,25,Inwood Hill Park,128,16,4.0,2.0
+200,25,Inwood Hill Park,128,17,4.0,2.0
+200,25,Inwood Hill Park,128,18,4.0,2.0
+200,25,Inwood Hill Park,128,19,4.0,2.0
+200,25,Inwood Hill Park,128,20,4.0,2.0
+200,25,Inwood Hill Park,128,21,4.0,2.0
+200,25,Inwood Hill Park,128,22,4.0,2.0
+200,25,Inwood Hill Park,128,23,4.0,2.0
+200,26,Kips Bay,137,8,0.0,0.0
+200,26,Kips Bay,137,9,0.0,0.0
+200,26,Kips Bay,137,10,0.0,0.0
+200,26,Kips Bay,137,11,0.0,0.0
+200,26,Kips Bay,137,12,0.0,0.0
+200,26,Kips Bay,137,13,0.0,0.0
+200,26,Kips Bay,137,14,0.0,0.0
+200,26,Kips Bay,137,15,0.0,0.0
+200,26,Kips Bay,137,16,0.0,0.0
+200,26,Kips Bay,137,17,0.0,0.0
+200,26,Kips Bay,137,18,0.0,0.0
+200,26,Kips Bay,137,19,0.0,0.0
+200,26,Kips Bay,137,20,0.0,0.0
+200,26,Kips Bay,137,21,0.0,0.0
+200,26,Kips Bay,137,22,0.0,0.0
+200,26,Kips Bay,137,23,0.0,0.0
+200,27,Lenox Hill East,140,8,0.0,0.0
+200,27,Lenox Hill East,140,9,0.0,0.0
+200,27,Lenox Hill East,140,10,0.0,0.0
+200,27,Lenox Hill East,140,11,0.0,0.0
+200,27,Lenox Hill East,140,12,0.0,0.0
+200,27,Lenox Hill East,140,13,0.0,0.0
+200,27,Lenox Hill East,140,14,0.0,0.0
+200,27,Lenox Hill East,140,15,0.0,0.0
+200,27,Lenox Hill East,140,16,0.0,0.0
+200,27,Lenox Hill East,140,17,0.0,0.0
+200,27,Lenox Hill East,140,18,0.0,0.0
+200,27,Lenox Hill East,140,19,0.0,0.0
+200,27,Lenox Hill East,140,20,0.0,0.0
+200,27,Lenox Hill East,140,21,0.0,0.0
+200,27,Lenox Hill East,140,22,0.0,0.0
+200,27,Lenox Hill East,140,23,0.0,0.0
+200,28,Lenox Hill West,141,8,0.0,0.0
+200,28,Lenox Hill West,141,9,0.0,0.0
+200,28,Lenox Hill West,141,10,0.0,0.0
+200,28,Lenox Hill West,141,11,0.0,0.0
+200,28,Lenox Hill West,141,12,0.0,0.0
+200,28,Lenox Hill West,141,13,0.0,0.0
+200,28,Lenox Hill West,141,14,0.0,0.0
+200,28,Lenox Hill West,141,15,0.0,0.0
+200,28,Lenox Hill West,141,16,0.0,0.0
+200,28,Lenox Hill West,141,17,0.0,0.0
+200,28,Lenox Hill West,141,18,0.0,0.0
+200,28,Lenox Hill West,141,19,0.0,0.0
+200,28,Lenox Hill West,141,20,0.0,0.0
+200,28,Lenox Hill West,141,21,0.0,0.0
+200,28,Lenox Hill West,141,22,0.0,0.0
+200,28,Lenox Hill West,141,23,0.0,0.0
+200,29,Lincoln Square East,142,8,0.0,0.0
+200,29,Lincoln Square East,142,9,0.0,0.0
+200,29,Lincoln Square East,142,10,0.0,0.0
+200,29,Lincoln Square East,142,11,0.0,0.0
+200,29,Lincoln Square East,142,12,0.0,0.0
+200,29,Lincoln Square East,142,13,0.0,0.0
+200,29,Lincoln Square East,142,14,0.0,0.0
+200,29,Lincoln Square East,142,15,0.0,0.0
+200,29,Lincoln Square East,142,16,0.0,0.0
+200,29,Lincoln Square East,142,17,0.0,0.0
+200,29,Lincoln Square East,142,18,0.0,0.0
+200,29,Lincoln Square East,142,19,0.0,0.0
+200,29,Lincoln Square East,142,20,0.0,0.0
+200,29,Lincoln Square East,142,21,0.0,0.0
+200,29,Lincoln Square East,142,22,0.0,0.0
+200,29,Lincoln Square East,142,23,0.0,0.0
+200,30,Lincoln Square West,143,8,0.0,0.0
+200,30,Lincoln Square West,143,9,0.0,0.0
+200,30,Lincoln Square West,143,10,0.0,0.0
+200,30,Lincoln Square West,143,11,0.0,0.0
+200,30,Lincoln Square West,143,12,0.0,0.0
+200,30,Lincoln Square West,143,13,0.0,0.0
+200,30,Lincoln Square West,143,14,0.0,0.0
+200,30,Lincoln Square West,143,15,0.0,0.0
+200,30,Lincoln Square West,143,16,0.0,0.0
+200,30,Lincoln Square West,143,17,0.0,0.0
+200,30,Lincoln Square West,143,18,0.0,0.0
+200,30,Lincoln Square West,143,19,0.0,0.0
+200,30,Lincoln Square West,143,20,0.0,0.0
+200,30,Lincoln Square West,143,21,0.0,0.0
+200,30,Lincoln Square West,143,22,0.0,0.0
+200,30,Lincoln Square West,143,23,0.0,0.0
+200,31,Little Italy/NoLiTa,144,8,0.0,0.0
+200,31,Little Italy/NoLiTa,144,9,0.0,0.0
+200,31,Little Italy/NoLiTa,144,10,0.0,0.0
+200,31,Little Italy/NoLiTa,144,11,0.0,0.0
+200,31,Little Italy/NoLiTa,144,12,0.0,0.0
+200,31,Little Italy/NoLiTa,144,13,0.0,0.0
+200,31,Little Italy/NoLiTa,144,14,0.0,0.0
+200,31,Little Italy/NoLiTa,144,15,0.0,0.0
+200,31,Little Italy/NoLiTa,144,16,0.0,0.0
+200,31,Little Italy/NoLiTa,144,17,0.0,0.0
+200,31,Little Italy/NoLiTa,144,18,0.0,0.0
+200,31,Little Italy/NoLiTa,144,19,0.0,0.0
+200,31,Little Italy/NoLiTa,144,20,0.0,0.0
+200,31,Little Italy/NoLiTa,144,21,0.0,0.0
+200,31,Little Italy/NoLiTa,144,22,0.0,0.0
+200,31,Little Italy/NoLiTa,144,23,0.0,0.0
+200,32,Lower East Side,148,8,0.0,0.0
+200,32,Lower East Side,148,9,0.0,0.0
+200,32,Lower East Side,148,10,0.0,0.0
+200,32,Lower East Side,148,11,0.0,0.0
+200,32,Lower East Side,148,12,0.0,0.0
+200,32,Lower East Side,148,13,0.0,0.0
+200,32,Lower East Side,148,14,0.0,0.0
+200,32,Lower East Side,148,15,0.0,0.0
+200,32,Lower East Side,148,16,0.0,0.0
+200,32,Lower East Side,148,17,0.0,0.0
+200,32,Lower East Side,148,18,0.0,0.0
+200,32,Lower East Side,148,19,0.0,0.0
+200,32,Lower East Side,148,20,0.0,0.0
+200,32,Lower East Side,148,21,0.0,0.0
+200,32,Lower East Side,148,22,0.0,0.0
+200,32,Lower East Side,148,23,0.0,0.0
+200,33,Manhattan Valley,151,8,0.0,0.0
+200,33,Manhattan Valley,151,9,0.0,0.0
+200,33,Manhattan Valley,151,10,0.0,0.0
+200,33,Manhattan Valley,151,11,0.0,0.0
+200,33,Manhattan Valley,151,12,0.0,0.0
+200,33,Manhattan Valley,151,13,0.0,0.0
+200,33,Manhattan Valley,151,14,0.0,0.0
+200,33,Manhattan Valley,151,15,0.0,0.0
+200,33,Manhattan Valley,151,16,0.0,0.0
+200,33,Manhattan Valley,151,17,0.0,0.0
+200,33,Manhattan Valley,151,18,0.0,0.0
+200,33,Manhattan Valley,151,19,0.0,0.0
+200,33,Manhattan Valley,151,20,0.024325000000001942,0.012162500000000971
+200,33,Manhattan Valley,151,21,0.058333333333333334,0.02916666666666667
+200,33,Manhattan Valley,151,22,0.0,0.0
+200,33,Manhattan Valley,151,23,0.5485694444444461,0.27428472222222305
+200,34,Manhattanville,152,8,0.07279722222222214,0.03639861111111107
+200,34,Manhattanville,152,9,0.0,0.0
+200,34,Manhattanville,152,10,0.0,0.0
+200,34,Manhattanville,152,11,0.0,0.0
+200,34,Manhattanville,152,12,0.0,0.0
+200,34,Manhattanville,152,13,0.0,0.0
+200,34,Manhattanville,152,14,0.0,0.0
+200,34,Manhattanville,152,15,0.0,0.0
+200,34,Manhattanville,152,16,0.0,0.0
+200,34,Manhattanville,152,17,0.0,0.0
+200,34,Manhattanville,152,18,0.0,0.0
+200,34,Manhattanville,152,19,0.0,0.0
+200,34,Manhattanville,152,20,0.0,0.0
+200,34,Manhattanville,152,21,0.012024999999998221,0.006012499999999111
+200,34,Manhattanville,152,22,0.2802777777777778,0.1401388888888889
+200,34,Manhattanville,152,23,0.5296972222222232,0.2648486111111116
+200,35,Meatpacking/West Village West,158,8,0.0,0.0
+200,35,Meatpacking/West Village West,158,9,0.0,0.0
+200,35,Meatpacking/West Village West,158,10,0.0,0.0
+200,35,Meatpacking/West Village West,158,11,0.0,0.0
+200,35,Meatpacking/West Village West,158,12,0.0,0.0
+200,35,Meatpacking/West Village West,158,13,0.0,0.0
+200,35,Meatpacking/West Village West,158,14,0.0,0.0
+200,35,Meatpacking/West Village West,158,15,0.0,0.0
+200,35,Meatpacking/West Village West,158,16,0.0,0.0
+200,35,Meatpacking/West Village West,158,17,0.0,0.0
+200,35,Meatpacking/West Village West,158,18,0.0,0.0
+200,35,Meatpacking/West Village West,158,19,0.0,0.0
+200,35,Meatpacking/West Village West,158,20,0.0,0.0
+200,35,Meatpacking/West Village West,158,21,0.0,0.0
+200,35,Meatpacking/West Village West,158,22,0.0,0.0
+200,35,Meatpacking/West Village West,158,23,0.0,0.0
+200,36,Midtown Center,161,8,0.0,0.0
+200,36,Midtown Center,161,9,0.0,0.0
+200,36,Midtown Center,161,10,0.0,0.0
+200,36,Midtown Center,161,11,0.0,0.0
+200,36,Midtown Center,161,12,0.0,0.0
+200,36,Midtown Center,161,13,0.0,0.0
+200,36,Midtown Center,161,14,0.0,0.0
+200,36,Midtown Center,161,15,0.0,0.0
+200,36,Midtown Center,161,16,0.0,0.0
+200,36,Midtown Center,161,17,0.0,0.0
+200,36,Midtown Center,161,18,0.0,0.0
+200,36,Midtown Center,161,19,0.0,0.0
+200,36,Midtown Center,161,20,0.0,0.0
+200,36,Midtown Center,161,21,0.0,0.0
+200,36,Midtown Center,161,22,0.0,0.0
+200,36,Midtown Center,161,23,0.0,0.0
+200,37,Midtown East,162,8,0.0,0.0
+200,37,Midtown East,162,9,0.0,0.0
+200,37,Midtown East,162,10,0.0,0.0
+200,37,Midtown East,162,11,0.0,0.0
+200,37,Midtown East,162,12,0.0,0.0
+200,37,Midtown East,162,13,0.0,0.0
+200,37,Midtown East,162,14,0.0,0.0
+200,37,Midtown East,162,15,0.0,0.0
+200,37,Midtown East,162,16,0.0,0.0
+200,37,Midtown East,162,17,0.0,0.0
+200,37,Midtown East,162,18,0.0,0.0
+200,37,Midtown East,162,19,0.0,0.0
+200,37,Midtown East,162,20,0.0,0.0
+200,37,Midtown East,162,21,0.0,0.0
+200,37,Midtown East,162,22,0.0,0.0
+200,37,Midtown East,162,23,0.0,0.0
+200,38,Midtown North,163,8,0.0,0.0
+200,38,Midtown North,163,9,0.0,0.0
+200,38,Midtown North,163,10,0.0,0.0
+200,38,Midtown North,163,11,0.0,0.0
+200,38,Midtown North,163,12,0.0,0.0
+200,38,Midtown North,163,13,0.0,0.0
+200,38,Midtown North,163,14,0.0,0.0
+200,38,Midtown North,163,15,0.0,0.0
+200,38,Midtown North,163,16,0.0,0.0
+200,38,Midtown North,163,17,0.0,0.0
+200,38,Midtown North,163,18,0.0,0.0
+200,38,Midtown North,163,19,0.0,0.0
+200,38,Midtown North,163,20,0.0,0.0
+200,38,Midtown North,163,21,0.0,0.0
+200,38,Midtown North,163,22,0.0,0.0
+200,38,Midtown North,163,23,0.0,0.0
+200,39,Midtown South,164,8,0.0,0.0
+200,39,Midtown South,164,9,0.0,0.0
+200,39,Midtown South,164,10,0.0,0.0
+200,39,Midtown South,164,11,0.0,0.0
+200,39,Midtown South,164,12,0.0,0.0
+200,39,Midtown South,164,13,0.0,0.0
+200,39,Midtown South,164,14,0.0,0.0
+200,39,Midtown South,164,15,0.0,0.0
+200,39,Midtown South,164,16,0.0,0.0
+200,39,Midtown South,164,17,0.0,0.0
+200,39,Midtown South,164,18,0.0,0.0
+200,39,Midtown South,164,19,0.0,0.0
+200,39,Midtown South,164,20,0.0,0.0
+200,39,Midtown South,164,21,0.0,0.0
+200,39,Midtown South,164,22,0.0,0.0
+200,39,Midtown South,164,23,0.0,0.0
+200,40,Morningside Heights,166,8,0.027586111111111474,0.013793055555555737
+200,40,Morningside Heights,166,9,0.0,0.0
+200,40,Morningside Heights,166,10,0.0,0.0
+200,40,Morningside Heights,166,11,0.0,0.0
+200,40,Morningside Heights,166,12,0.0,0.0
+200,40,Morningside Heights,166,13,0.0,0.0
+200,40,Morningside Heights,166,14,0.0,0.0
+200,40,Morningside Heights,166,15,0.0,0.0
+200,40,Morningside Heights,166,16,0.0,0.0
+200,40,Morningside Heights,166,17,0.0,0.0
+200,40,Morningside Heights,166,18,0.0,0.0
+200,40,Morningside Heights,166,19,0.0,0.0
+200,40,Morningside Heights,166,20,0.0,0.0
+200,40,Morningside Heights,166,21,0.043863888888889854,0.021931944444444927
+200,40,Morningside Heights,166,22,0.3809416666666665,0.19047083333333326
+200,40,Morningside Heights,166,23,2.698405555555554,1.349202777777777
+200,41,Murray Hill,170,8,0.0,0.0
+200,41,Murray Hill,170,9,0.0,0.0
+200,41,Murray Hill,170,10,0.0,0.0
+200,41,Murray Hill,170,11,0.0,0.0
+200,41,Murray Hill,170,12,0.0,0.0
+200,41,Murray Hill,170,13,0.0,0.0
+200,41,Murray Hill,170,14,0.0,0.0
+200,41,Murray Hill,170,15,0.0,0.0
+200,41,Murray Hill,170,16,0.0,0.0
+200,41,Murray Hill,170,17,0.0,0.0
+200,41,Murray Hill,170,18,0.0,0.0
+200,41,Murray Hill,170,19,0.0,0.0
+200,41,Murray Hill,170,20,0.0,0.0
+200,41,Murray Hill,170,21,0.0,0.0
+200,41,Murray Hill,170,22,0.0,0.0
+200,41,Murray Hill,170,23,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,8,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,9,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,10,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,11,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,12,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,13,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,14,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,15,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,16,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,17,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,18,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,19,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,20,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,21,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,22,0.0,0.0
+200,42,Penn Station/Madison Sq West,186,23,0.0,0.0
+200,43,Seaport,209,8,0.0,0.0
+200,43,Seaport,209,9,0.0,0.0
+200,43,Seaport,209,10,0.0,0.0
+200,43,Seaport,209,11,0.0,0.0
+200,43,Seaport,209,12,0.0,0.0
+200,43,Seaport,209,13,0.0,0.0
+200,43,Seaport,209,14,0.0,0.0
+200,43,Seaport,209,15,0.0,0.0
+200,43,Seaport,209,16,0.0,0.0
+200,43,Seaport,209,17,0.0,0.0
+200,43,Seaport,209,18,0.0,0.0
+200,43,Seaport,209,19,0.0,0.0
+200,43,Seaport,209,20,0.0,0.0
+200,43,Seaport,209,21,0.0,0.0
+200,43,Seaport,209,22,0.0,0.0
+200,43,Seaport,209,23,0.0,0.0
+200,44,SoHo,211,8,0.0,0.0
+200,44,SoHo,211,9,0.0,0.0
+200,44,SoHo,211,10,0.0,0.0
+200,44,SoHo,211,11,0.0,0.0
+200,44,SoHo,211,12,0.0,0.0
+200,44,SoHo,211,13,0.0,0.0
+200,44,SoHo,211,14,0.0,0.0
+200,44,SoHo,211,15,0.0,0.0
+200,44,SoHo,211,16,0.0,0.0
+200,44,SoHo,211,17,0.0,0.0
+200,44,SoHo,211,18,0.0,0.0
+200,44,SoHo,211,19,0.0,0.0
+200,44,SoHo,211,20,0.0,0.0
+200,44,SoHo,211,21,0.0,0.0
+200,44,SoHo,211,22,0.0,0.0
+200,44,SoHo,211,23,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,8,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,9,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,10,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,11,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,12,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,13,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,14,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,15,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,16,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,17,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,18,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,19,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,20,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,21,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,22,0.0,0.0
+200,45,Stuy Town/Peter Cooper Village,224,23,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,8,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,9,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,10,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,11,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,12,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,13,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,14,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,15,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,16,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,17,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,18,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,19,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,20,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,21,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,22,0.0,0.0
+200,46,Sutton Place/Turtle Bay North,229,23,0.0,0.0
+200,47,Times Sq/Theatre District,230,8,0.0,0.0
+200,47,Times Sq/Theatre District,230,9,0.0,0.0
+200,47,Times Sq/Theatre District,230,10,0.0,0.0
+200,47,Times Sq/Theatre District,230,11,0.0,0.0
+200,47,Times Sq/Theatre District,230,12,0.0,0.0
+200,47,Times Sq/Theatre District,230,13,0.0,0.0
+200,47,Times Sq/Theatre District,230,14,0.0,0.0
+200,47,Times Sq/Theatre District,230,15,0.0,0.0
+200,47,Times Sq/Theatre District,230,16,0.0,0.0
+200,47,Times Sq/Theatre District,230,17,0.0,0.0
+200,47,Times Sq/Theatre District,230,18,0.0,0.0
+200,47,Times Sq/Theatre District,230,19,0.0,0.0
+200,47,Times Sq/Theatre District,230,20,0.0,0.0
+200,47,Times Sq/Theatre District,230,21,0.0,0.0
+200,47,Times Sq/Theatre District,230,22,0.0,0.0
+200,47,Times Sq/Theatre District,230,23,0.0,0.0
+200,48,TriBeCa/Civic Center,231,8,0.0,0.0
+200,48,TriBeCa/Civic Center,231,9,0.0,0.0
+200,48,TriBeCa/Civic Center,231,10,0.007147222222223111,0.0035736111111115557
+200,48,TriBeCa/Civic Center,231,11,0.0,0.0
+200,48,TriBeCa/Civic Center,231,12,0.0,0.0
+200,48,TriBeCa/Civic Center,231,13,0.0,0.0
+200,48,TriBeCa/Civic Center,231,14,0.0,0.0
+200,48,TriBeCa/Civic Center,231,15,0.0,0.0
+200,48,TriBeCa/Civic Center,231,16,0.0,0.0
+200,48,TriBeCa/Civic Center,231,17,0.0,0.0
+200,48,TriBeCa/Civic Center,231,18,0.0,0.0
+200,48,TriBeCa/Civic Center,231,19,0.0,0.0
+200,48,TriBeCa/Civic Center,231,20,0.0,0.0
+200,48,TriBeCa/Civic Center,231,21,0.0,0.0
+200,48,TriBeCa/Civic Center,231,22,0.0,0.0
+200,48,TriBeCa/Civic Center,231,23,0.0,0.0
+200,49,Two Bridges/Seward Park,232,8,0.0,0.0
+200,49,Two Bridges/Seward Park,232,9,0.0,0.0
+200,49,Two Bridges/Seward Park,232,10,0.026558333333333496,0.013279166666666748
+200,49,Two Bridges/Seward Park,232,11,0.09758333333333415,0.04879166666666707
+200,49,Two Bridges/Seward Park,232,12,0.0,0.0
+200,49,Two Bridges/Seward Park,232,13,0.0,0.0
+200,49,Two Bridges/Seward Park,232,14,0.0,0.0
+200,49,Two Bridges/Seward Park,232,15,0.0,0.0
+200,49,Two Bridges/Seward Park,232,16,0.0,0.0
+200,49,Two Bridges/Seward Park,232,17,0.0,0.0
+200,49,Two Bridges/Seward Park,232,18,0.0,0.0
+200,49,Two Bridges/Seward Park,232,19,0.0,0.0
+200,49,Two Bridges/Seward Park,232,20,0.013016666666666829,0.0065083333333334145
+200,49,Two Bridges/Seward Park,232,21,0.0,0.0
+200,49,Two Bridges/Seward Park,232,22,0.0,0.0
+200,49,Two Bridges/Seward Park,232,23,0.0,0.0
+200,50,UN/Turtle Bay South,233,8,0.0,0.0
+200,50,UN/Turtle Bay South,233,9,0.0,0.0
+200,50,UN/Turtle Bay South,233,10,0.0,0.0
+200,50,UN/Turtle Bay South,233,11,0.0,0.0
+200,50,UN/Turtle Bay South,233,12,0.0,0.0
+200,50,UN/Turtle Bay South,233,13,0.0,0.0
+200,50,UN/Turtle Bay South,233,14,0.0,0.0
+200,50,UN/Turtle Bay South,233,15,0.0,0.0
+200,50,UN/Turtle Bay South,233,16,0.0,0.0
+200,50,UN/Turtle Bay South,233,17,0.0,0.0
+200,50,UN/Turtle Bay South,233,18,0.0,0.0
+200,50,UN/Turtle Bay South,233,19,0.0,0.0
+200,50,UN/Turtle Bay South,233,20,0.0,0.0
+200,50,UN/Turtle Bay South,233,21,0.0,0.0
+200,50,UN/Turtle Bay South,233,22,0.0,0.0
+200,50,UN/Turtle Bay South,233,23,0.0,0.0
+200,51,Union Sq,234,8,0.0,0.0
+200,51,Union Sq,234,9,0.0,0.0
+200,51,Union Sq,234,10,0.0,0.0
+200,51,Union Sq,234,11,0.0,0.0
+200,51,Union Sq,234,12,0.0,0.0
+200,51,Union Sq,234,13,0.0,0.0
+200,51,Union Sq,234,14,0.0,0.0
+200,51,Union Sq,234,15,0.0,0.0
+200,51,Union Sq,234,16,0.0,0.0
+200,51,Union Sq,234,17,0.0,0.0
+200,51,Union Sq,234,18,0.0,0.0
+200,51,Union Sq,234,19,0.0,0.0
+200,51,Union Sq,234,20,0.0,0.0
+200,51,Union Sq,234,21,0.0,0.0
+200,51,Union Sq,234,22,0.0,0.0
+200,51,Union Sq,234,23,0.0,0.0
+200,52,Upper East Side North,236,8,0.0,0.0
+200,52,Upper East Side North,236,9,0.0,0.0
+200,52,Upper East Side North,236,10,0.0,0.0
+200,52,Upper East Side North,236,11,0.0,0.0
+200,52,Upper East Side North,236,12,0.0,0.0
+200,52,Upper East Side North,236,13,0.0,0.0
+200,52,Upper East Side North,236,14,0.0,0.0
+200,52,Upper East Side North,236,15,0.0,0.0
+200,52,Upper East Side North,236,16,0.0,0.0
+200,52,Upper East Side North,236,17,0.0,0.0
+200,52,Upper East Side North,236,18,0.0,0.0
+200,52,Upper East Side North,236,19,0.0,0.0
+200,52,Upper East Side North,236,20,0.0,0.0
+200,52,Upper East Side North,236,21,0.0,0.0
+200,52,Upper East Side North,236,22,0.0,0.0
+200,52,Upper East Side North,236,23,0.0,0.0
+200,53,Upper East Side South,237,8,0.0,0.0
+200,53,Upper East Side South,237,9,0.0,0.0
+200,53,Upper East Side South,237,10,0.0,0.0
+200,53,Upper East Side South,237,11,0.0,0.0
+200,53,Upper East Side South,237,12,0.0,0.0
+200,53,Upper East Side South,237,13,0.0,0.0
+200,53,Upper East Side South,237,14,0.0,0.0
+200,53,Upper East Side South,237,15,0.0,0.0
+200,53,Upper East Side South,237,16,0.0,0.0
+200,53,Upper East Side South,237,17,0.0,0.0
+200,53,Upper East Side South,237,18,0.0,0.0
+200,53,Upper East Side South,237,19,0.0,0.0
+200,53,Upper East Side South,237,20,0.0,0.0
+200,53,Upper East Side South,237,21,0.0,0.0
+200,53,Upper East Side South,237,22,0.0,0.0
+200,53,Upper East Side South,237,23,0.0,0.0
+200,54,Upper West Side North,238,8,0.0,0.0
+200,54,Upper West Side North,238,9,0.0,0.0
+200,54,Upper West Side North,238,10,0.0,0.0
+200,54,Upper West Side North,238,11,0.0,0.0
+200,54,Upper West Side North,238,12,0.0,0.0
+200,54,Upper West Side North,238,13,0.0,0.0
+200,54,Upper West Side North,238,14,0.0,0.0
+200,54,Upper West Side North,238,15,0.0,0.0
+200,54,Upper West Side North,238,16,0.0,0.0
+200,54,Upper West Side North,238,17,0.0,0.0
+200,54,Upper West Side North,238,18,0.0,0.0
+200,54,Upper West Side North,238,19,0.0,0.0
+200,54,Upper West Side North,238,20,0.0,0.0
+200,54,Upper West Side North,238,21,0.01578055555555491,0.007890277777777455
+200,54,Upper West Side North,238,22,0.0,0.0
+200,54,Upper West Side North,238,23,0.09699166666666213,0.048495833333331066
+200,55,Upper West Side South,239,8,0.0,0.0
+200,55,Upper West Side South,239,9,0.0,0.0
+200,55,Upper West Side South,239,10,0.0,0.0
+200,55,Upper West Side South,239,11,0.0,0.0
+200,55,Upper West Side South,239,12,0.0,0.0
+200,55,Upper West Side South,239,13,0.0,0.0
+200,55,Upper West Side South,239,14,0.0,0.0
+200,55,Upper West Side South,239,15,0.0,0.0
+200,55,Upper West Side South,239,16,0.0,0.0
+200,55,Upper West Side South,239,17,0.0,0.0
+200,55,Upper West Side South,239,18,0.0,0.0
+200,55,Upper West Side South,239,19,0.0,0.0
+200,55,Upper West Side South,239,20,0.0,0.0
+200,55,Upper West Side South,239,21,0.0,0.0
+200,55,Upper West Side South,239,22,0.0,0.0
+200,55,Upper West Side South,239,23,0.03226111111111095,0.016130555555555474
+200,56,Washington Heights North,243,8,17.0,8.5
+200,56,Washington Heights North,243,9,17.282780555555558,8.641390277777779
+200,56,Washington Heights North,243,10,18.805430555555557,9.402715277777778
+200,56,Washington Heights North,243,11,18.23070277777778,9.11535138888889
+200,56,Washington Heights North,243,12,18.0,9.0
+200,56,Washington Heights North,243,13,18.992019444444445,9.496009722222222
+200,56,Washington Heights North,243,14,19.0,9.5
+200,56,Washington Heights North,243,15,18.970016666666666,9.485008333333333
+200,56,Washington Heights North,243,16,19.0,9.5
+200,56,Washington Heights North,243,17,19.483005555555557,9.741502777777779
+200,56,Washington Heights North,243,18,21.0,10.5
+200,56,Washington Heights North,243,19,20.066666666666666,10.033333333333333
+200,56,Washington Heights North,243,20,20.70669722222222,10.35334861111111
+200,56,Washington Heights North,243,21,24.501333333333335,12.250666666666667
+200,56,Washington Heights North,243,22,26.75906111111111,13.379530555555554
+200,56,Washington Heights North,243,23,29.402730555555557,14.701365277777779
+200,57,Washington Heights South,244,8,21.239705555555556,10.619852777777778
+200,57,Washington Heights South,244,9,19.98151111111111,9.990755555555555
+200,57,Washington Heights South,244,10,14.592127777777776,7.296063888888887
+200,57,Washington Heights South,244,11,15.095477777777775,7.547738888888887
+200,57,Washington Heights South,244,12,15.437902777777778,7.71895138888889
+200,57,Washington Heights South,244,13,18.01971111111111,9.009855555555555
+200,57,Washington Heights South,244,14,16.173275,8.0866375
+200,57,Washington Heights South,244,15,12.033083333333332,6.016541666666666
+200,57,Washington Heights South,244,16,13.225974999999998,6.612987499999999
+200,57,Washington Heights South,244,17,12.582600000000003,6.2913000000000014
+200,57,Washington Heights South,244,18,13.181861111111111,6.590930555555556
+200,57,Washington Heights South,244,19,12.720761111111113,6.360380555555556
+200,57,Washington Heights South,244,20,11.241427777777778,5.620713888888889
+200,57,Washington Heights South,244,21,11.669163888888885,5.834581944444443
+200,57,Washington Heights South,244,22,13.03983055555556,6.51991527777778
+200,57,Washington Heights South,244,23,18.099308333333337,9.049654166666668
+200,58,West Chelsea/Hudson Yards,246,8,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,9,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,10,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,11,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,12,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,13,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,14,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,15,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,16,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,17,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,18,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,19,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,20,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,21,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,22,0.0,0.0
+200,58,West Chelsea/Hudson Yards,246,23,0.0,0.0
+200,59,West Village,249,8,0.0,0.0
+200,59,West Village,249,9,0.0,0.0
+200,59,West Village,249,10,0.0,0.0
+200,59,West Village,249,11,0.0,0.0
+200,59,West Village,249,12,0.0,0.0
+200,59,West Village,249,13,0.0,0.0
+200,59,West Village,249,14,0.0,0.0
+200,59,West Village,249,15,0.0,0.0
+200,59,West Village,249,16,0.0,0.0
+200,59,West Village,249,17,0.0,0.0
+200,59,West Village,249,18,0.0,0.0
+200,59,West Village,249,19,0.0,0.0
+200,59,West Village,249,20,0.0,0.0
+200,59,West Village,249,21,0.0,0.0
+200,59,West Village,249,22,0.0,0.0
+200,59,West Village,249,23,0.0,0.0
+200,60,World Trade Center,261,8,0.0,0.0
+200,60,World Trade Center,261,9,0.00064166666666602,0.00032083333333301
+200,60,World Trade Center,261,10,0.0,0.0
+200,60,World Trade Center,261,11,0.004641666666666424,0.002320833333333212
+200,60,World Trade Center,261,12,0.0,0.0
+200,60,World Trade Center,261,13,0.0,0.0
+200,60,World Trade Center,261,14,0.0,0.0
+200,60,World Trade Center,261,15,0.0,0.0
+200,60,World Trade Center,261,16,0.0,0.0
+200,60,World Trade Center,261,17,0.0,0.0
+200,60,World Trade Center,261,18,0.0,0.0
+200,60,World Trade Center,261,19,0.0,0.0
+200,60,World Trade Center,261,20,0.0,0.0
+200,60,World Trade Center,261,21,0.0,0.0
+200,60,World Trade Center,261,22,0.0,0.0
+200,60,World Trade Center,261,23,0.019052777777776808,0.009526388888888404
+200,61,Yorkville East,262,8,0.0,0.0
+200,61,Yorkville East,262,9,0.0,0.0
+200,61,Yorkville East,262,10,0.0,0.0
+200,61,Yorkville East,262,11,0.0,0.0
+200,61,Yorkville East,262,12,0.0,0.0
+200,61,Yorkville East,262,13,0.0,0.0
+200,61,Yorkville East,262,14,0.0,0.0
+200,61,Yorkville East,262,15,0.0,0.0
+200,61,Yorkville East,262,16,0.0,0.0
+200,61,Yorkville East,262,17,0.0,0.0
+200,61,Yorkville East,262,18,0.0,0.0
+200,61,Yorkville East,262,19,0.0,0.0
+200,61,Yorkville East,262,20,0.0,0.0
+200,61,Yorkville East,262,21,0.0,0.0
+200,61,Yorkville East,262,22,0.0,0.0
+200,61,Yorkville East,262,23,0.0,0.0
+200,62,Yorkville West,263,8,0.0,0.0
+200,62,Yorkville West,263,9,0.0,0.0
+200,62,Yorkville West,263,10,0.0,0.0
+200,62,Yorkville West,263,11,0.0,0.0
+200,62,Yorkville West,263,12,0.0,0.0
+200,62,Yorkville West,263,13,0.0,0.0
+200,62,Yorkville West,263,14,0.0,0.0
+200,62,Yorkville West,263,15,0.0,0.0
+200,62,Yorkville West,263,16,0.0,0.0
+200,62,Yorkville West,263,17,0.0,0.0
+200,62,Yorkville West,263,18,0.0,0.0
+200,62,Yorkville West,263,19,0.0,0.0
+200,62,Yorkville West,263,20,0.0,0.0
+200,62,Yorkville West,263,21,0.0,0.0
+200,62,Yorkville West,263,22,0.0,0.0
+200,62,Yorkville West,263,23,0.005238888888889051,0.0026194444444445253
+500,0,Alphabet City,4,8,0.0,0.0
+500,0,Alphabet City,4,9,0.007530555555555717,0.0015061111111111434
+500,0,Alphabet City,4,10,0.0,0.0
+500,0,Alphabet City,4,11,0.15324722222222084,0.030649444444444167
+500,0,Alphabet City,4,12,0.013180555555556767,0.0026361111111113536
+500,0,Alphabet City,4,13,0.016013888888889292,0.0032027777777778586
+500,0,Alphabet City,4,14,0.00048055555555644484,9.611111111128898e-05
+500,0,Alphabet City,4,15,0.09607222222222239,0.01921444444444448
+500,0,Alphabet City,4,16,0.21543888888888738,0.043087777777777475
+500,0,Alphabet City,4,17,0.0,0.0
+500,0,Alphabet City,4,18,0.0,0.0
+500,0,Alphabet City,4,19,0.06247777777778134,0.012495555555556268
+500,0,Alphabet City,4,20,0.030461111111112084,0.006092222222222417
+500,0,Alphabet City,4,21,0.007702777777776646,0.001540555555555329
+500,0,Alphabet City,4,22,0.0,0.0
+500,0,Alphabet City,4,23,0.016158333333332848,0.0032316666666665694
+500,1,Battery Park,12,8,0.0,0.0
+500,1,Battery Park,12,9,0.8115416666666674,0.16230833333333347
+500,1,Battery Park,12,10,0.38582777777777866,0.07716555555555572
+500,1,Battery Park,12,11,0.0,0.0
+500,1,Battery Park,12,12,0.0,0.0
+500,1,Battery Park,12,13,0.0,0.0
+500,1,Battery Park,12,14,0.0,0.0
+500,1,Battery Park,12,15,0.0,0.0
+500,1,Battery Park,12,16,0.0,0.0
+500,1,Battery Park,12,17,0.0,0.0
+500,1,Battery Park,12,18,0.0,0.0
+500,1,Battery Park,12,19,0.0,0.0
+500,1,Battery Park,12,20,0.0,0.0
+500,1,Battery Park,12,21,0.0,0.0
+500,1,Battery Park,12,22,0.0,0.0
+500,1,Battery Park,12,23,0.0,0.0
+500,2,Battery Park City,13,8,0.015644444444444364,0.0031288888888888725
+500,2,Battery Park City,13,9,0.44344444444444586,0.08868888888888916
+500,2,Battery Park City,13,10,1.830647222222217,0.3661294444444434
+500,2,Battery Park City,13,11,1.6165638888888865,0.3233127777777773
+500,2,Battery Park City,13,12,0.07268611111111062,0.014537222222222123
+500,2,Battery Park City,13,13,0.008536111111112,0.0017072222222224002
+500,2,Battery Park City,13,14,0.0,0.0
+500,2,Battery Park City,13,15,0.0,0.0
+500,2,Battery Park City,13,16,0.03370833333333293,0.006741666666666586
+500,2,Battery Park City,13,17,0.0,0.0
+500,2,Battery Park City,13,18,0.0,0.0
+500,2,Battery Park City,13,19,0.0,0.0
+500,2,Battery Park City,13,20,0.0,0.0
+500,2,Battery Park City,13,21,0.0,0.0
+500,2,Battery Park City,13,22,0.0003750000000016169,7.500000000032338e-05
+500,2,Battery Park City,13,23,0.0,0.0
+500,3,Bloomingdale,24,8,0.0,0.0
+500,3,Bloomingdale,24,9,0.0,0.0
+500,3,Bloomingdale,24,10,0.0,0.0
+500,3,Bloomingdale,24,11,0.0,0.0
+500,3,Bloomingdale,24,12,0.0,0.0
+500,3,Bloomingdale,24,13,0.0,0.0
+500,3,Bloomingdale,24,14,0.0,0.0
+500,3,Bloomingdale,24,15,0.0,0.0
+500,3,Bloomingdale,24,16,0.0,0.0
+500,3,Bloomingdale,24,17,0.0,0.0
+500,3,Bloomingdale,24,18,0.0,0.0
+500,3,Bloomingdale,24,19,0.07645000000000034,0.015290000000000067
+500,3,Bloomingdale,24,20,0.2884777777777789,0.05769555555555578
+500,3,Bloomingdale,24,21,2.399555555555562,0.4799111111111124
+500,3,Bloomingdale,24,22,0.5350805555555497,0.10701611111110992
+500,3,Bloomingdale,24,23,6.039150000000004,1.2078300000000006
+500,4,Central Harlem,41,8,0.017933333333333697,0.0035866666666667392
+500,4,Central Harlem,41,9,0.0,0.0
+500,4,Central Harlem,41,10,0.10396666666666635,0.020793333333333268
+500,4,Central Harlem,41,11,0.0787194444444463,0.01574388888888926
+500,4,Central Harlem,41,12,0.09790277777777696,0.019580555555555393
+500,4,Central Harlem,41,13,0.0334416666666665,0.0066883333333333
+500,4,Central Harlem,41,14,0.0,0.0
+500,4,Central Harlem,41,15,0.02036944444444493,0.004073888888888985
+500,4,Central Harlem,41,16,0.1873083333333327,0.03746166666666654
+500,4,Central Harlem,41,17,0.033647222222221496,0.006729444444444299
+500,4,Central Harlem,41,18,0.021716666666664726,0.004343333333332945
+500,4,Central Harlem,41,19,0.1701527777777786,0.03403055555555572
+500,4,Central Harlem,41,20,0.7249972222222236,0.1449994444444447
+500,4,Central Harlem,41,21,2.2061055555555584,0.4412211111111117
+500,4,Central Harlem,41,22,7.887500000000005,1.5775000000000008
+500,4,Central Harlem,41,23,12.239280555555554,2.447856111111111
+500,5,Central Harlem North,42,8,14.025000000000002,2.8050000000000006
+500,5,Central Harlem North,42,9,5.130363888888888,1.0260727777777776
+500,5,Central Harlem North,42,10,3.7041222222222214,0.7408244444444443
+500,5,Central Harlem North,42,11,1.634563888888889,0.3269127777777778
+500,5,Central Harlem North,42,12,1.5207611111111083,0.30415222222222166
+500,5,Central Harlem North,42,13,0.796611111111112,0.15932222222222242
+500,5,Central Harlem North,42,14,1.333002777777777,0.2666005555555554
+500,5,Central Harlem North,42,15,0.9329166666666666,0.18658333333333332
+500,5,Central Harlem North,42,16,1.3818583333333319,0.27637166666666635
+500,5,Central Harlem North,42,17,1.7915250000000016,0.3583050000000003
+500,5,Central Harlem North,42,18,2.5010833333333293,0.5002166666666659
+500,5,Central Harlem North,42,19,2.896322222222225,0.579264444444445
+500,5,Central Harlem North,42,20,7.163819444444444,1.4327638888888887
+500,5,Central Harlem North,42,21,15.372724999999997,3.074544999999999
+500,5,Central Harlem North,42,22,21.889477777777778,4.377895555555556
+500,5,Central Harlem North,42,23,27.633230555555556,5.526646111111112
+500,6,Central Park,43,8,0.0,0.0
+500,6,Central Park,43,9,0.0,0.0
+500,6,Central Park,43,10,0.0,0.0
+500,6,Central Park,43,11,0.05096388888888921,0.010192777777777842
+500,6,Central Park,43,12,0.004683333333333495,0.000936666666666699
+500,6,Central Park,43,13,0.0,0.0
+500,6,Central Park,43,14,0.026994444444444522,0.0053988888888889044
+500,6,Central Park,43,15,0.0,0.0
+500,6,Central Park,43,16,0.0,0.0
+500,6,Central Park,43,17,0.0,0.0
+500,6,Central Park,43,18,0.0,0.0
+500,6,Central Park,43,19,0.19219999999999954,0.03843999999999991
+500,6,Central Park,43,20,0.09929722222222255,0.01985944444444451
+500,6,Central Park,43,21,0.1438888888888889,0.02877777777777778
+500,6,Central Park,43,22,0.07653888888888712,0.015307777777777424
+500,6,Central Park,43,23,0.17969722222222317,0.035939444444444635
+500,7,Chinatown,45,8,0.0,0.0
+500,7,Chinatown,45,9,0.00047499999999975746,9.49999999999515e-05
+500,7,Chinatown,45,10,0.17450555555555589,0.034901111111111174
+500,7,Chinatown,45,11,0.1409638888888892,0.02819277777777784
+500,7,Chinatown,45,12,0.0077888888888891315,0.0015577777777778263
+500,7,Chinatown,45,13,0.0,0.0
+500,7,Chinatown,45,14,0.0405583333333339,0.008111666666666779
+500,7,Chinatown,45,15,0.0,0.0
+500,7,Chinatown,45,16,0.0,0.0
+500,7,Chinatown,45,17,0.0,0.0
+500,7,Chinatown,45,18,0.0,0.0
+500,7,Chinatown,45,19,0.0,0.0
+500,7,Chinatown,45,20,0.0,0.0
+500,7,Chinatown,45,21,0.0,0.0
+500,7,Chinatown,45,22,0.0,0.0
+500,7,Chinatown,45,23,0.0,0.0
+500,8,Clinton East,48,8,0.0,0.0
+500,8,Clinton East,48,9,0.0,0.0
+500,8,Clinton East,48,10,0.0,0.0
+500,8,Clinton East,48,11,0.0,0.0
+500,8,Clinton East,48,12,0.0,0.0
+500,8,Clinton East,48,13,0.0,0.0
+500,8,Clinton East,48,14,0.0,0.0
+500,8,Clinton East,48,15,0.0,0.0
+500,8,Clinton East,48,16,0.0,0.0
+500,8,Clinton East,48,17,0.0,0.0
+500,8,Clinton East,48,18,0.0,0.0
+500,8,Clinton East,48,19,0.0,0.0
+500,8,Clinton East,48,20,0.0,0.0
+500,8,Clinton East,48,21,0.0,0.0
+500,8,Clinton East,48,22,0.0,0.0
+500,8,Clinton East,48,23,0.0,0.0
+500,9,Clinton West,50,8,0.0,0.0
+500,9,Clinton West,50,9,0.0,0.0
+500,9,Clinton West,50,10,0.0,0.0
+500,9,Clinton West,50,11,0.0,0.0
+500,9,Clinton West,50,12,0.0,0.0
+500,9,Clinton West,50,13,0.0,0.0
+500,9,Clinton West,50,14,0.0,0.0
+500,9,Clinton West,50,15,0.0,0.0
+500,9,Clinton West,50,16,0.0,0.0
+500,9,Clinton West,50,17,0.0,0.0
+500,9,Clinton West,50,18,0.0,0.0
+500,9,Clinton West,50,19,0.0,0.0
+500,9,Clinton West,50,20,0.0,0.0
+500,9,Clinton West,50,21,0.0,0.0
+500,9,Clinton West,50,22,0.0,0.0
+500,9,Clinton West,50,23,0.0,0.0
+500,10,East Chelsea,68,8,0.0,0.0
+500,10,East Chelsea,68,9,0.0,0.0
+500,10,East Chelsea,68,10,0.0,0.0
+500,10,East Chelsea,68,11,0.0,0.0
+500,10,East Chelsea,68,12,0.0,0.0
+500,10,East Chelsea,68,13,0.0,0.0
+500,10,East Chelsea,68,14,0.0,0.0
+500,10,East Chelsea,68,15,0.0,0.0
+500,10,East Chelsea,68,16,0.0,0.0
+500,10,East Chelsea,68,17,0.0,0.0
+500,10,East Chelsea,68,18,0.0,0.0
+500,10,East Chelsea,68,19,0.0,0.0
+500,10,East Chelsea,68,20,0.0,0.0
+500,10,East Chelsea,68,21,0.0,0.0
+500,10,East Chelsea,68,22,0.0,0.0
+500,10,East Chelsea,68,23,0.0,0.0
+500,11,East Harlem North,74,8,1.6340666666666666,0.3268133333333333
+500,11,East Harlem North,74,9,0.2501250000000012,0.05002500000000024
+500,11,East Harlem North,74,10,0.111866666666667,0.0223733333333334
+500,11,East Harlem North,74,11,0.07965277777777777,0.015930555555555555
+500,11,East Harlem North,74,12,0.7769722222222238,0.15539444444444475
+500,11,East Harlem North,74,13,0.3745916666666664,0.07491833333333328
+500,11,East Harlem North,74,14,0.28928888888888954,0.05785777777777791
+500,11,East Harlem North,74,15,0.3526944444444457,0.07053888888888914
+500,11,East Harlem North,74,16,0.6251972222222221,0.1250394444444444
+500,11,East Harlem North,74,17,0.8438388888888888,0.16876777777777777
+500,11,East Harlem North,74,18,1.1870999999999996,0.2374199999999999
+500,11,East Harlem North,74,19,1.1648805555555575,0.23297611111111147
+500,11,East Harlem North,74,20,8.6509611111111,1.73019222222222
+500,11,East Harlem North,74,21,15.524369444444444,3.1048738888888887
+500,11,East Harlem North,74,22,23.2082388888889,4.64164777777778
+500,11,East Harlem North,74,23,26.797919444444442,5.3595838888888885
+500,12,East Harlem South,75,8,0.0,0.0
+500,12,East Harlem South,75,9,0.0020833333333333333,0.0004166666666666667
+500,12,East Harlem South,75,10,0.0010916666666667474,0.0002183333333333495
+500,12,East Harlem South,75,11,0.0,0.0
+500,12,East Harlem South,75,12,0.07994722222222157,0.015989444444444313
+500,12,East Harlem South,75,13,0.1886305555555555,0.0377261111111111
+500,12,East Harlem South,75,14,0.0,0.0
+500,12,East Harlem South,75,15,0.0552944444444438,0.01105888888888876
+500,12,East Harlem South,75,16,0.01975277777777794,0.003950555555555588
+500,12,East Harlem South,75,17,0.0,0.0
+500,12,East Harlem South,75,18,0.07839166666666844,0.01567833333333369
+500,12,East Harlem South,75,19,0.03657222222222319,0.007314444444444639
+500,12,East Harlem South,75,20,0.5254888888888914,0.10509777777777829
+500,12,East Harlem South,75,21,0.8908555555555602,0.17817111111111203
+500,12,East Harlem South,75,22,1.4183444444444469,0.2836688888888894
+500,12,East Harlem South,75,23,3.167294444444443,0.6334588888888887
+500,13,East Village,79,8,0.0,0.0
+500,13,East Village,79,9,0.0,0.0
+500,13,East Village,79,10,0.0,0.0
+500,13,East Village,79,11,0.048325000000000326,0.009665000000000066
+500,13,East Village,79,12,0.10310000000000097,0.020620000000000194
+500,13,East Village,79,13,0.06136388888888784,0.012272777777777567
+500,13,East Village,79,14,0.06428333333333286,0.01285666666666657
+500,13,East Village,79,15,0.0,0.0
+500,13,East Village,79,16,0.0004249999999996766,8.499999999993532e-05
+500,13,East Village,79,17,0.0,0.0
+500,13,East Village,79,18,0.0,0.0
+500,13,East Village,79,19,0.0,0.0
+500,13,East Village,79,20,0.0,0.0
+500,13,East Village,79,21,0.0,0.0
+500,13,East Village,79,22,0.0,0.0
+500,13,East Village,79,23,0.0,0.0
+500,14,Financial District North,87,8,0.04406388888888917,0.008812777777777834
+500,14,Financial District North,87,9,1.1164666666666643,0.22329333333333287
+500,14,Financial District North,87,10,0.7343861111111113,0.14687722222222224
+500,14,Financial District North,87,11,0.2967527777777771,0.05935055555555542
+500,14,Financial District North,87,12,0.0,0.0
+500,14,Financial District North,87,13,0.0,0.0
+500,14,Financial District North,87,14,0.0,0.0
+500,14,Financial District North,87,15,0.006683333333332687,0.0013366666666665373
+500,14,Financial District North,87,16,0.0,0.0
+500,14,Financial District North,87,17,0.0,0.0
+500,14,Financial District North,87,18,0.0,0.0
+500,14,Financial District North,87,19,0.0,0.0
+500,14,Financial District North,87,20,0.0,0.0
+500,14,Financial District North,87,21,0.0,0.0
+500,14,Financial District North,87,22,0.0,0.0
+500,14,Financial District North,87,23,0.0,0.0
+500,15,Financial District South,88,8,0.0357722222222219,0.00715444444444438
+500,15,Financial District South,88,9,1.0910166666666656,0.21820333333333314
+500,15,Financial District South,88,10,3.691163888888887,0.7382327777777774
+500,15,Financial District South,88,11,5.5765694444444405,1.115313888888888
+500,15,Financial District South,88,12,0.16443055555555475,0.03288611111111095
+500,15,Financial District South,88,13,0.0,0.0
+500,15,Financial District South,88,14,0.0,0.0
+500,15,Financial District South,88,15,0.0,0.0
+500,15,Financial District South,88,16,0.0,0.0
+500,15,Financial District South,88,17,0.0,0.0
+500,15,Financial District South,88,18,0.0,0.0
+500,15,Financial District South,88,19,0.0,0.0
+500,15,Financial District South,88,20,0.0,0.0
+500,15,Financial District South,88,21,0.0,0.0
+500,15,Financial District South,88,22,0.0,0.0
+500,15,Financial District South,88,23,0.0,0.0
+500,16,Flatiron,90,8,0.0,0.0
+500,16,Flatiron,90,9,0.0,0.0
+500,16,Flatiron,90,10,0.0,0.0
+500,16,Flatiron,90,11,0.0,0.0
+500,16,Flatiron,90,12,0.0,0.0
+500,16,Flatiron,90,13,0.0,0.0
+500,16,Flatiron,90,14,0.0,0.0
+500,16,Flatiron,90,15,0.0,0.0
+500,16,Flatiron,90,16,0.0,0.0
+500,16,Flatiron,90,17,0.0,0.0
+500,16,Flatiron,90,18,0.0,0.0
+500,16,Flatiron,90,19,0.0,0.0
+500,16,Flatiron,90,20,0.0,0.0
+500,16,Flatiron,90,21,0.0,0.0
+500,16,Flatiron,90,22,0.0,0.0
+500,16,Flatiron,90,23,0.0,0.0
+500,17,Garment District,100,8,0.0,0.0
+500,17,Garment District,100,9,0.0,0.0
+500,17,Garment District,100,10,0.0,0.0
+500,17,Garment District,100,11,0.0,0.0
+500,17,Garment District,100,12,0.0,0.0
+500,17,Garment District,100,13,0.0,0.0
+500,17,Garment District,100,14,0.0,0.0
+500,17,Garment District,100,15,0.0,0.0
+500,17,Garment District,100,16,0.0,0.0
+500,17,Garment District,100,17,0.0,0.0
+500,17,Garment District,100,18,0.0,0.0
+500,17,Garment District,100,19,0.0,0.0
+500,17,Garment District,100,20,0.0,0.0
+500,17,Garment District,100,21,0.0,0.0
+500,17,Garment District,100,22,0.0,0.0
+500,17,Garment District,100,23,0.0,0.0
+500,18,Gramercy,107,8,0.0,0.0
+500,18,Gramercy,107,9,0.0,0.0
+500,18,Gramercy,107,10,0.0,0.0
+500,18,Gramercy,107,11,0.0,0.0
+500,18,Gramercy,107,12,0.0,0.0
+500,18,Gramercy,107,13,0.0,0.0
+500,18,Gramercy,107,14,0.0,0.0
+500,18,Gramercy,107,15,0.0,0.0
+500,18,Gramercy,107,16,0.0,0.0
+500,18,Gramercy,107,17,0.0,0.0
+500,18,Gramercy,107,18,0.0,0.0
+500,18,Gramercy,107,19,0.0,0.0
+500,18,Gramercy,107,20,0.0,0.0
+500,18,Gramercy,107,21,0.0,0.0
+500,18,Gramercy,107,22,0.0,0.0
+500,18,Gramercy,107,23,0.0,0.0
+500,19,Greenwich Village North,113,8,0.0,0.0
+500,19,Greenwich Village North,113,9,0.0,0.0
+500,19,Greenwich Village North,113,10,0.007013888888888889,0.001402777777777778
+500,19,Greenwich Village North,113,11,0.0,0.0
+500,19,Greenwich Village North,113,12,0.0,0.0
+500,19,Greenwich Village North,113,13,0.0,0.0
+500,19,Greenwich Village North,113,14,0.0,0.0
+500,19,Greenwich Village North,113,15,0.0,0.0
+500,19,Greenwich Village North,113,16,0.0,0.0
+500,19,Greenwich Village North,113,17,0.0,0.0
+500,19,Greenwich Village North,113,18,0.0,0.0
+500,19,Greenwich Village North,113,19,0.0,0.0
+500,19,Greenwich Village North,113,20,0.0,0.0
+500,19,Greenwich Village North,113,21,0.0,0.0
+500,19,Greenwich Village North,113,22,0.0,0.0
+500,19,Greenwich Village North,113,23,0.0,0.0
+500,20,Greenwich Village South,114,8,0.0,0.0
+500,20,Greenwich Village South,114,9,0.0,0.0
+500,20,Greenwich Village South,114,10,0.0018472222222226265,0.0003694444444445253
+500,20,Greenwich Village South,114,11,0.0,0.0
+500,20,Greenwich Village South,114,12,0.0,0.0
+500,20,Greenwich Village South,114,13,0.027861111111109896,0.0055722222222219795
+500,20,Greenwich Village South,114,14,0.05,0.01
+500,20,Greenwich Village South,114,15,0.0,0.0
+500,20,Greenwich Village South,114,16,0.0,0.0
+500,20,Greenwich Village South,114,17,0.0,0.0
+500,20,Greenwich Village South,114,18,0.0,0.0
+500,20,Greenwich Village South,114,19,0.0,0.0
+500,20,Greenwich Village South,114,20,0.0,0.0
+500,20,Greenwich Village South,114,21,0.0,0.0
+500,20,Greenwich Village South,114,22,0.0,0.0
+500,20,Greenwich Village South,114,23,0.0,0.0
+500,21,Hamilton Heights,116,8,32.23484722222223,6.446969444444446
+500,21,Hamilton Heights,116,9,25.416666666666664,5.083333333333333
+500,21,Hamilton Heights,116,10,18.631819444444442,3.726363888888889
+500,21,Hamilton Heights,116,11,15.828747222222221,3.1657494444444443
+500,21,Hamilton Heights,116,12,12.666333333333334,2.5332666666666666
+500,21,Hamilton Heights,116,13,12.521327777777778,2.5042655555555555
+500,21,Hamilton Heights,116,14,10.106319444444445,2.021263888888889
+500,21,Hamilton Heights,116,15,6.561400000000001,1.3122800000000001
+500,21,Hamilton Heights,116,16,6.051305555555557,1.2102611111111115
+500,21,Hamilton Heights,116,17,8.202930555555554,1.6405861111111106
+500,21,Hamilton Heights,116,18,5.223338888888889,1.0446677777777778
+500,21,Hamilton Heights,116,19,5.747086111111114,1.1494172222222228
+500,21,Hamilton Heights,116,20,8.573477777777779,1.7146955555555559
+500,21,Hamilton Heights,116,21,9.083333333333334,1.8166666666666669
+500,21,Hamilton Heights,116,22,7.999616666666666,1.5999233333333331
+500,21,Hamilton Heights,116,23,7.7444444444444445,1.548888888888889
+500,22,Highbridge Park,120,8,6.0,1.2
+500,22,Highbridge Park,120,9,6.0,1.2
+500,22,Highbridge Park,120,10,6.51643611111111,1.303287222222222
+500,22,Highbridge Park,120,11,7.0,1.4000000000000001
+500,22,Highbridge Park,120,12,7.0,1.4000000000000001
+500,22,Highbridge Park,120,13,7.0,1.4000000000000001
+500,22,Highbridge Park,120,14,7.0,1.4000000000000001
+500,22,Highbridge Park,120,15,7.375130555555556,1.4750261111111111
+500,22,Highbridge Park,120,16,8.0,1.6
+500,22,Highbridge Park,120,17,8.875191666666668,1.7750383333333335
+500,22,Highbridge Park,120,18,9.0,1.7999999999999998
+500,22,Highbridge Park,120,19,9.0,1.7999999999999998
+500,22,Highbridge Park,120,20,9.0,1.7999999999999998
+500,22,Highbridge Park,120,21,9.0,1.7999999999999998
+500,22,Highbridge Park,120,22,9.0,1.7999999999999998
+500,22,Highbridge Park,120,23,9.0,1.7999999999999998
+500,23,Hudson Sq,125,8,0.0,0.0
+500,23,Hudson Sq,125,9,0.0,0.0
+500,23,Hudson Sq,125,10,0.08506666666666812,0.017013333333333623
+500,23,Hudson Sq,125,11,0.01632499999999911,0.0032649999999998227
+500,23,Hudson Sq,125,12,0.0,0.0
+500,23,Hudson Sq,125,13,0.0,0.0
+500,23,Hudson Sq,125,14,0.0,0.0
+500,23,Hudson Sq,125,15,0.0,0.0
+500,23,Hudson Sq,125,16,0.0,0.0
+500,23,Hudson Sq,125,17,0.0,0.0
+500,23,Hudson Sq,125,18,0.0,0.0
+500,23,Hudson Sq,125,19,0.0,0.0
+500,23,Hudson Sq,125,20,0.0,0.0
+500,23,Hudson Sq,125,21,0.0,0.0
+500,23,Hudson Sq,125,22,0.0,0.0
+500,23,Hudson Sq,125,23,0.0,0.0
+500,24,Inwood,127,8,12.0,2.4
+500,24,Inwood,127,9,11.901591666666668,2.3803183333333333
+500,24,Inwood,127,10,12.0,2.4
+500,24,Inwood,127,11,12.0,2.4
+500,24,Inwood,127,12,12.0,2.4
+500,24,Inwood,127,13,12.938372222222222,2.587674444444444
+500,24,Inwood,127,14,12.508333333333333,2.5016666666666665
+500,24,Inwood,127,15,11.420497222222222,2.2840994444444442
+500,24,Inwood,127,16,11.0,2.1999999999999997
+500,24,Inwood,127,17,11.134344444444444,2.226868888888889
+500,24,Inwood,127,18,12.0,2.4
+500,24,Inwood,127,19,13.376922222222221,2.675384444444444
+500,24,Inwood,127,20,15.0,3.0
+500,24,Inwood,127,21,14.944241666666667,2.9888483333333333
+500,24,Inwood,127,22,17.121636111111112,3.4243272222222223
+500,24,Inwood,127,23,18.994769444444444,3.7989538888888887
+500,25,Inwood Hill Park,128,8,8.0,1.6
+500,25,Inwood Hill Park,128,9,8.0,1.6
+500,25,Inwood Hill Park,128,10,8.0,1.6
+500,25,Inwood Hill Park,128,11,8.0,1.6
+500,25,Inwood Hill Park,128,12,8.0,1.6
+500,25,Inwood Hill Park,128,13,8.0,1.6
+500,25,Inwood Hill Park,128,14,8.0,1.6
+500,25,Inwood Hill Park,128,15,8.0,1.6
+500,25,Inwood Hill Park,128,16,8.0,1.6
+500,25,Inwood Hill Park,128,17,8.0,1.6
+500,25,Inwood Hill Park,128,18,8.0,1.6
+500,25,Inwood Hill Park,128,19,8.0,1.6
+500,25,Inwood Hill Park,128,20,8.0,1.6
+500,25,Inwood Hill Park,128,21,8.0,1.6
+500,25,Inwood Hill Park,128,22,8.0,1.6
+500,25,Inwood Hill Park,128,23,8.0,1.6
+500,26,Kips Bay,137,8,0.0,0.0
+500,26,Kips Bay,137,9,0.0,0.0
+500,26,Kips Bay,137,10,0.0,0.0
+500,26,Kips Bay,137,11,0.0,0.0
+500,26,Kips Bay,137,12,0.0,0.0
+500,26,Kips Bay,137,13,0.026177777777777213,0.005235555555555443
+500,26,Kips Bay,137,14,0.0,0.0
+500,26,Kips Bay,137,15,0.0,0.0
+500,26,Kips Bay,137,16,0.0,0.0
+500,26,Kips Bay,137,17,0.0,0.0
+500,26,Kips Bay,137,18,0.0,0.0
+500,26,Kips Bay,137,19,0.0,0.0
+500,26,Kips Bay,137,20,0.0,0.0
+500,26,Kips Bay,137,21,0.0,0.0
+500,26,Kips Bay,137,22,0.0,0.0
+500,26,Kips Bay,137,23,0.022347222222221415,0.004469444444444283
+500,27,Lenox Hill East,140,8,0.0,0.0
+500,27,Lenox Hill East,140,9,0.0,0.0
+500,27,Lenox Hill East,140,10,0.0,0.0
+500,27,Lenox Hill East,140,11,0.0,0.0
+500,27,Lenox Hill East,140,12,0.0,0.0
+500,27,Lenox Hill East,140,13,0.0,0.0
+500,27,Lenox Hill East,140,14,0.0,0.0
+500,27,Lenox Hill East,140,15,0.0,0.0
+500,27,Lenox Hill East,140,16,0.0,0.0
+500,27,Lenox Hill East,140,17,0.0,0.0
+500,27,Lenox Hill East,140,18,0.0,0.0
+500,27,Lenox Hill East,140,19,0.0,0.0
+500,27,Lenox Hill East,140,20,0.0,0.0
+500,27,Lenox Hill East,140,21,0.0,0.0
+500,27,Lenox Hill East,140,22,0.0,0.0
+500,27,Lenox Hill East,140,23,0.008572222222222384,0.001714444444444477
+500,28,Lenox Hill West,141,8,0.0,0.0
+500,28,Lenox Hill West,141,9,0.0,0.0
+500,28,Lenox Hill West,141,10,0.0,0.0
+500,28,Lenox Hill West,141,11,0.0,0.0
+500,28,Lenox Hill West,141,12,0.0,0.0
+500,28,Lenox Hill West,141,13,0.0,0.0
+500,28,Lenox Hill West,141,14,0.0,0.0
+500,28,Lenox Hill West,141,15,0.0,0.0
+500,28,Lenox Hill West,141,16,0.0,0.0
+500,28,Lenox Hill West,141,17,0.0,0.0
+500,28,Lenox Hill West,141,18,0.0,0.0
+500,28,Lenox Hill West,141,19,0.0,0.0
+500,28,Lenox Hill West,141,20,0.0,0.0
+500,28,Lenox Hill West,141,21,0.0,0.0
+500,28,Lenox Hill West,141,22,0.0,0.0
+500,28,Lenox Hill West,141,23,0.0,0.0
+500,29,Lincoln Square East,142,8,0.0,0.0
+500,29,Lincoln Square East,142,9,0.0,0.0
+500,29,Lincoln Square East,142,10,0.0,0.0
+500,29,Lincoln Square East,142,11,0.0,0.0
+500,29,Lincoln Square East,142,12,0.0,0.0
+500,29,Lincoln Square East,142,13,0.0,0.0
+500,29,Lincoln Square East,142,14,0.0,0.0
+500,29,Lincoln Square East,142,15,0.0,0.0
+500,29,Lincoln Square East,142,16,0.0,0.0
+500,29,Lincoln Square East,142,17,0.0,0.0
+500,29,Lincoln Square East,142,18,0.0,0.0
+500,29,Lincoln Square East,142,19,0.0,0.0
+500,29,Lincoln Square East,142,20,0.0,0.0
+500,29,Lincoln Square East,142,21,0.0,0.0
+500,29,Lincoln Square East,142,22,0.0,0.0
+500,29,Lincoln Square East,142,23,0.0,0.0
+500,30,Lincoln Square West,143,8,0.0,0.0
+500,30,Lincoln Square West,143,9,0.0,0.0
+500,30,Lincoln Square West,143,10,0.0,0.0
+500,30,Lincoln Square West,143,11,0.0,0.0
+500,30,Lincoln Square West,143,12,0.0,0.0
+500,30,Lincoln Square West,143,13,0.0,0.0
+500,30,Lincoln Square West,143,14,0.0,0.0
+500,30,Lincoln Square West,143,15,0.0,0.0
+500,30,Lincoln Square West,143,16,0.0,0.0
+500,30,Lincoln Square West,143,17,0.0,0.0
+500,30,Lincoln Square West,143,18,0.0,0.0
+500,30,Lincoln Square West,143,19,0.0,0.0
+500,30,Lincoln Square West,143,20,0.0,0.0
+500,30,Lincoln Square West,143,21,0.0,0.0
+500,30,Lincoln Square West,143,22,0.0,0.0
+500,30,Lincoln Square West,143,23,0.0,0.0
+500,31,Little Italy/NoLiTa,144,8,0.0,0.0
+500,31,Little Italy/NoLiTa,144,9,0.0,0.0
+500,31,Little Italy/NoLiTa,144,10,0.0,0.0
+500,31,Little Italy/NoLiTa,144,11,0.07208888888889002,0.014417777777778003
+500,31,Little Italy/NoLiTa,144,12,0.0,0.0
+500,31,Little Italy/NoLiTa,144,13,0.0,0.0
+500,31,Little Italy/NoLiTa,144,14,0.0,0.0
+500,31,Little Italy/NoLiTa,144,15,0.0,0.0
+500,31,Little Italy/NoLiTa,144,16,0.0,0.0
+500,31,Little Italy/NoLiTa,144,17,0.0,0.0
+500,31,Little Italy/NoLiTa,144,18,0.0,0.0
+500,31,Little Italy/NoLiTa,144,19,0.0,0.0
+500,31,Little Italy/NoLiTa,144,20,0.0,0.0
+500,31,Little Italy/NoLiTa,144,21,0.0,0.0
+500,31,Little Italy/NoLiTa,144,22,0.0,0.0
+500,31,Little Italy/NoLiTa,144,23,0.0,0.0
+500,32,Lower East Side,148,8,0.0,0.0
+500,32,Lower East Side,148,9,0.0,0.0
+500,32,Lower East Side,148,10,0.0,0.0
+500,32,Lower East Side,148,11,0.20586111111111072,0.041172222222222145
+500,32,Lower East Side,148,12,0.0,0.0
+500,32,Lower East Side,148,13,0.07820277777777745,0.01564055555555549
+500,32,Lower East Side,148,14,0.0,0.0
+500,32,Lower East Side,148,15,0.0,0.0
+500,32,Lower East Side,148,16,0.012633333333334223,0.0025266666666668445
+500,32,Lower East Side,148,17,0.0,0.0
+500,32,Lower East Side,148,18,0.0,0.0
+500,32,Lower East Side,148,19,0.0,0.0
+500,32,Lower East Side,148,20,0.0,0.0
+500,32,Lower East Side,148,21,0.0,0.0
+500,32,Lower East Side,148,22,0.0,0.0
+500,32,Lower East Side,148,23,0.0,0.0
+500,33,Manhattan Valley,151,8,0.0,0.0
+500,33,Manhattan Valley,151,9,0.0,0.0
+500,33,Manhattan Valley,151,10,0.0,0.0
+500,33,Manhattan Valley,151,11,0.0,0.0
+500,33,Manhattan Valley,151,12,0.0,0.0
+500,33,Manhattan Valley,151,13,0.0,0.0
+500,33,Manhattan Valley,151,14,0.003024999999999838,0.0006049999999999677
+500,33,Manhattan Valley,151,15,0.0,0.0
+500,33,Manhattan Valley,151,16,0.0,0.0
+500,33,Manhattan Valley,151,17,0.013649999999999838,0.0027299999999999673
+500,33,Manhattan Valley,151,18,0.0,0.0
+500,33,Manhattan Valley,151,19,0.19969999999999546,0.039939999999999094
+500,33,Manhattan Valley,151,20,0.9330750000000019,0.18661500000000036
+500,33,Manhattan Valley,151,21,4.3598083333333335,0.8719616666666667
+500,33,Manhattan Valley,151,22,3.337380555555553,0.6674761111111106
+500,33,Manhattan Valley,151,23,6.097105555555552,1.2194211111111102
+500,34,Manhattanville,152,8,2.2199694444444447,0.44399388888888897
+500,34,Manhattanville,152,9,0.12756944444444446,0.025513888888888888
+500,34,Manhattanville,152,10,0.0,0.0
+500,34,Manhattanville,152,11,0.11713055555555507,0.023426111111111016
+500,34,Manhattanville,152,12,0.5655499999999989,0.11310999999999977
+500,34,Manhattanville,152,13,0.029094444444443878,0.0058188888888887754
+500,34,Manhattanville,152,14,0.15582222222222197,0.031164444444444394
+500,34,Manhattanville,152,15,0.024280555555556527,0.004856111111111305
+500,34,Manhattanville,152,16,0.0,0.0
+500,34,Manhattanville,152,17,0.1069555555555558,0.02139111111111116
+500,34,Manhattanville,152,18,0.33134722222222385,0.06626944444444477
+500,34,Manhattanville,152,19,0.0,0.0
+500,34,Manhattanville,152,20,0.42541944444444296,0.0850838888888886
+500,34,Manhattanville,152,21,0.779975000000001,0.1559950000000002
+500,34,Manhattanville,152,22,3.651127777777777,0.7302255555555555
+500,34,Manhattanville,152,23,6.1735055555555585,1.2347011111111117
+500,35,Meatpacking/West Village West,158,8,0.004011111111111757,0.0008022222222223514
+500,35,Meatpacking/West Village West,158,9,0.0,0.0
+500,35,Meatpacking/West Village West,158,10,0.3784555555555562,0.07569111111111125
+500,35,Meatpacking/West Village West,158,11,0.0,0.0
+500,35,Meatpacking/West Village West,158,12,0.0,0.0
+500,35,Meatpacking/West Village West,158,13,0.0,0.0
+500,35,Meatpacking/West Village West,158,14,0.0,0.0
+500,35,Meatpacking/West Village West,158,15,0.0,0.0
+500,35,Meatpacking/West Village West,158,16,0.0,0.0
+500,35,Meatpacking/West Village West,158,17,0.0,0.0
+500,35,Meatpacking/West Village West,158,18,0.0,0.0
+500,35,Meatpacking/West Village West,158,19,0.0,0.0
+500,35,Meatpacking/West Village West,158,20,0.0,0.0
+500,35,Meatpacking/West Village West,158,21,0.0,0.0
+500,35,Meatpacking/West Village West,158,22,0.0,0.0
+500,35,Meatpacking/West Village West,158,23,0.0,0.0
+500,36,Midtown Center,161,8,0.0,0.0
+500,36,Midtown Center,161,9,0.0,0.0
+500,36,Midtown Center,161,10,0.0,0.0
+500,36,Midtown Center,161,11,0.0,0.0
+500,36,Midtown Center,161,12,0.0,0.0
+500,36,Midtown Center,161,13,0.0,0.0
+500,36,Midtown Center,161,14,0.0,0.0
+500,36,Midtown Center,161,15,0.0,0.0
+500,36,Midtown Center,161,16,0.0,0.0
+500,36,Midtown Center,161,17,0.0,0.0
+500,36,Midtown Center,161,18,0.0,0.0
+500,36,Midtown Center,161,19,0.0,0.0
+500,36,Midtown Center,161,20,0.0,0.0
+500,36,Midtown Center,161,21,0.0,0.0
+500,36,Midtown Center,161,22,0.0,0.0
+500,36,Midtown Center,161,23,0.0,0.0
+500,37,Midtown East,162,8,0.0,0.0
+500,37,Midtown East,162,9,0.0,0.0
+500,37,Midtown East,162,10,0.0,0.0
+500,37,Midtown East,162,11,0.0,0.0
+500,37,Midtown East,162,12,0.0,0.0
+500,37,Midtown East,162,13,0.0,0.0
+500,37,Midtown East,162,14,0.0,0.0
+500,37,Midtown East,162,15,0.0,0.0
+500,37,Midtown East,162,16,0.0,0.0
+500,37,Midtown East,162,17,0.0,0.0
+500,37,Midtown East,162,18,0.0,0.0
+500,37,Midtown East,162,19,0.0,0.0
+500,37,Midtown East,162,20,0.0,0.0
+500,37,Midtown East,162,21,0.0,0.0
+500,37,Midtown East,162,22,0.0,0.0
+500,37,Midtown East,162,23,0.0,0.0
+500,38,Midtown North,163,8,0.0,0.0
+500,38,Midtown North,163,9,0.0,0.0
+500,38,Midtown North,163,10,0.0,0.0
+500,38,Midtown North,163,11,0.0,0.0
+500,38,Midtown North,163,12,0.0,0.0
+500,38,Midtown North,163,13,0.0,0.0
+500,38,Midtown North,163,14,0.0,0.0
+500,38,Midtown North,163,15,0.0,0.0
+500,38,Midtown North,163,16,0.0,0.0
+500,38,Midtown North,163,17,0.0,0.0
+500,38,Midtown North,163,18,0.0,0.0
+500,38,Midtown North,163,19,0.0,0.0
+500,38,Midtown North,163,20,0.0,0.0
+500,38,Midtown North,163,21,0.0,0.0
+500,38,Midtown North,163,22,0.0,0.0
+500,38,Midtown North,163,23,0.0,0.0
+500,39,Midtown South,164,8,0.0,0.0
+500,39,Midtown South,164,9,0.0,0.0
+500,39,Midtown South,164,10,0.0,0.0
+500,39,Midtown South,164,11,0.0,0.0
+500,39,Midtown South,164,12,0.0,0.0
+500,39,Midtown South,164,13,0.0,0.0
+500,39,Midtown South,164,14,0.0,0.0
+500,39,Midtown South,164,15,0.0,0.0
+500,39,Midtown South,164,16,0.0,0.0
+500,39,Midtown South,164,17,0.0,0.0
+500,39,Midtown South,164,18,0.0,0.0
+500,39,Midtown South,164,19,0.0,0.0
+500,39,Midtown South,164,20,0.0,0.0
+500,39,Midtown South,164,21,0.0,0.0
+500,39,Midtown South,164,22,0.0,0.0
+500,39,Midtown South,164,23,0.0,0.0
+500,40,Morningside Heights,166,8,0.25093055555555516,0.05018611111111103
+500,40,Morningside Heights,166,9,0.21651944444444476,0.043303888888888954
+500,40,Morningside Heights,166,10,0.031205555555556604,0.006241111111111321
+500,40,Morningside Heights,166,11,0.00390555555555693,0.0007811111111113861
+500,40,Morningside Heights,166,12,0.019755555555554263,0.0039511111111108525
+500,40,Morningside Heights,166,13,0.10149444444444575,0.02029888888888915
+500,40,Morningside Heights,166,14,0.0732944444444446,0.014658888888888921
+500,40,Morningside Heights,166,15,0.0740666666666665,0.0148133333333333
+500,40,Morningside Heights,166,16,0.09086111111111274,0.018172222222222548
+500,40,Morningside Heights,166,17,0.023169444444445415,0.004633888888889083
+500,40,Morningside Heights,166,18,0.09727777777778102,0.019455555555556205
+500,40,Morningside Heights,166,19,0.017627777777779557,0.003525555555555911
+500,40,Morningside Heights,166,20,0.8954916666666637,0.17909833333333275
+500,40,Morningside Heights,166,21,4.163388888888895,0.8326777777777791
+500,40,Morningside Heights,166,22,6.430624999999996,1.286124999999999
+500,40,Morningside Heights,166,23,12.08399999999999,2.416799999999998
+500,41,Murray Hill,170,8,0.0,0.0
+500,41,Murray Hill,170,9,0.0,0.0
+500,41,Murray Hill,170,10,0.0,0.0
+500,41,Murray Hill,170,11,0.0,0.0
+500,41,Murray Hill,170,12,0.0,0.0
+500,41,Murray Hill,170,13,0.0,0.0
+500,41,Murray Hill,170,14,0.0,0.0
+500,41,Murray Hill,170,15,0.0,0.0
+500,41,Murray Hill,170,16,0.0,0.0
+500,41,Murray Hill,170,17,0.0,0.0
+500,41,Murray Hill,170,18,0.0,0.0
+500,41,Murray Hill,170,19,0.0,0.0
+500,41,Murray Hill,170,20,0.0,0.0
+500,41,Murray Hill,170,21,0.0,0.0
+500,41,Murray Hill,170,22,0.0,0.0
+500,41,Murray Hill,170,23,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,8,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,9,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,10,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,11,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,12,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,13,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,14,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,15,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,16,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,17,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,18,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,19,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,20,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,21,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,22,0.0,0.0
+500,42,Penn Station/Madison Sq West,186,23,0.0,0.0
+500,43,Seaport,209,8,0.022775000000000444,0.004555000000000089
+500,43,Seaport,209,9,0.31228888888888834,0.062457777777777675
+500,43,Seaport,209,10,0.3314861111111127,0.06629722222222253
+500,43,Seaport,209,11,0.1244638888888888,0.02489277777777776
+500,43,Seaport,209,12,0.0,0.0
+500,43,Seaport,209,13,0.0,0.0
+500,43,Seaport,209,14,0.0,0.0
+500,43,Seaport,209,15,0.0,0.0
+500,43,Seaport,209,16,0.0,0.0
+500,43,Seaport,209,17,0.0,0.0
+500,43,Seaport,209,18,0.06356388888888938,0.012712777777777875
+500,43,Seaport,209,19,0.0,0.0
+500,43,Seaport,209,20,0.0,0.0
+500,43,Seaport,209,21,0.0013666666666661816,0.00027333333333323635
+500,43,Seaport,209,22,0.0,0.0
+500,43,Seaport,209,23,0.0,0.0
+500,44,SoHo,211,8,0.0,0.0
+500,44,SoHo,211,9,0.0,0.0
+500,44,SoHo,211,10,0.013069444444445253,0.0026138888888890504
+500,44,SoHo,211,11,0.012574999999999111,0.002514999999999822
+500,44,SoHo,211,12,0.00010833333333317165,2.166666666663433e-05
+500,44,SoHo,211,13,0.0,0.0
+500,44,SoHo,211,14,0.0,0.0
+500,44,SoHo,211,15,0.0,0.0
+500,44,SoHo,211,16,0.0,0.0
+500,44,SoHo,211,17,0.0,0.0
+500,44,SoHo,211,18,0.0,0.0
+500,44,SoHo,211,19,0.0,0.0
+500,44,SoHo,211,20,0.0,0.0
+500,44,SoHo,211,21,0.0,0.0
+500,44,SoHo,211,22,0.0,0.0
+500,44,SoHo,211,23,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,8,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,9,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,10,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,11,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,12,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,13,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,14,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,15,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,16,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,17,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,18,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,19,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,20,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,21,0.0,0.0
+500,45,Stuy Town/Peter Cooper Village,224,22,0.005766666666665212,0.0011533333333330423
+500,45,Stuy Town/Peter Cooper Village,224,23,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,8,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,9,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,10,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,11,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,12,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,13,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,14,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,15,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,16,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,17,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,18,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,19,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,20,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,21,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,22,0.0,0.0
+500,46,Sutton Place/Turtle Bay North,229,23,0.0,0.0
+500,47,Times Sq/Theatre District,230,8,0.0,0.0
+500,47,Times Sq/Theatre District,230,9,0.0,0.0
+500,47,Times Sq/Theatre District,230,10,0.0,0.0
+500,47,Times Sq/Theatre District,230,11,0.0,0.0
+500,47,Times Sq/Theatre District,230,12,0.0,0.0
+500,47,Times Sq/Theatre District,230,13,0.0,0.0
+500,47,Times Sq/Theatre District,230,14,0.0,0.0
+500,47,Times Sq/Theatre District,230,15,0.0,0.0
+500,47,Times Sq/Theatre District,230,16,0.0,0.0
+500,47,Times Sq/Theatre District,230,17,0.0,0.0
+500,47,Times Sq/Theatre District,230,18,0.0,0.0
+500,47,Times Sq/Theatre District,230,19,0.0,0.0
+500,47,Times Sq/Theatre District,230,20,0.0,0.0
+500,47,Times Sq/Theatre District,230,21,0.0,0.0
+500,47,Times Sq/Theatre District,230,22,0.0,0.0
+500,47,Times Sq/Theatre District,230,23,0.0,0.0
+500,48,TriBeCa/Civic Center,231,8,0.07435555555555565,0.01487111111111113
+500,48,TriBeCa/Civic Center,231,9,0.2573166666666657,0.051463333333333146
+500,48,TriBeCa/Civic Center,231,10,0.5443833333333311,0.10887666666666623
+500,48,TriBeCa/Civic Center,231,11,0.18280833333333146,0.03656166666666629
+500,48,TriBeCa/Civic Center,231,12,0.04147222222222101,0.008294444444444202
+500,48,TriBeCa/Civic Center,231,13,0.0,0.0
+500,48,TriBeCa/Civic Center,231,14,0.0,0.0
+500,48,TriBeCa/Civic Center,231,15,0.0,0.0
+500,48,TriBeCa/Civic Center,231,16,0.0,0.0
+500,48,TriBeCa/Civic Center,231,17,0.0,0.0
+500,48,TriBeCa/Civic Center,231,18,0.0,0.0
+500,48,TriBeCa/Civic Center,231,19,0.0,0.0
+500,48,TriBeCa/Civic Center,231,20,0.0,0.0
+500,48,TriBeCa/Civic Center,231,21,0.0,0.0
+500,48,TriBeCa/Civic Center,231,22,0.0,0.0
+500,48,TriBeCa/Civic Center,231,23,0.0,0.0
+500,49,Two Bridges/Seward Park,232,8,0.0,0.0
+500,49,Two Bridges/Seward Park,232,9,0.08805277777777722,0.017610555555555442
+500,49,Two Bridges/Seward Park,232,10,0.08782777777777787,0.017565555555555574
+500,49,Two Bridges/Seward Park,232,11,0.17629166666666707,0.03525833333333341
+500,49,Two Bridges/Seward Park,232,12,0.168544444444443,0.0337088888888886
+500,49,Two Bridges/Seward Park,232,13,0.15057499999999993,0.030114999999999986
+500,49,Two Bridges/Seward Park,232,14,0.1977944444444438,0.03955888888888876
+500,49,Two Bridges/Seward Park,232,15,0.23825277777777754,0.04765055555555551
+500,49,Two Bridges/Seward Park,232,16,0.07259722222222183,0.014519444444444364
+500,49,Two Bridges/Seward Park,232,17,0.01880833333333309,0.003761666666666618
+500,49,Two Bridges/Seward Park,232,18,0.08016388888888995,0.01603277777777799
+500,49,Two Bridges/Seward Park,232,19,0.12429166666666586,0.024858333333333173
+500,49,Two Bridges/Seward Park,232,20,0.35031666666666245,0.07006333333333249
+500,49,Two Bridges/Seward Park,232,21,0.18333333333333335,0.03666666666666667
+500,49,Two Bridges/Seward Park,232,22,0.0,0.0
+500,49,Two Bridges/Seward Park,232,23,0.0,0.0
+500,50,UN/Turtle Bay South,233,8,0.0,0.0
+500,50,UN/Turtle Bay South,233,9,0.0,0.0
+500,50,UN/Turtle Bay South,233,10,0.0,0.0
+500,50,UN/Turtle Bay South,233,11,0.0,0.0
+500,50,UN/Turtle Bay South,233,12,0.0,0.0
+500,50,UN/Turtle Bay South,233,13,0.0,0.0
+500,50,UN/Turtle Bay South,233,14,0.0,0.0
+500,50,UN/Turtle Bay South,233,15,0.0,0.0
+500,50,UN/Turtle Bay South,233,16,0.0,0.0
+500,50,UN/Turtle Bay South,233,17,0.0,0.0
+500,50,UN/Turtle Bay South,233,18,0.0,0.0
+500,50,UN/Turtle Bay South,233,19,0.0,0.0
+500,50,UN/Turtle Bay South,233,20,0.0,0.0
+500,50,UN/Turtle Bay South,233,21,0.0,0.0
+500,50,UN/Turtle Bay South,233,22,0.0,0.0
+500,50,UN/Turtle Bay South,233,23,0.0,0.0
+500,51,Union Sq,234,8,0.0,0.0
+500,51,Union Sq,234,9,0.0,0.0
+500,51,Union Sq,234,10,0.0,0.0
+500,51,Union Sq,234,11,0.0,0.0
+500,51,Union Sq,234,12,0.0,0.0
+500,51,Union Sq,234,13,0.0,0.0
+500,51,Union Sq,234,14,0.0,0.0
+500,51,Union Sq,234,15,0.0,0.0
+500,51,Union Sq,234,16,0.0,0.0
+500,51,Union Sq,234,17,0.0,0.0
+500,51,Union Sq,234,18,0.0,0.0
+500,51,Union Sq,234,19,0.0,0.0
+500,51,Union Sq,234,20,0.0,0.0
+500,51,Union Sq,234,21,0.0,0.0
+500,51,Union Sq,234,22,0.0,0.0
+500,51,Union Sq,234,23,0.0,0.0
+500,52,Upper East Side North,236,8,0.0,0.0
+500,52,Upper East Side North,236,9,0.0,0.0
+500,52,Upper East Side North,236,10,0.0,0.0
+500,52,Upper East Side North,236,11,0.0,0.0
+500,52,Upper East Side North,236,12,0.0,0.0
+500,52,Upper East Side North,236,13,0.0,0.0
+500,52,Upper East Side North,236,14,0.0,0.0
+500,52,Upper East Side North,236,15,0.0,0.0
+500,52,Upper East Side North,236,16,0.0,0.0
+500,52,Upper East Side North,236,17,0.0,0.0
+500,52,Upper East Side North,236,18,0.0,0.0
+500,52,Upper East Side North,236,19,0.0,0.0
+500,52,Upper East Side North,236,20,0.0,0.0
+500,52,Upper East Side North,236,21,0.0,0.0
+500,52,Upper East Side North,236,22,0.0,0.0
+500,52,Upper East Side North,236,23,0.09254722222222174,0.018509444444444346
+500,53,Upper East Side South,237,8,0.0,0.0
+500,53,Upper East Side South,237,9,0.0,0.0
+500,53,Upper East Side South,237,10,0.0,0.0
+500,53,Upper East Side South,237,11,0.0,0.0
+500,53,Upper East Side South,237,12,0.0,0.0
+500,53,Upper East Side South,237,13,0.0,0.0
+500,53,Upper East Side South,237,14,0.0,0.0
+500,53,Upper East Side South,237,15,0.0,0.0
+500,53,Upper East Side South,237,16,0.0,0.0
+500,53,Upper East Side South,237,17,0.0,0.0
+500,53,Upper East Side South,237,18,0.0,0.0
+500,53,Upper East Side South,237,19,0.0,0.0
+500,53,Upper East Side South,237,20,0.0,0.0
+500,53,Upper East Side South,237,21,0.0,0.0
+500,53,Upper East Side South,237,22,0.0,0.0
+500,53,Upper East Side South,237,23,0.0,0.0
+500,54,Upper West Side North,238,8,0.0,0.0
+500,54,Upper West Side North,238,9,0.0,0.0
+500,54,Upper West Side North,238,10,0.0,0.0
+500,54,Upper West Side North,238,11,0.0,0.0
+500,54,Upper West Side North,238,12,0.0,0.0
+500,54,Upper West Side North,238,13,0.0,0.0
+500,54,Upper West Side North,238,14,0.0,0.0
+500,54,Upper West Side North,238,15,0.0,0.0
+500,54,Upper West Side North,238,16,0.0,0.0
+500,54,Upper West Side North,238,17,0.0,0.0
+500,54,Upper West Side North,238,18,0.0,0.0
+500,54,Upper West Side North,238,19,0.05961111111110464,0.011922222222220929
+500,54,Upper West Side North,238,20,0.06477777777777698,0.012955555555555396
+500,54,Upper West Side North,238,21,0.5283916666666684,0.10567833333333368
+500,54,Upper West Side North,238,22,1.1411916666666693,0.22823833333333385
+500,54,Upper West Side North,238,23,1.2665944444444457,0.25331888888888915
+500,55,Upper West Side South,239,8,0.0,0.0
+500,55,Upper West Side South,239,9,0.0,0.0
+500,55,Upper West Side South,239,10,0.0,0.0
+500,55,Upper West Side South,239,11,0.0,0.0
+500,55,Upper West Side South,239,12,0.0,0.0
+500,55,Upper West Side South,239,13,0.0,0.0
+500,55,Upper West Side South,239,14,0.0,0.0
+500,55,Upper West Side South,239,15,0.0,0.0
+500,55,Upper West Side South,239,16,0.0,0.0
+500,55,Upper West Side South,239,17,0.0,0.0
+500,55,Upper West Side South,239,18,0.0,0.0
+500,55,Upper West Side South,239,19,0.0,0.0
+500,55,Upper West Side South,239,20,0.0,0.0
+500,55,Upper West Side South,239,21,0.0,0.0
+500,55,Upper West Side South,239,22,0.0,0.0
+500,55,Upper West Side South,239,23,0.1411611111111173,0.02823222222222346
+500,56,Washington Heights North,243,8,22.0,4.3999999999999995
+500,56,Washington Heights North,243,9,22.319483333333334,4.463896666666667
+500,56,Washington Heights North,243,10,23.83076111111111,4.766152222222222
+500,56,Washington Heights North,243,11,23.286225,4.6572450000000005
+500,56,Washington Heights North,243,12,25.0,5.0
+500,56,Washington Heights North,243,13,25.992019444444445,5.198403888888889
+500,56,Washington Heights North,243,14,26.0,5.2
+500,56,Washington Heights North,243,15,26.044244444444445,5.208848888888888
+500,56,Washington Heights North,243,16,27.42413333333333,5.484826666666666
+500,56,Washington Heights North,243,17,29.51825,5.90365
+500,56,Washington Heights North,243,18,32.083175,6.416634999999999
+500,56,Washington Heights North,243,19,33.00963055555556,6.601926111111112
+500,56,Washington Heights North,243,20,34.388958333333335,6.877791666666668
+500,56,Washington Heights North,243,21,36.718811111111116,7.343762222222224
+500,56,Washington Heights North,243,22,39.750436111111114,7.950087222222223
+500,56,Washington Heights North,243,23,42.32126111111111,8.464252222222223
+500,57,Washington Heights South,244,8,37.398719444444446,7.479743888888889
+500,57,Washington Heights South,244,9,42.24711944444444,8.449423888888887
+500,57,Washington Heights South,244,10,45.26658888888888,9.053317777777776
+500,57,Washington Heights South,244,11,49.00695555555555,9.80139111111111
+500,57,Washington Heights South,244,12,51.88681666666667,10.377363333333333
+500,57,Washington Heights South,244,13,59.31115,11.86223
+500,57,Washington Heights South,244,14,66.66968055555556,13.333936111111111
+500,57,Washington Heights South,244,15,69.09385555555556,13.818771111111113
+500,57,Washington Heights South,244,16,71.70731944444444,14.341463888888887
+500,57,Washington Heights South,244,17,71.78993333333332,14.357986666666664
+500,57,Washington Heights South,244,18,73.73051944444444,14.746103888888888
+500,57,Washington Heights South,244,19,77.34301111111111,15.468602222222222
+500,57,Washington Heights South,244,20,78.04492777777779,15.608985555555558
+500,57,Washington Heights South,244,21,84.37376666666665,16.87475333333333
+500,57,Washington Heights South,244,22,88.30179444444444,17.66035888888889
+500,57,Washington Heights South,244,23,98.10689444444445,19.62137888888889
+500,58,West Chelsea/Hudson Yards,246,8,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,9,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,10,0.01943333333333309,0.003886666666666618
+500,58,West Chelsea/Hudson Yards,246,11,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,12,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,13,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,14,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,15,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,16,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,17,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,18,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,19,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,20,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,21,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,22,0.0,0.0
+500,58,West Chelsea/Hudson Yards,246,23,0.0,0.0
+500,59,West Village,249,8,0.0,0.0
+500,59,West Village,249,9,0.0,0.0
+500,59,West Village,249,10,0.007477777777777293,0.0014955555555554584
+500,59,West Village,249,11,0.014091666666665534,0.002818333333333107
+500,59,West Village,249,12,0.0,0.0
+500,59,West Village,249,13,0.0,0.0
+500,59,West Village,249,14,0.0,0.0
+500,59,West Village,249,15,0.0,0.0
+500,59,West Village,249,16,0.0,0.0
+500,59,West Village,249,17,0.0,0.0
+500,59,West Village,249,18,0.0,0.0
+500,59,West Village,249,19,0.0,0.0
+500,59,West Village,249,20,0.0,0.0
+500,59,West Village,249,21,0.0,0.0
+500,59,West Village,249,22,0.0,0.0
+500,59,West Village,249,23,0.0,0.0
+500,60,World Trade Center,261,8,0.0,0.0
+500,60,World Trade Center,261,9,0.17396666666666533,0.034793333333333065
+500,60,World Trade Center,261,10,0.5974444444444452,0.11948888888888905
+500,60,World Trade Center,261,11,0.5446083333333344,0.10892166666666687
+500,60,World Trade Center,261,12,0.1174722222222206,0.02349444444444412
+500,60,World Trade Center,261,13,0.0,0.0
+500,60,World Trade Center,261,14,0.0,0.0
+500,60,World Trade Center,261,15,0.0,0.0
+500,60,World Trade Center,261,16,0.009775000000000646,0.0019550000000001294
+500,60,World Trade Center,261,17,0.0,0.0
+500,60,World Trade Center,261,18,0.0037305555555536152,0.0007461111111107231
+500,60,World Trade Center,261,19,0.0,0.0
+500,60,World Trade Center,261,20,0.0,0.0
+500,60,World Trade Center,261,21,0.0,0.0
+500,60,World Trade Center,261,22,0.0,0.0
+500,60,World Trade Center,261,23,0.024797222222223355,0.0049594444444446715
+500,61,Yorkville East,262,8,0.0,0.0
+500,61,Yorkville East,262,9,0.0,0.0
+500,61,Yorkville East,262,10,0.0,0.0
+500,61,Yorkville East,262,11,0.0,0.0
+500,61,Yorkville East,262,12,0.0,0.0
+500,61,Yorkville East,262,13,0.0,0.0
+500,61,Yorkville East,262,14,0.0,0.0
+500,61,Yorkville East,262,15,0.0,0.0
+500,61,Yorkville East,262,16,0.0,0.0
+500,61,Yorkville East,262,17,0.0,0.0
+500,61,Yorkville East,262,18,0.0,0.0
+500,61,Yorkville East,262,19,0.0,0.0
+500,61,Yorkville East,262,20,0.0,0.0
+500,61,Yorkville East,262,21,0.03145833333333334,0.006291666666666668
+500,61,Yorkville East,262,22,0.030491666666663756,0.006098333333332751
+500,61,Yorkville East,262,23,0.07131944444444444,0.014263888888888887
+500,62,Yorkville West,263,8,0.0,0.0
+500,62,Yorkville West,263,9,0.0,0.0
+500,62,Yorkville West,263,10,0.0,0.0
+500,62,Yorkville West,263,11,0.0,0.0
+500,62,Yorkville West,263,12,0.0,0.0
+500,62,Yorkville West,263,13,0.011941666666666101,0.0023883333333332203
+500,62,Yorkville West,263,14,0.0,0.0
+500,62,Yorkville West,263,15,0.0,0.0
+500,62,Yorkville West,263,16,0.0,0.0
+500,62,Yorkville West,263,17,0.0,0.0
+500,62,Yorkville West,263,18,0.0,0.0
+500,62,Yorkville West,263,19,0.0,0.0
+500,62,Yorkville West,263,20,0.0,0.0
+500,62,Yorkville West,263,21,0.0026277777777795564,0.0005255555555559113
+500,62,Yorkville West,263,22,0.0,0.0
+500,62,Yorkville West,263,23,0.009097222222222222,0.0018194444444444443
+1000,0,Alphabet City,4,8,0.0,0.0
+1000,0,Alphabet City,4,9,0.03250833333333301,0.003250833333333301
+1000,0,Alphabet City,4,10,0.3265583333333335,0.03265583333333335
+1000,0,Alphabet City,4,11,0.8550666666666661,0.08550666666666662
+1000,0,Alphabet City,4,12,0.5675111111111114,0.05675111111111115
+1000,0,Alphabet City,4,13,4.094872222222224,0.40948722222222245
+1000,0,Alphabet City,4,14,1.308833333333332,0.13088333333333318
+1000,0,Alphabet City,4,15,0.7748611111111132,0.07748611111111132
+1000,0,Alphabet City,4,16,3.038324999999998,0.3038324999999998
+1000,0,Alphabet City,4,17,0.8732944444444447,0.08732944444444447
+1000,0,Alphabet City,4,18,0.7070444444444406,0.07070444444444406
+1000,0,Alphabet City,4,19,2.325797222222225,0.2325797222222225
+1000,0,Alphabet City,4,20,0.710575000000002,0.07105750000000019
+1000,0,Alphabet City,4,21,0.033780555555555716,0.003378055555555571
+1000,0,Alphabet City,4,22,0.004622222222222061,0.00046222222222220606
+1000,0,Alphabet City,4,23,0.0,0.0
+1000,1,Battery Park,12,8,14.233333333333333,1.4233333333333331
+1000,1,Battery Park,12,9,12.050336111111111,1.205033611111111
+1000,1,Battery Park,12,10,12.277338888888888,1.227733888888889
+1000,1,Battery Park,12,11,10.414333333333335,1.0414333333333334
+1000,1,Battery Park,12,12,6.992172222222223,0.6992172222222223
+1000,1,Battery Park,12,13,7.667272222222222,0.7667272222222221
+1000,1,Battery Park,12,14,6.008333333333333,0.6008333333333332
+1000,1,Battery Park,12,15,3.041563888888888,0.3041563888888888
+1000,1,Battery Park,12,16,0.08333333333333333,0.008333333333333333
+1000,1,Battery Park,12,17,0.21383888888888883,0.021383888888888883
+1000,1,Battery Park,12,18,0.0,0.0
+1000,1,Battery Park,12,19,0.0,0.0
+1000,1,Battery Park,12,20,0.0,0.0
+1000,1,Battery Park,12,21,0.0,0.0
+1000,1,Battery Park,12,22,0.0,0.0
+1000,1,Battery Park,12,23,0.0,0.0
+1000,2,Battery Park City,13,8,1.7704722222222191,0.1770472222222219
+1000,2,Battery Park City,13,9,4.948044444444444,0.49480444444444444
+1000,2,Battery Park City,13,10,15.335769444444447,1.5335769444444447
+1000,2,Battery Park City,13,11,18.837744444444436,1.8837744444444435
+1000,2,Battery Park City,13,12,16.604747222222223,1.6604747222222223
+1000,2,Battery Park City,13,13,25.04222222222223,2.504222222222223
+1000,2,Battery Park City,13,14,21.922752777777774,2.192275277777777
+1000,2,Battery Park City,13,15,15.424277777777776,1.5424277777777777
+1000,2,Battery Park City,13,16,14.555244444444448,1.4555244444444446
+1000,2,Battery Park City,13,17,2.619755555555556,0.2619755555555556
+1000,2,Battery Park City,13,18,0.03167222222222335,0.0031672222222223346
+1000,2,Battery Park City,13,19,0.06916944444444298,0.006916944444444298
+1000,2,Battery Park City,13,20,0.003130555555556687,0.0003130555555556687
+1000,2,Battery Park City,13,21,0.0,0.0
+1000,2,Battery Park City,13,22,0.0,0.0
+1000,2,Battery Park City,13,23,0.0,0.0
+1000,3,Bloomingdale,24,8,0.0019666666666671518,0.00019666666666671518
+1000,3,Bloomingdale,24,9,0.0,0.0
+1000,3,Bloomingdale,24,10,0.021872222222221658,0.002187222222222166
+1000,3,Bloomingdale,24,11,0.09135555555555483,0.009135555555555484
+1000,3,Bloomingdale,24,12,0.0,0.0
+1000,3,Bloomingdale,24,13,0.0,0.0
+1000,3,Bloomingdale,24,14,0.10245833333333496,0.010245833333333496
+1000,3,Bloomingdale,24,15,0.057824999999999516,0.005782499999999952
+1000,3,Bloomingdale,24,16,0.3043388888888896,0.03043388888888896
+1000,3,Bloomingdale,24,17,0.8706055555555556,0.08706055555555557
+1000,3,Bloomingdale,24,18,0.8315722222222232,0.08315722222222231
+1000,3,Bloomingdale,24,19,2.544411111111105,0.2544411111111105
+1000,3,Bloomingdale,24,20,6.567297222222219,0.6567297222222219
+1000,3,Bloomingdale,24,21,14.027536111111118,1.4027536111111119
+1000,3,Bloomingdale,24,22,19.092880555555556,1.9092880555555556
+1000,3,Bloomingdale,24,23,23.11533055555556,2.311533055555556
+1000,4,Central Harlem,41,8,0.3074388888888896,0.030743888888888956
+1000,4,Central Harlem,41,9,0.009344444444444282,0.0009344444444444283
+1000,4,Central Harlem,41,10,0.6842555555555555,0.06842555555555555
+1000,4,Central Harlem,41,11,1.80037777777778,0.180037777777778
+1000,4,Central Harlem,41,12,1.0221388888888883,0.10221388888888881
+1000,4,Central Harlem,41,13,0.4208472222222229,0.042084722222222294
+1000,4,Central Harlem,41,14,0.9894638888888908,0.09894638888888907
+1000,4,Central Harlem,41,15,0.6320444444444467,0.06320444444444467
+1000,4,Central Harlem,41,16,3.0375166666666664,0.30375166666666664
+1000,4,Central Harlem,41,17,1.7574388888888908,0.17574388888888906
+1000,4,Central Harlem,41,18,5.228497222222222,0.5228497222222221
+1000,4,Central Harlem,41,19,6.712583333333333,0.6712583333333333
+1000,4,Central Harlem,41,20,12.557702777777784,1.2557702777777784
+1000,4,Central Harlem,41,21,19.109872222222215,1.9109872222222217
+1000,4,Central Harlem,41,22,25.776358333333334,2.577635833333334
+1000,4,Central Harlem,41,23,31.130927777777767,3.113092777777777
+1000,5,Central Harlem North,42,8,28.57210277777778,2.857210277777778
+1000,5,Central Harlem North,42,9,24.52735277777778,2.452735277777778
+1000,5,Central Harlem North,42,10,22.769233333333336,2.276923333333334
+1000,5,Central Harlem North,42,11,22.645113888888893,2.2645113888888893
+1000,5,Central Harlem North,42,12,24.68793888888889,2.468793888888889
+1000,5,Central Harlem North,42,13,22.81221111111111,2.2812211111111114
+1000,5,Central Harlem North,42,14,21.467786111111113,2.1467786111111113
+1000,5,Central Harlem North,42,15,24.57075,2.4570749999999997
+1000,5,Central Harlem North,42,16,32.160244444444444,3.2160244444444444
+1000,5,Central Harlem North,42,17,38.34560555555555,3.834560555555555
+1000,5,Central Harlem North,42,18,41.30035555555556,4.130035555555557
+1000,5,Central Harlem North,42,19,49.571625,4.957162499999999
+1000,5,Central Harlem North,42,20,55.01135277777778,5.501135277777778
+1000,5,Central Harlem North,42,21,63.20487222222223,6.320487222222222
+1000,5,Central Harlem North,42,22,69.40910277777778,6.940910277777777
+1000,5,Central Harlem North,42,23,74.64850277777776,7.464850277777776
+1000,6,Central Park,43,8,0.025,0.0025
+1000,6,Central Park,43,9,0.011888888888889698,0.0011888888888889697
+1000,6,Central Park,43,10,0.041436111111110625,0.004143611111111062
+1000,6,Central Park,43,11,0.6669944444444446,0.06669944444444445
+1000,6,Central Park,43,12,0.8762583333333351,0.08762583333333351
+1000,6,Central Park,43,13,0.22321111111111044,0.022321111111111045
+1000,6,Central Park,43,14,0.4599416666666689,0.04599416666666689
+1000,6,Central Park,43,15,0.02147222222222101,0.0021472222222221012
+1000,6,Central Park,43,16,0.2780333333333308,0.02780333333333308
+1000,6,Central Park,43,17,0.06111944444444412,0.006111944444444412
+1000,6,Central Park,43,18,0.33083888888889,0.033083888888889
+1000,6,Central Park,43,19,0.9759305555555572,0.09759305555555571
+1000,6,Central Park,43,20,3.0363166666666603,0.3036316666666661
+1000,6,Central Park,43,21,4.362024999999999,0.43620249999999994
+1000,6,Central Park,43,22,3.1792583333333337,0.3179258333333334
+1000,6,Central Park,43,23,4.243844444444448,0.42438444444444473
+1000,7,Chinatown,45,8,0.075,0.0075
+1000,7,Chinatown,45,9,0.11300555555555447,0.011300555555555447
+1000,7,Chinatown,45,10,1.3782666666666674,0.13782666666666674
+1000,7,Chinatown,45,11,2.109038888888889,0.21090388888888892
+1000,7,Chinatown,45,12,2.8216722222222232,0.2821672222222223
+1000,7,Chinatown,45,13,4.913622222222221,0.4913622222222221
+1000,7,Chinatown,45,14,4.523208333333332,0.4523208333333332
+1000,7,Chinatown,45,15,4.334519444444443,0.43345194444444435
+1000,7,Chinatown,45,16,6.506886111111111,0.6506886111111112
+1000,7,Chinatown,45,17,2.290972222222222,0.2290972222222222
+1000,7,Chinatown,45,18,0.25813333333333305,0.025813333333333306
+1000,7,Chinatown,45,19,0.07272499999999936,0.007272499999999935
+1000,7,Chinatown,45,20,0.008333333333333333,0.0008333333333333334
+1000,7,Chinatown,45,21,0.0010972222222214137,0.00010972222222214138
+1000,7,Chinatown,45,22,0.0,0.0
+1000,7,Chinatown,45,23,0.0,0.0
+1000,8,Clinton East,48,8,0.02855277777777701,0.002855277777777701
+1000,8,Clinton East,48,9,0.022027777777776564,0.0022027777777776565
+1000,8,Clinton East,48,10,0.016588888888889212,0.0016588888888889213
+1000,8,Clinton East,48,11,0.0,0.0
+1000,8,Clinton East,48,12,0.0,0.0
+1000,8,Clinton East,48,13,0.0,0.0
+1000,8,Clinton East,48,14,0.0,0.0
+1000,8,Clinton East,48,15,0.0,0.0
+1000,8,Clinton East,48,16,0.0,0.0
+1000,8,Clinton East,48,17,0.0,0.0
+1000,8,Clinton East,48,18,0.0,0.0
+1000,8,Clinton East,48,19,0.0,0.0
+1000,8,Clinton East,48,20,0.0,0.0
+1000,8,Clinton East,48,21,0.0,0.0
+1000,8,Clinton East,48,22,0.0,0.0
+1000,8,Clinton East,48,23,0.0,0.0
+1000,9,Clinton West,50,8,0.0,0.0
+1000,9,Clinton West,50,9,0.10351666666666663,0.010351666666666664
+1000,9,Clinton West,50,10,0.0,0.0
+1000,9,Clinton West,50,11,0.0,0.0
+1000,9,Clinton West,50,12,0.0,0.0
+1000,9,Clinton West,50,13,0.0,0.0
+1000,9,Clinton West,50,14,0.0,0.0
+1000,9,Clinton West,50,15,0.0,0.0
+1000,9,Clinton West,50,16,0.0,0.0
+1000,9,Clinton West,50,17,0.0,0.0
+1000,9,Clinton West,50,18,0.0,0.0
+1000,9,Clinton West,50,19,0.0,0.0
+1000,9,Clinton West,50,20,0.0,0.0
+1000,9,Clinton West,50,21,0.0,0.0
+1000,9,Clinton West,50,22,0.0,0.0
+1000,9,Clinton West,50,23,0.0,0.0
+1000,10,East Chelsea,68,8,0.05169444444444404,0.005169444444444404
+1000,10,East Chelsea,68,9,1.2342472222222183,0.12342472222222182
+1000,10,East Chelsea,68,10,1.0882583333333342,0.10882583333333341
+1000,10,East Chelsea,68,11,0.8959694444444419,0.08959694444444419
+1000,10,East Chelsea,68,12,0.11520555555555499,0.0115205555555555
+1000,10,East Chelsea,68,13,0.0375361111111124,0.0037536111111112396
+1000,10,East Chelsea,68,14,0.0,0.0
+1000,10,East Chelsea,68,15,0.0,0.0
+1000,10,East Chelsea,68,16,0.0,0.0
+1000,10,East Chelsea,68,17,0.0,0.0
+1000,10,East Chelsea,68,18,0.0,0.0
+1000,10,East Chelsea,68,19,0.0,0.0
+1000,10,East Chelsea,68,20,0.0,0.0
+1000,10,East Chelsea,68,21,0.0,0.0
+1000,10,East Chelsea,68,22,0.0,0.0
+1000,10,East Chelsea,68,23,0.0,0.0
+1000,11,East Harlem North,74,8,34.18657777777778,3.4186577777777774
+1000,11,East Harlem North,74,9,20.19288888888888,2.0192888888888882
+1000,11,East Harlem North,74,10,15.040977777777782,1.5040977777777782
+1000,11,East Harlem North,74,11,15.896647222222224,1.5896647222222222
+1000,11,East Harlem North,74,12,16.77918888888889,1.677918888888889
+1000,11,East Harlem North,74,13,16.998730555555554,1.6998730555555552
+1000,11,East Harlem North,74,14,21.508508333333328,2.1508508333333327
+1000,11,East Harlem North,74,15,18.740008333333336,1.8740008333333336
+1000,11,East Harlem North,74,16,19.970783333333333,1.9970783333333333
+1000,11,East Harlem North,74,17,20.859625,2.0859625
+1000,11,East Harlem North,74,18,29.536947222222217,2.9536947222222216
+1000,11,East Harlem North,74,19,47.62391111111111,4.7623911111111115
+1000,11,East Harlem North,74,20,65.90526944444443,6.590526944444443
+1000,11,East Harlem North,74,21,83.73046666666667,8.373046666666667
+1000,11,East Harlem North,74,22,97.39522777777779,9.739522777777779
+1000,11,East Harlem North,74,23,104.40395833333334,10.440395833333334
+1000,12,East Harlem South,75,8,3.9237,0.39237000000000005
+1000,12,East Harlem South,75,9,0.005672222222221737,0.0005672222222221738
+1000,12,East Harlem South,75,10,0.13330000000000128,0.013330000000000128
+1000,12,East Harlem South,75,11,0.11593055555555717,0.011593055555555717
+1000,12,East Harlem South,75,12,1.1091333333333389,0.11091333333333388
+1000,12,East Harlem South,75,13,1.0880111111111082,0.10880111111111082
+1000,12,East Harlem South,75,14,0.23589444444444682,0.023589444444444684
+1000,12,East Harlem South,75,15,0.2366472222222223,0.02366472222222223
+1000,12,East Harlem South,75,16,0.39297777777777604,0.039297777777777605
+1000,12,East Harlem South,75,17,0.00013055555555587894,1.3055555555587895e-05
+1000,12,East Harlem South,75,18,1.8666694444444452,0.1866669444444445
+1000,12,East Harlem South,75,19,5.877555555555551,0.587755555555555
+1000,12,East Harlem South,75,20,19.655969444444437,1.9655969444444439
+1000,12,East Harlem South,75,21,16.38350555555556,1.638350555555556
+1000,12,East Harlem South,75,22,16.65553333333333,1.665553333333333
+1000,12,East Harlem South,75,23,18.561130555555554,1.8561130555555554
+1000,13,East Village,79,8,0.0,0.0
+1000,13,East Village,79,9,0.0,0.0
+1000,13,East Village,79,10,0.1269499999999991,0.01269499999999991
+1000,13,East Village,79,11,0.5438444444444435,0.05438444444444434
+1000,13,East Village,79,12,4.778050000000001,0.47780500000000015
+1000,13,East Village,79,13,2.5898777777777813,0.25898777777777815
+1000,13,East Village,79,14,0.643675000000001,0.0643675000000001
+1000,13,East Village,79,15,0.6074583333333288,0.060745833333332874
+1000,13,East Village,79,16,0.3281055555555536,0.03281055555555536
+1000,13,East Village,79,17,0.21213055555555507,0.02121305555555551
+1000,13,East Village,79,18,0.29886111111110547,0.029886111111110548
+1000,13,East Village,79,19,0.3819222222222218,0.038192222222222176
+1000,13,East Village,79,20,0.09885277777778458,0.009885277777778458
+1000,13,East Village,79,21,0.0,0.0
+1000,13,East Village,79,22,0.0,0.0
+1000,13,East Village,79,23,0.0,0.0
+1000,14,Financial District North,87,8,22.727997222222225,2.2727997222222225
+1000,14,Financial District North,87,9,30.97934444444444,3.097934444444444
+1000,14,Financial District North,87,10,39.49730000000001,3.9497300000000015
+1000,14,Financial District North,87,11,39.84183888888888,3.9841838888888876
+1000,14,Financial District North,87,12,36.23293888888889,3.6232938888888886
+1000,14,Financial District North,87,13,23.614827777777776,2.361482777777778
+1000,14,Financial District North,87,14,19.858375,1.9858374999999997
+1000,14,Financial District North,87,15,20.098794444444444,2.009879444444444
+1000,14,Financial District North,87,16,20.78774722222222,2.0787747222222217
+1000,14,Financial District North,87,17,15.78139166666666,1.5781391666666662
+1000,14,Financial District North,87,18,2.678891666666665,0.2678891666666665
+1000,14,Financial District North,87,19,0.0,0.0
+1000,14,Financial District North,87,20,0.0,0.0
+1000,14,Financial District North,87,21,0.0,0.0
+1000,14,Financial District North,87,22,0.005252777777778748,0.0005252777777778748
+1000,14,Financial District North,87,23,0.0289111111111116,0.00289111111111116
+1000,15,Financial District South,88,8,17.56773888888889,1.7567738888888889
+1000,15,Financial District South,88,9,30.057280555555558,3.0057280555555557
+1000,15,Financial District South,88,10,45.03776111111111,4.503776111111111
+1000,15,Financial District South,88,11,63.316361111111114,6.331636111111111
+1000,15,Financial District South,88,12,67.51153333333335,6.751153333333335
+1000,15,Financial District South,88,13,67.39339722222223,6.7393397222222235
+1000,15,Financial District South,88,14,59.523494444444445,5.952349444444445
+1000,15,Financial District South,88,15,55.255900000000004,5.52559
+1000,15,Financial District South,88,16,47.62085,4.762085
+1000,15,Financial District South,88,17,39.64470000000001,3.9644700000000004
+1000,15,Financial District South,88,18,4.108069444444445,0.41080694444444454
+1000,15,Financial District South,88,19,0.0,0.0
+1000,15,Financial District South,88,20,0.0,0.0
+1000,15,Financial District South,88,21,0.035508333333333815,0.0035508333333333815
+1000,15,Financial District South,88,22,0.0,0.0
+1000,15,Financial District South,88,23,0.0,0.0
+1000,16,Flatiron,90,8,0.0,0.0
+1000,16,Flatiron,90,9,0.08115833333333486,0.008115833333333487
+1000,16,Flatiron,90,10,0.0,0.0
+1000,16,Flatiron,90,11,0.06650555555555508,0.006650555555555508
+1000,16,Flatiron,90,12,0.08181666666666489,0.008181666666666488
+1000,16,Flatiron,90,13,0.005361111111111919,0.0005361111111111919
+1000,16,Flatiron,90,14,0.0,0.0
+1000,16,Flatiron,90,15,0.0,0.0
+1000,16,Flatiron,90,16,0.0,0.0
+1000,16,Flatiron,90,17,0.0,0.0
+1000,16,Flatiron,90,18,0.0,0.0
+1000,16,Flatiron,90,19,0.0,0.0
+1000,16,Flatiron,90,20,0.0,0.0
+1000,16,Flatiron,90,21,0.0,0.0
+1000,16,Flatiron,90,22,0.0,0.0
+1000,16,Flatiron,90,23,0.0,0.0
+1000,17,Garment District,100,8,0.00608611111111107,0.000608611111111107
+1000,17,Garment District,100,9,0.7705138888888885,0.07705138888888885
+1000,17,Garment District,100,10,0.0,0.0
+1000,17,Garment District,100,11,0.0,0.0
+1000,17,Garment District,100,12,0.0,0.0
+1000,17,Garment District,100,13,0.0,0.0
+1000,17,Garment District,100,14,0.0,0.0
+1000,17,Garment District,100,15,0.0,0.0
+1000,17,Garment District,100,16,0.0,0.0
+1000,17,Garment District,100,17,0.0,0.0
+1000,17,Garment District,100,18,0.0,0.0
+1000,17,Garment District,100,19,0.0,0.0
+1000,17,Garment District,100,20,0.0,0.0
+1000,17,Garment District,100,21,0.0,0.0
+1000,17,Garment District,100,22,0.0,0.0
+1000,17,Garment District,100,23,0.0,0.0
+1000,18,Gramercy,107,8,0.0,0.0
+1000,18,Gramercy,107,9,0.07311388888888865,0.007311388888888865
+1000,18,Gramercy,107,10,0.03614722222222352,0.0036147222222223515
+1000,18,Gramercy,107,11,0.0,0.0
+1000,18,Gramercy,107,12,0.3843138888888926,0.038431388888889265
+1000,18,Gramercy,107,13,0.04535555555555523,0.004535555555555524
+1000,18,Gramercy,107,14,0.0,0.0
+1000,18,Gramercy,107,15,0.0,0.0
+1000,18,Gramercy,107,16,0.00878333333333204,0.000878333333333204
+1000,18,Gramercy,107,17,0.0,0.0
+1000,18,Gramercy,107,18,0.0,0.0
+1000,18,Gramercy,107,19,0.00879722222222578,0.000879722222222578
+1000,18,Gramercy,107,20,0.0,0.0
+1000,18,Gramercy,107,21,0.0,0.0
+1000,18,Gramercy,107,22,0.0,0.0
+1000,18,Gramercy,107,23,0.0,0.0
+1000,19,Greenwich Village North,113,8,0.019897222222222507,0.0019897222222222503
+1000,19,Greenwich Village North,113,9,0.030711111111112483,0.0030711111111112483
+1000,19,Greenwich Village North,113,10,0.3058083333333323,0.03058083333333323
+1000,19,Greenwich Village North,113,11,0.32931388888888863,0.032931388888888864
+1000,19,Greenwich Village North,113,12,4.242949999999998,0.4242949999999998
+1000,19,Greenwich Village North,113,13,0.18094444444444688,0.018094444444444687
+1000,19,Greenwich Village North,113,14,0.0668888888888897,0.00668888888888897
+1000,19,Greenwich Village North,113,15,0.0010666666666656966,0.00010666666666656966
+1000,19,Greenwich Village North,113,16,0.06999444444444533,0.006999444444444533
+1000,19,Greenwich Village North,113,17,0.0,0.0
+1000,19,Greenwich Village North,113,18,0.0,0.0
+1000,19,Greenwich Village North,113,19,0.0,0.0
+1000,19,Greenwich Village North,113,20,0.0,0.0
+1000,19,Greenwich Village North,113,21,0.0,0.0
+1000,19,Greenwich Village North,113,22,0.0,0.0
+1000,19,Greenwich Village North,113,23,0.0,0.0
+1000,20,Greenwich Village South,114,8,0.019083333333333535,0.0019083333333333534
+1000,20,Greenwich Village South,114,9,0.031277777777779396,0.0031277777777779397
+1000,20,Greenwich Village South,114,10,0.6705249999999978,0.06705249999999978
+1000,20,Greenwich Village South,114,11,2.6737027777777747,0.26737027777777744
+1000,20,Greenwich Village South,114,12,4.93727777777778,0.493727777777778
+1000,20,Greenwich Village South,114,13,1.6503472222222204,0.16503472222222204
+1000,20,Greenwich Village South,114,14,0.6185944444444431,0.061859444444444314
+1000,20,Greenwich Village South,114,15,0.862697222222224,0.0862697222222224
+1000,20,Greenwich Village South,114,16,0.16465833333333244,0.016465833333333242
+1000,20,Greenwich Village South,114,17,0.007855555555555232,0.0007855555555555232
+1000,20,Greenwich Village South,114,18,0.0,0.0
+1000,20,Greenwich Village South,114,19,0.0,0.0
+1000,20,Greenwich Village South,114,20,0.0,0.0
+1000,20,Greenwich Village South,114,21,0.0,0.0
+1000,20,Greenwich Village South,114,22,0.0,0.0
+1000,20,Greenwich Village South,114,23,0.0,0.0
+1000,21,Hamilton Heights,116,8,41.91162777777778,4.191162777777778
+1000,21,Hamilton Heights,116,9,41.11666666666666,4.111666666666666
+1000,21,Hamilton Heights,116,10,37.83152777777778,3.7831527777777776
+1000,21,Hamilton Heights,116,11,39.07913055555555,3.907913055555555
+1000,21,Hamilton Heights,116,12,40.14978055555555,4.014978055555555
+1000,21,Hamilton Heights,116,13,43.846202777777776,4.384620277777778
+1000,21,Hamilton Heights,116,14,46.125249999999994,4.612524999999999
+1000,21,Hamilton Heights,116,15,46.95719444444444,4.695719444444444
+1000,21,Hamilton Heights,116,16,49.20896111111111,4.9208961111111105
+1000,21,Hamilton Heights,116,17,55.16770555555556,5.5167705555555555
+1000,21,Hamilton Heights,116,18,58.92739444444444,5.892739444444444
+1000,21,Hamilton Heights,116,19,63.535386111111116,6.353538611111112
+1000,21,Hamilton Heights,116,20,68.52382777777778,6.852382777777779
+1000,21,Hamilton Heights,116,21,70.92825277777777,7.092825277777777
+1000,21,Hamilton Heights,116,22,69.56023333333334,6.956023333333334
+1000,21,Hamilton Heights,116,23,68.41065555555555,6.841065555555555
+1000,22,Highbridge Park,120,8,14.0,1.4000000000000001
+1000,22,Highbridge Park,120,9,14.0,1.4000000000000001
+1000,22,Highbridge Park,120,10,14.521158333333332,1.4521158333333333
+1000,22,Highbridge Park,120,11,15.676188888888888,1.5676188888888887
+1000,22,Highbridge Park,120,12,16.0,1.6
+1000,22,Highbridge Park,120,13,16.0,1.6
+1000,22,Highbridge Park,120,14,16.0,1.6
+1000,22,Highbridge Park,120,15,16.389905555555558,1.6389905555555555
+1000,22,Highbridge Park,120,16,17.0,1.7000000000000002
+1000,22,Highbridge Park,120,17,17.913363888888888,1.7913363888888887
+1000,22,Highbridge Park,120,18,18.0,1.7999999999999998
+1000,22,Highbridge Park,120,19,18.0,1.7999999999999998
+1000,22,Highbridge Park,120,20,18.0,1.7999999999999998
+1000,22,Highbridge Park,120,21,18.0,1.7999999999999998
+1000,22,Highbridge Park,120,22,18.0,1.7999999999999998
+1000,22,Highbridge Park,120,23,18.0,1.7999999999999998
+1000,23,Hudson Sq,125,8,0.44793333333333274,0.044793333333333275
+1000,23,Hudson Sq,125,9,0.602622222222222,0.060262222222222196
+1000,23,Hudson Sq,125,10,2.0604916666666657,0.20604916666666656
+1000,23,Hudson Sq,125,11,5.907794444444443,0.5907794444444443
+1000,23,Hudson Sq,125,12,0.976166666666666,0.0976166666666666
+1000,23,Hudson Sq,125,13,0.7758111111111107,0.07758111111111107
+1000,23,Hudson Sq,125,14,0.6393777777777784,0.06393777777777784
+1000,23,Hudson Sq,125,15,0.9225666666666661,0.09225666666666661
+1000,23,Hudson Sq,125,16,0.1549555555555566,0.01549555555555566
+1000,23,Hudson Sq,125,17,0.010941666666666506,0.0010941666666666506
+1000,23,Hudson Sq,125,18,0.0,0.0
+1000,23,Hudson Sq,125,19,0.0,0.0
+1000,23,Hudson Sq,125,20,0.0,0.0
+1000,23,Hudson Sq,125,21,0.0,0.0
+1000,23,Hudson Sq,125,22,0.0,0.0
+1000,23,Hudson Sq,125,23,0.0,0.0
+1000,24,Inwood,127,8,21.0,2.1
+1000,24,Inwood,127,9,20.90159166666667,2.0901591666666666
+1000,24,Inwood,127,10,21.0,2.1
+1000,24,Inwood,127,11,21.0,2.1
+1000,24,Inwood,127,12,21.140238888888888,2.1140238888888887
+1000,24,Inwood,127,13,22.94081388888889,2.294081388888889
+1000,24,Inwood,127,14,22.508333333333333,2.250833333333333
+1000,24,Inwood,127,15,21.420497222222224,2.1420497222222226
+1000,24,Inwood,127,16,21.537891666666667,2.1537891666666664
+1000,24,Inwood,127,17,22.183411111111113,2.2183411111111115
+1000,24,Inwood,127,18,23.36868333333333,2.336868333333333
+1000,24,Inwood,127,19,26.366772222222217,2.6366772222222217
+1000,24,Inwood,127,20,29.440836111111107,2.9440836111111106
+1000,24,Inwood,127,21,30.95479166666667,3.095479166666667
+1000,24,Inwood,127,22,34.393630555555546,3.4393630555555545
+1000,24,Inwood,127,23,38.57606111111111,3.8576061111111106
+1000,25,Inwood Hill Park,128,8,16.0,1.6
+1000,25,Inwood Hill Park,128,9,16.0,1.6
+1000,25,Inwood Hill Park,128,10,16.0,1.6
+1000,25,Inwood Hill Park,128,11,16.0,1.6
+1000,25,Inwood Hill Park,128,12,16.0,1.6
+1000,25,Inwood Hill Park,128,13,16.0,1.6
+1000,25,Inwood Hill Park,128,14,16.0,1.6
+1000,25,Inwood Hill Park,128,15,16.0,1.6
+1000,25,Inwood Hill Park,128,16,16.0,1.6
+1000,25,Inwood Hill Park,128,17,16.0,1.6
+1000,25,Inwood Hill Park,128,18,16.0,1.6
+1000,25,Inwood Hill Park,128,19,16.0,1.6
+1000,25,Inwood Hill Park,128,20,16.0,1.6
+1000,25,Inwood Hill Park,128,21,16.0,1.6
+1000,25,Inwood Hill Park,128,22,16.0,1.6
+1000,25,Inwood Hill Park,128,23,16.0,1.6
+1000,26,Kips Bay,137,8,0.030249999999999395,0.0030249999999999396
+1000,26,Kips Bay,137,9,0.9203083333333335,0.09203083333333335
+1000,26,Kips Bay,137,10,0.3360972222222214,0.03360972222222214
+1000,26,Kips Bay,137,11,0.003074999999999919,0.0003074999999999919
+1000,26,Kips Bay,137,12,0.15408333333333252,0.015408333333333251
+1000,26,Kips Bay,137,13,0.06923611111111111,0.006923611111111111
+1000,26,Kips Bay,137,14,0.10065000000000104,0.010065000000000105
+1000,26,Kips Bay,137,15,0.0,0.0
+1000,26,Kips Bay,137,16,0.010461111111112082,0.001046111111111208
+1000,26,Kips Bay,137,17,0.0,0.0
+1000,26,Kips Bay,137,18,0.0,0.0
+1000,26,Kips Bay,137,19,0.0,0.0
+1000,26,Kips Bay,137,20,0.0,0.0
+1000,26,Kips Bay,137,21,0.0,0.0
+1000,26,Kips Bay,137,22,0.0,0.0
+1000,26,Kips Bay,137,23,0.0,0.0
+1000,27,Lenox Hill East,140,8,0.0,0.0
+1000,27,Lenox Hill East,140,9,0.0,0.0
+1000,27,Lenox Hill East,140,10,0.0,0.0
+1000,27,Lenox Hill East,140,11,0.06881944444444445,0.006881944444444444
+1000,27,Lenox Hill East,140,12,0.0,0.0
+1000,27,Lenox Hill East,140,13,0.0,0.0
+1000,27,Lenox Hill East,140,14,0.0,0.0
+1000,27,Lenox Hill East,140,15,0.0,0.0
+1000,27,Lenox Hill East,140,16,0.0,0.0
+1000,27,Lenox Hill East,140,17,0.0,0.0
+1000,27,Lenox Hill East,140,18,0.0,0.0
+1000,27,Lenox Hill East,140,19,0.02717777777778085,0.002717777777778085
+1000,27,Lenox Hill East,140,20,0.0,0.0
+1000,27,Lenox Hill East,140,21,0.0,0.0
+1000,27,Lenox Hill East,140,22,0.0,0.0
+1000,27,Lenox Hill East,140,23,0.02147777777777972,0.002147777777777972
+1000,28,Lenox Hill West,141,8,0.0,0.0
+1000,28,Lenox Hill West,141,9,0.0,0.0
+1000,28,Lenox Hill West,141,10,0.0,0.0
+1000,28,Lenox Hill West,141,11,0.0,0.0
+1000,28,Lenox Hill West,141,12,0.0,0.0
+1000,28,Lenox Hill West,141,13,0.0,0.0
+1000,28,Lenox Hill West,141,14,0.0,0.0
+1000,28,Lenox Hill West,141,15,0.0,0.0
+1000,28,Lenox Hill West,141,16,0.0,0.0
+1000,28,Lenox Hill West,141,17,0.0,0.0
+1000,28,Lenox Hill West,141,18,0.0,0.0
+1000,28,Lenox Hill West,141,19,0.029833333333331716,0.0029833333333331713
+1000,28,Lenox Hill West,141,20,0.0,0.0
+1000,28,Lenox Hill West,141,21,0.0,0.0
+1000,28,Lenox Hill West,141,22,0.012849999999998545,0.0012849999999998546
+1000,28,Lenox Hill West,141,23,0.0,0.0
+1000,29,Lincoln Square East,142,8,0.0,0.0
+1000,29,Lincoln Square East,142,9,0.0,0.0
+1000,29,Lincoln Square East,142,10,0.0,0.0
+1000,29,Lincoln Square East,142,11,0.0,0.0
+1000,29,Lincoln Square East,142,12,0.0,0.0
+1000,29,Lincoln Square East,142,13,0.0,0.0
+1000,29,Lincoln Square East,142,14,0.0,0.0
+1000,29,Lincoln Square East,142,15,0.0,0.0
+1000,29,Lincoln Square East,142,16,0.0,0.0
+1000,29,Lincoln Square East,142,17,0.0,0.0
+1000,29,Lincoln Square East,142,18,0.0,0.0
+1000,29,Lincoln Square East,142,19,0.0,0.0
+1000,29,Lincoln Square East,142,20,0.0,0.0
+1000,29,Lincoln Square East,142,21,0.0,0.0
+1000,29,Lincoln Square East,142,22,0.0,0.0
+1000,29,Lincoln Square East,142,23,0.0,0.0
+1000,30,Lincoln Square West,143,8,0.0,0.0
+1000,30,Lincoln Square West,143,9,0.0,0.0
+1000,30,Lincoln Square West,143,10,0.002716666666666343,0.00027166666666663433
+1000,30,Lincoln Square West,143,11,0.0,0.0
+1000,30,Lincoln Square West,143,12,0.0,0.0
+1000,30,Lincoln Square West,143,13,0.0,0.0
+1000,30,Lincoln Square West,143,14,0.0,0.0
+1000,30,Lincoln Square West,143,15,0.0,0.0
+1000,30,Lincoln Square West,143,16,0.0,0.0
+1000,30,Lincoln Square West,143,17,0.0,0.0
+1000,30,Lincoln Square West,143,18,0.0,0.0
+1000,30,Lincoln Square West,143,19,0.0,0.0
+1000,30,Lincoln Square West,143,20,0.0,0.0
+1000,30,Lincoln Square West,143,21,0.0,0.0
+1000,30,Lincoln Square West,143,22,0.0,0.0
+1000,30,Lincoln Square West,143,23,0.0,0.0
+1000,31,Little Italy/NoLiTa,144,8,0.05385555555555584,0.0053855555555555835
+1000,31,Little Italy/NoLiTa,144,9,0.1346777777777768,0.013467777777777683
+1000,31,Little Italy/NoLiTa,144,10,0.8636638888888896,0.08636638888888895
+1000,31,Little Italy/NoLiTa,144,11,3.0340166666666657,0.30340166666666657
+1000,31,Little Italy/NoLiTa,144,12,2.1965138888888887,0.21965138888888885
+1000,31,Little Italy/NoLiTa,144,13,4.780555555555557,0.4780555555555557
+1000,31,Little Italy/NoLiTa,144,14,2.615400000000002,0.2615400000000002
+1000,31,Little Italy/NoLiTa,144,15,1.9289750000000032,0.1928975000000003
+1000,31,Little Italy/NoLiTa,144,16,0.5952277777777798,0.05952277777777798
+1000,31,Little Italy/NoLiTa,144,17,0.21582222222221997,0.021582222222221996
+1000,31,Little Italy/NoLiTa,144,18,0.0,0.0
+1000,31,Little Italy/NoLiTa,144,19,0.01372500000000097,0.0013725000000000972
+1000,31,Little Italy/NoLiTa,144,20,0.0,0.0
+1000,31,Little Italy/NoLiTa,144,21,0.0,0.0
+1000,31,Little Italy/NoLiTa,144,22,0.0,0.0
+1000,31,Little Italy/NoLiTa,144,23,0.0,0.0
+1000,32,Lower East Side,148,8,0.0072527777777779395,0.000725277777777794
+1000,32,Lower East Side,148,9,0.010358333333333575,0.0010358333333333573
+1000,32,Lower East Side,148,10,0.1743944444444464,0.017439444444444643
+1000,32,Lower East Side,148,11,1.246519444444447,0.12465194444444469
+1000,32,Lower East Side,148,12,1.6415361111111124,0.16415361111111124
+1000,32,Lower East Side,148,13,3.5781527777777775,0.3578152777777777
+1000,32,Lower East Side,148,14,0.45877499999999705,0.0458774999999997
+1000,32,Lower East Side,148,15,3.0575527777777785,0.3057552777777779
+1000,32,Lower East Side,148,16,1.5855777777777782,0.15855777777777783
+1000,32,Lower East Side,148,17,0.25247500000000295,0.025247500000000294
+1000,32,Lower East Side,148,18,0.06780000000000047,0.006780000000000047
+1000,32,Lower East Side,148,19,0.050422222222223353,0.005042222222222336
+1000,32,Lower East Side,148,20,0.01839722222222109,0.001839722222222109
+1000,32,Lower East Side,148,21,0.0,0.0
+1000,32,Lower East Side,148,22,0.0,0.0
+1000,32,Lower East Side,148,23,0.009097222222222222,0.0009097222222222221
+1000,33,Manhattan Valley,151,8,0.0,0.0
+1000,33,Manhattan Valley,151,9,0.0,0.0
+1000,33,Manhattan Valley,151,10,0.0,0.0
+1000,33,Manhattan Valley,151,11,0.0,0.0
+1000,33,Manhattan Valley,151,12,0.002794444444443798,0.0002794444444443798
+1000,33,Manhattan Valley,151,13,0.133338888888888,0.0133338888888888
+1000,33,Manhattan Valley,151,14,0.010052777777778424,0.0010052777777778423
+1000,33,Manhattan Valley,151,15,0.09861388888888946,0.009861388888888946
+1000,33,Manhattan Valley,151,16,0.15908888888888717,0.015908888888888716
+1000,33,Manhattan Valley,151,17,2.841113888888889,0.2841113888888889
+1000,33,Manhattan Valley,151,18,0.2561527777777782,0.025615277777777817
+1000,33,Manhattan Valley,151,19,4.439480555555551,0.4439480555555551
+1000,33,Manhattan Valley,151,20,22.534911111111104,2.2534911111111104
+1000,33,Manhattan Valley,151,21,48.705191666666664,4.870519166666666
+1000,33,Manhattan Valley,151,22,66.09444166666667,6.609444166666667
+1000,33,Manhattan Valley,151,23,83.76472222222222,8.37647222222222
+1000,34,Manhattanville,152,8,25.687083333333337,2.568708333333334
+1000,34,Manhattanville,152,9,15.995655555555553,1.5995655555555555
+1000,34,Manhattanville,152,10,12.766666666666666,1.2766666666666666
+1000,34,Manhattanville,152,11,9.823597222222222,0.9823597222222223
+1000,34,Manhattanville,152,12,8.028847222222222,0.8028847222222222
+1000,34,Manhattanville,152,13,4.479094444444444,0.4479094444444444
+1000,34,Manhattanville,152,14,2.931408333333333,0.2931408333333333
+1000,34,Manhattanville,152,15,2.3885388888888883,0.2388538888888888
+1000,34,Manhattanville,152,16,1.8584666666666676,0.18584666666666677
+1000,34,Manhattanville,152,17,1.1468833333333333,0.11468833333333332
+1000,34,Manhattanville,152,18,2.6592527777777772,0.2659252777777777
+1000,34,Manhattanville,152,19,1.8756611111111166,0.18756611111111166
+1000,34,Manhattanville,152,20,4.134344444444444,0.41343444444444444
+1000,34,Manhattanville,152,21,5.695972222222222,0.5695972222222222
+1000,34,Manhattanville,152,22,8.196366666666666,0.8196366666666667
+1000,34,Manhattanville,152,23,12.118402777777783,1.2118402777777784
+1000,35,Meatpacking/West Village West,158,8,0.2780361111111112,0.02780361111111112
+1000,35,Meatpacking/West Village West,158,9,0.055205555555554994,0.005520555555555499
+1000,35,Meatpacking/West Village West,158,10,1.8952666666666689,0.1895266666666669
+1000,35,Meatpacking/West Village West,158,11,4.473613888888889,0.44736138888888893
+1000,35,Meatpacking/West Village West,158,12,0.2899333333333319,0.02899333333333319
+1000,35,Meatpacking/West Village West,158,13,0.2857222222222238,0.028572222222222384
+1000,35,Meatpacking/West Village West,158,14,0.660616666666667,0.0660616666666667
+1000,35,Meatpacking/West Village West,158,15,0.02238611111111014,0.0022386111111110138
+1000,35,Meatpacking/West Village West,158,16,0.0,0.0
+1000,35,Meatpacking/West Village West,158,17,0.0,0.0
+1000,35,Meatpacking/West Village West,158,18,0.0,0.0
+1000,35,Meatpacking/West Village West,158,19,0.09880833333333107,0.009880833333333106
+1000,35,Meatpacking/West Village West,158,20,0.0,0.0
+1000,35,Meatpacking/West Village West,158,21,0.0,0.0
+1000,35,Meatpacking/West Village West,158,22,0.0,0.0
+1000,35,Meatpacking/West Village West,158,23,0.0,0.0
+1000,36,Midtown Center,161,8,95.39251944444446,9.539251944444446
+1000,36,Midtown Center,161,9,62.225658333333335,6.222565833333333
+1000,36,Midtown Center,161,10,17.861558333333335,1.7861558333333336
+1000,36,Midtown Center,161,11,0.0,0.0
+1000,36,Midtown Center,161,12,0.0,0.0
+1000,36,Midtown Center,161,13,0.0,0.0
+1000,36,Midtown Center,161,14,0.0,0.0
+1000,36,Midtown Center,161,15,0.0,0.0
+1000,36,Midtown Center,161,16,0.0,0.0
+1000,36,Midtown Center,161,17,0.0,0.0
+1000,36,Midtown Center,161,18,0.0,0.0
+1000,36,Midtown Center,161,19,0.0,0.0
+1000,36,Midtown Center,161,20,0.0,0.0
+1000,36,Midtown Center,161,21,0.0,0.0
+1000,36,Midtown Center,161,22,0.0,0.0
+1000,36,Midtown Center,161,23,0.0,0.0
+1000,37,Midtown East,162,8,13.708375000000006,1.3708375000000006
+1000,37,Midtown East,162,9,11.714174999999996,1.1714174999999996
+1000,37,Midtown East,162,10,7.891277777777779,0.7891277777777779
+1000,37,Midtown East,162,11,0.029105555555555232,0.002910555555555523
+1000,37,Midtown East,162,12,0.0,0.0
+1000,37,Midtown East,162,13,0.0,0.0
+1000,37,Midtown East,162,14,0.0,0.0
+1000,37,Midtown East,162,15,0.0,0.0
+1000,37,Midtown East,162,16,0.0,0.0
+1000,37,Midtown East,162,17,0.0,0.0
+1000,37,Midtown East,162,18,0.0,0.0
+1000,37,Midtown East,162,19,0.0,0.0
+1000,37,Midtown East,162,20,0.0,0.0
+1000,37,Midtown East,162,21,0.0,0.0
+1000,37,Midtown East,162,22,0.0,0.0
+1000,37,Midtown East,162,23,0.0,0.0
+1000,38,Midtown North,163,8,0.849874999999999,0.08498749999999991
+1000,38,Midtown North,163,9,0.17231666666666767,0.017231666666666767
+1000,38,Midtown North,163,10,0.16131666666666408,0.01613166666666641
+1000,38,Midtown North,163,11,0.0,0.0
+1000,38,Midtown North,163,12,0.0,0.0
+1000,38,Midtown North,163,13,0.0,0.0
+1000,38,Midtown North,163,14,0.0,0.0
+1000,38,Midtown North,163,15,0.0,0.0
+1000,38,Midtown North,163,16,0.0,0.0
+1000,38,Midtown North,163,17,0.0,0.0
+1000,38,Midtown North,163,18,0.0,0.0
+1000,38,Midtown North,163,19,0.0,0.0
+1000,38,Midtown North,163,20,0.0,0.0
+1000,38,Midtown North,163,21,0.0,0.0
+1000,38,Midtown North,163,22,0.0,0.0
+1000,38,Midtown North,163,23,0.0,0.0
+1000,39,Midtown South,164,8,0.06118333333333289,0.006118333333333289
+1000,39,Midtown South,164,9,0.21840833333333448,0.021840833333333448
+1000,39,Midtown South,164,10,0.2892361111111091,0.02892361111111091
+1000,39,Midtown South,164,11,0.0,0.0
+1000,39,Midtown South,164,12,0.0,0.0
+1000,39,Midtown South,164,13,0.0,0.0
+1000,39,Midtown South,164,14,0.0,0.0
+1000,39,Midtown South,164,15,0.0,0.0
+1000,39,Midtown South,164,16,0.0,0.0
+1000,39,Midtown South,164,17,0.0,0.0
+1000,39,Midtown South,164,18,0.0,0.0
+1000,39,Midtown South,164,19,0.0,0.0
+1000,39,Midtown South,164,20,0.0,0.0
+1000,39,Midtown South,164,21,0.0,0.0
+1000,39,Midtown South,164,22,0.0,0.0
+1000,39,Midtown South,164,23,0.0,0.0
+1000,40,Morningside Heights,166,8,1.461897222222223,0.1461897222222223
+1000,40,Morningside Heights,166,9,1.1719833333333352,0.11719833333333353
+1000,40,Morningside Heights,166,10,0.5730111111111122,0.057301111111111226
+1000,40,Morningside Heights,166,11,0.9244138888888888,0.09244138888888888
+1000,40,Morningside Heights,166,12,0.7564277777777797,0.07564277777777798
+1000,40,Morningside Heights,166,13,0.48851111111111095,0.048851111111111095
+1000,40,Morningside Heights,166,14,1.8478388888888908,0.18478388888888908
+1000,40,Morningside Heights,166,15,2.0562722222222205,0.20562722222222207
+1000,40,Morningside Heights,166,16,1.297294444444443,0.1297294444444443
+1000,40,Morningside Heights,166,17,3.492594444444448,0.3492594444444448
+1000,40,Morningside Heights,166,18,2.8078777777777866,0.28078777777777864
+1000,40,Morningside Heights,166,19,2.194588888888886,0.2194588888888886
+1000,40,Morningside Heights,166,20,3.9648944444444467,0.39648944444444467
+1000,40,Morningside Heights,166,21,8.702875000000002,0.8702875000000002
+1000,40,Morningside Heights,166,22,11.719824999999998,1.1719824999999997
+1000,40,Morningside Heights,166,23,20.82127777777778,2.082127777777778
+1000,41,Murray Hill,170,8,0.6870555555555549,0.06870555555555549
+1000,41,Murray Hill,170,9,2.8208944444444395,0.28208944444444395
+1000,41,Murray Hill,170,10,1.8675777777777778,0.18675777777777777
+1000,41,Murray Hill,170,11,0.0,0.0
+1000,41,Murray Hill,170,12,0.0,0.0
+1000,41,Murray Hill,170,13,0.0,0.0
+1000,41,Murray Hill,170,14,0.0,0.0
+1000,41,Murray Hill,170,15,0.0,0.0
+1000,41,Murray Hill,170,16,0.0,0.0
+1000,41,Murray Hill,170,17,0.0,0.0
+1000,41,Murray Hill,170,18,0.0,0.0
+1000,41,Murray Hill,170,19,0.0,0.0
+1000,41,Murray Hill,170,20,0.0,0.0
+1000,41,Murray Hill,170,21,0.0,0.0
+1000,41,Murray Hill,170,22,0.0,0.0
+1000,41,Murray Hill,170,23,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,8,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,9,0.02454722222222295,0.0024547222222222947
+1000,42,Penn Station/Madison Sq West,186,10,0.038644444444443156,0.0038644444444443154
+1000,42,Penn Station/Madison Sq West,186,11,0.0019027777777773736,0.00019027777777773735
+1000,42,Penn Station/Madison Sq West,186,12,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,13,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,14,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,15,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,16,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,17,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,18,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,19,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,20,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,21,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,22,0.0,0.0
+1000,42,Penn Station/Madison Sq West,186,23,0.0,0.0
+1000,43,Seaport,209,8,11.081969444444445,1.1081969444444446
+1000,43,Seaport,209,9,7.55844722222222,0.755844722222222
+1000,43,Seaport,209,10,4.494274999999999,0.44942749999999987
+1000,43,Seaport,209,11,6.124680555555555,0.6124680555555555
+1000,43,Seaport,209,12,8.263558333333332,0.8263558333333332
+1000,43,Seaport,209,13,9.477519444444443,0.9477519444444443
+1000,43,Seaport,209,14,8.063597222222223,0.8063597222222222
+1000,43,Seaport,209,15,5.007408333333332,0.5007408333333332
+1000,43,Seaport,209,16,6.778036111111112,0.6778036111111112
+1000,43,Seaport,209,17,6.644511111111113,0.6644511111111113
+1000,43,Seaport,209,18,0.12990833333333288,0.012990833333333287
+1000,43,Seaport,209,19,0.0,0.0
+1000,43,Seaport,209,20,0.0,0.0
+1000,43,Seaport,209,21,0.0,0.0
+1000,43,Seaport,209,22,0.0,0.0
+1000,43,Seaport,209,23,0.0,0.0
+1000,44,SoHo,211,8,0.01699722222222186,0.0016997222222221858
+1000,44,SoHo,211,9,0.19060833333333393,0.019060833333333395
+1000,44,SoHo,211,10,1.7547444444444447,0.17547444444444446
+1000,44,SoHo,211,11,3.4475250000000024,0.34475250000000024
+1000,44,SoHo,211,12,4.498305555555556,0.44983055555555557
+1000,44,SoHo,211,13,2.6897472222222194,0.26897472222222196
+1000,44,SoHo,211,14,2.068866666666666,0.20688666666666664
+1000,44,SoHo,211,15,0.7192388888888874,0.07192388888888873
+1000,44,SoHo,211,16,0.24433333333333496,0.024433333333333494
+1000,44,SoHo,211,17,0.052749999999998375,0.005274999999999837
+1000,44,SoHo,211,18,0.0,0.0
+1000,44,SoHo,211,19,0.0,0.0
+1000,44,SoHo,211,20,0.0,0.0
+1000,44,SoHo,211,21,0.0,0.0
+1000,44,SoHo,211,22,0.0,0.0
+1000,44,SoHo,211,23,0.0,0.0
+1000,45,Stuy Town/Peter Cooper Village,224,8,0.0,0.0
+1000,45,Stuy Town/Peter Cooper Village,224,9,0.11322777777777648,0.011322777777777649
+1000,45,Stuy Town/Peter Cooper Village,224,10,0.06837222222222206,0.0068372222222222055
+1000,45,Stuy Town/Peter Cooper Village,224,11,0.02276944444444477,0.002276944444444477
+1000,45,Stuy Town/Peter Cooper Village,224,12,0.40489722222222146,0.04048972222222214
+1000,45,Stuy Town/Peter Cooper Village,224,13,0.04393611111111063,0.004393611111111063
+1000,45,Stuy Town/Peter Cooper Village,224,14,0.14383611111111047,0.014383611111111047
+1000,45,Stuy Town/Peter Cooper Village,224,15,0.0,0.0
+1000,45,Stuy Town/Peter Cooper Village,224,16,0.44566666666666704,0.0445666666666667
+1000,45,Stuy Town/Peter Cooper Village,224,17,0.6185722222222223,0.06185722222222224
+1000,45,Stuy Town/Peter Cooper Village,224,18,0.019936111111112244,0.0019936111111112246
+1000,45,Stuy Town/Peter Cooper Village,224,19,0.10564444444444639,0.010564444444444638
+1000,45,Stuy Town/Peter Cooper Village,224,20,0.04119722222222158,0.004119722222222158
+1000,45,Stuy Town/Peter Cooper Village,224,21,0.0,0.0
+1000,45,Stuy Town/Peter Cooper Village,224,22,0.013066666666664888,0.0013066666666664887
+1000,45,Stuy Town/Peter Cooper Village,224,23,0.006561111111109817,0.0006561111111109817
+1000,46,Sutton Place/Turtle Bay North,229,8,0.12975277777777794,0.012975277777777794
+1000,46,Sutton Place/Turtle Bay North,229,9,0.03186388888889066,0.0031863888888890666
+1000,46,Sutton Place/Turtle Bay North,229,10,0.06303055555555652,0.006303055555555653
+1000,46,Sutton Place/Turtle Bay North,229,11,0.025411111111112,0.0025411111111112
+1000,46,Sutton Place/Turtle Bay North,229,12,0.05763611111111055,0.0057636111111110545
+1000,46,Sutton Place/Turtle Bay North,229,13,0.025522222222221495,0.0025522222222221494
+1000,46,Sutton Place/Turtle Bay North,229,14,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,15,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,16,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,17,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,18,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,19,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,20,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,21,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,22,0.0,0.0
+1000,46,Sutton Place/Turtle Bay North,229,23,0.0,0.0
+1000,47,Times Sq/Theatre District,230,8,1.4241166666666665,0.14241166666666666
+1000,47,Times Sq/Theatre District,230,9,0.9035499999999956,0.09035499999999956
+1000,47,Times Sq/Theatre District,230,10,0.09329999999999927,0.009329999999999927
+1000,47,Times Sq/Theatre District,230,11,0.0,0.0
+1000,47,Times Sq/Theatre District,230,12,0.0,0.0
+1000,47,Times Sq/Theatre District,230,13,0.0,0.0
+1000,47,Times Sq/Theatre District,230,14,0.0,0.0
+1000,47,Times Sq/Theatre District,230,15,0.0,0.0
+1000,47,Times Sq/Theatre District,230,16,0.0,0.0
+1000,47,Times Sq/Theatre District,230,17,0.0,0.0
+1000,47,Times Sq/Theatre District,230,18,0.0,0.0
+1000,47,Times Sq/Theatre District,230,19,0.0,0.0
+1000,47,Times Sq/Theatre District,230,20,0.0,0.0
+1000,47,Times Sq/Theatre District,230,21,0.0,0.0
+1000,47,Times Sq/Theatre District,230,22,0.0,0.0
+1000,47,Times Sq/Theatre District,230,23,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,8,1.131002777777777,0.1131002777777777
+1000,48,TriBeCa/Civic Center,231,9,10.531999999999996,1.0531999999999997
+1000,48,TriBeCa/Civic Center,231,10,23.678327777777778,2.3678327777777777
+1000,48,TriBeCa/Civic Center,231,11,23.99942222222222,2.3999422222222218
+1000,48,TriBeCa/Civic Center,231,12,24.138266666666663,2.413826666666666
+1000,48,TriBeCa/Civic Center,231,13,23.637150000000005,2.3637150000000005
+1000,48,TriBeCa/Civic Center,231,14,20.87628333333334,2.087628333333334
+1000,48,TriBeCa/Civic Center,231,15,15.941077777777778,1.5941077777777777
+1000,48,TriBeCa/Civic Center,231,16,10.69929722222222,1.0699297222222222
+1000,48,TriBeCa/Civic Center,231,17,1.554861111111111,0.1554861111111111
+1000,48,TriBeCa/Civic Center,231,18,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,19,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,20,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,21,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,22,0.0,0.0
+1000,48,TriBeCa/Civic Center,231,23,0.0,0.0
+1000,49,Two Bridges/Seward Park,232,8,0.7333333333333334,0.07333333333333333
+1000,49,Two Bridges/Seward Park,232,9,0.0611694444444442,0.0061169444444444205
+1000,49,Two Bridges/Seward Park,232,10,0.782655555555557,0.0782655555555557
+1000,49,Two Bridges/Seward Park,232,11,0.5953666666666666,0.05953666666666666
+1000,49,Two Bridges/Seward Park,232,12,3.0859972222222236,0.3085997222222224
+1000,49,Two Bridges/Seward Park,232,13,5.508458333333331,0.550845833333333
+1000,49,Two Bridges/Seward Park,232,14,7.3416694444444435,0.7341669444444443
+1000,49,Two Bridges/Seward Park,232,15,11.874561111111111,1.1874561111111113
+1000,49,Two Bridges/Seward Park,232,16,18.379836111111107,1.8379836111111107
+1000,49,Two Bridges/Seward Park,232,17,24.564508333333333,2.4564508333333333
+1000,49,Two Bridges/Seward Park,232,18,15.924030555555555,1.5924030555555555
+1000,49,Two Bridges/Seward Park,232,19,18.820019444444437,1.8820019444444436
+1000,49,Two Bridges/Seward Park,232,20,7.907769444444446,0.7907769444444445
+1000,49,Two Bridges/Seward Park,232,21,0.9937194444444443,0.09937194444444443
+1000,49,Two Bridges/Seward Park,232,22,0.0,0.0
+1000,49,Two Bridges/Seward Park,232,23,0.06360833333333075,0.006360833333333075
+1000,50,UN/Turtle Bay South,233,8,5.383186111111112,0.5383186111111111
+1000,50,UN/Turtle Bay South,233,9,4.2560916666666655,0.42560916666666654
+1000,50,UN/Turtle Bay South,233,10,4.971955555555555,0.4971955555555555
+1000,50,UN/Turtle Bay South,233,11,0.0993222222222236,0.00993222222222236
+1000,50,UN/Turtle Bay South,233,12,0.0,0.0
+1000,50,UN/Turtle Bay South,233,13,0.0,0.0
+1000,50,UN/Turtle Bay South,233,14,0.009927777777777211,0.0009927777777777212
+1000,50,UN/Turtle Bay South,233,15,0.0,0.0
+1000,50,UN/Turtle Bay South,233,16,0.021508333333333414,0.0021508333333333414
+1000,50,UN/Turtle Bay South,233,17,0.009811111111111031,0.0009811111111111032
+1000,50,UN/Turtle Bay South,233,18,0.0,0.0
+1000,50,UN/Turtle Bay South,233,19,0.0,0.0
+1000,50,UN/Turtle Bay South,233,20,0.0,0.0
+1000,50,UN/Turtle Bay South,233,21,0.0,0.0
+1000,50,UN/Turtle Bay South,233,22,0.0,0.0
+1000,50,UN/Turtle Bay South,233,23,0.0,0.0
+1000,51,Union Sq,234,8,0.03294444444444404,0.0032944444444444037
+1000,51,Union Sq,234,9,1.5643666666666611,0.1564366666666661
+1000,51,Union Sq,234,10,0.44449444444444053,0.044449444444444056
+1000,51,Union Sq,234,11,0.0,0.0
+1000,51,Union Sq,234,12,1.1451777777777756,0.11451777777777757
+1000,51,Union Sq,234,13,0.0,0.0
+1000,51,Union Sq,234,14,0.0,0.0
+1000,51,Union Sq,234,15,0.0,0.0
+1000,51,Union Sq,234,16,0.0,0.0
+1000,51,Union Sq,234,17,0.0,0.0
+1000,51,Union Sq,234,18,0.0,0.0
+1000,51,Union Sq,234,19,0.0,0.0
+1000,51,Union Sq,234,20,0.0,0.0
+1000,51,Union Sq,234,21,0.0,0.0
+1000,51,Union Sq,234,22,0.0,0.0
+1000,51,Union Sq,234,23,0.0,0.0
+1000,52,Upper East Side North,236,8,0.0,0.0
+1000,52,Upper East Side North,236,9,0.0,0.0
+1000,52,Upper East Side North,236,10,0.0,0.0
+1000,52,Upper East Side North,236,11,0.017355555555556446,0.0017355555555556446
+1000,52,Upper East Side North,236,12,0.0,0.0
+1000,52,Upper East Side North,236,13,0.0020916666666663435,0.00020916666666663438
+1000,52,Upper East Side North,236,14,0.00708055555555499,0.0007080555555554989
+1000,52,Upper East Side North,236,15,0.0,0.0
+1000,52,Upper East Side North,236,16,0.0,0.0
+1000,52,Upper East Side North,236,17,0.0,0.0
+1000,52,Upper East Side North,236,18,0.0,0.0
+1000,52,Upper East Side North,236,19,1.9769861111111051,0.1976986111111105
+1000,52,Upper East Side North,236,20,1.6454777777777738,0.16454777777777738
+1000,52,Upper East Side North,236,21,0.18701666666666925,0.018701666666666925
+1000,52,Upper East Side North,236,22,0.29564999999999897,0.029564999999999897
+1000,52,Upper East Side North,236,23,0.28749722222222374,0.028749722222222374
+1000,53,Upper East Side South,237,8,0.04259166666666614,0.004259166666666614
+1000,53,Upper East Side South,237,9,0.005361111111111919,0.0005361111111111919
+1000,53,Upper East Side South,237,10,0.0,0.0
+1000,53,Upper East Side South,237,11,0.0,0.0
+1000,53,Upper East Side South,237,12,0.0,0.0
+1000,53,Upper East Side South,237,13,0.0,0.0
+1000,53,Upper East Side South,237,14,0.0,0.0
+1000,53,Upper East Side South,237,15,0.0,0.0
+1000,53,Upper East Side South,237,16,0.0,0.0
+1000,53,Upper East Side South,237,17,0.0,0.0
+1000,53,Upper East Side South,237,18,0.0,0.0
+1000,53,Upper East Side South,237,19,0.0,0.0
+1000,53,Upper East Side South,237,20,0.0,0.0
+1000,53,Upper East Side South,237,21,0.0,0.0
+1000,53,Upper East Side South,237,22,0.0,0.0
+1000,53,Upper East Side South,237,23,0.0,0.0
+1000,54,Upper West Side North,238,8,0.0,0.0
+1000,54,Upper West Side North,238,9,0.0,0.0
+1000,54,Upper West Side North,238,10,0.0,0.0
+1000,54,Upper West Side North,238,11,0.0,0.0
+1000,54,Upper West Side North,238,12,0.0,0.0
+1000,54,Upper West Side North,238,13,0.00436666666666699,0.000436666666666699
+1000,54,Upper West Side North,238,14,0.006025000000000647,0.0006025000000000647
+1000,54,Upper West Side North,238,15,0.0,0.0
+1000,54,Upper West Side North,238,16,0.015644444444442344,0.0015644444444442344
+1000,54,Upper West Side North,238,17,0.5494694444444415,0.054946944444444146
+1000,54,Upper West Side North,238,18,0.2478777777777739,0.02478777777777739
+1000,54,Upper West Side North,238,19,5.334683333333346,0.5334683333333345
+1000,54,Upper West Side North,238,20,16.155213888888884,1.6155213888888884
+1000,54,Upper West Side North,238,21,17.460402777777777,1.7460402777777777
+1000,54,Upper West Side North,238,22,17.60470277777777,1.760470277777777
+1000,54,Upper West Side North,238,23,11.745811111111111,1.174581111111111
+1000,55,Upper West Side South,239,8,0.0,0.0
+1000,55,Upper West Side South,239,9,0.0,0.0
+1000,55,Upper West Side South,239,10,0.0,0.0
+1000,55,Upper West Side South,239,11,0.0,0.0
+1000,55,Upper West Side South,239,12,0.02664444444444396,0.002664444444444396
+1000,55,Upper West Side South,239,13,0.1865722222222232,0.018657222222222318
+1000,55,Upper West Side South,239,14,0.0016361111111109494,0.00016361111111109496
+1000,55,Upper West Side South,239,15,0.0,0.0
+1000,55,Upper West Side South,239,16,0.0004500000000007276,4.500000000007276e-05
+1000,55,Upper West Side South,239,17,0.05685555555555564,0.0056855555555555635
+1000,55,Upper West Side South,239,18,0.11142499999999725,0.011142499999999726
+1000,55,Upper West Side South,239,19,0.10292777777777601,0.0102927777777776
+1000,55,Upper West Side South,239,20,0.25314166666666604,0.025314166666666606
+1000,55,Upper West Side South,239,21,0.19966388888889114,0.019966388888889113
+1000,55,Upper West Side South,239,22,0.08456111111111063,0.008456111111111064
+1000,55,Upper West Side South,239,23,0.41624722222222366,0.04162472222222237
+1000,56,Washington Heights North,243,8,30.0,3.0
+1000,56,Washington Heights North,243,9,30.406269444444444,3.0406269444444445
+1000,56,Washington Heights North,243,10,31.83076111111111,3.1830761111111103
+1000,56,Washington Heights North,243,11,31.198869444444444,3.1198869444444446
+1000,56,Washington Heights North,243,12,32.0,3.2
+1000,56,Washington Heights North,243,13,33.32078055555556,3.3320780555555563
+1000,56,Washington Heights North,243,14,34.01869722222222,3.401869722222222
+1000,56,Washington Heights North,243,15,36.0047,3.60047
+1000,56,Washington Heights North,243,16,38.39661388888889,3.8396613888888895
+1000,56,Washington Heights North,243,17,41.56784722222222,4.156784722222222
+1000,56,Washington Heights North,243,18,44.92025,4.492025
+1000,56,Washington Heights North,243,19,48.97493888888889,4.8974938888888895
+1000,56,Washington Heights North,243,20,52.55318055555556,5.255318055555556
+1000,56,Washington Heights North,243,21,58.22821944444444,5.822821944444445
+1000,56,Washington Heights North,243,22,62.55038888888889,6.2550388888888895
+1000,56,Washington Heights North,243,23,67.40844166666668,6.740844166666668
+1000,57,Washington Heights South,244,8,51.573030555555555,5.1573030555555555
+1000,57,Washington Heights South,244,9,56.595055555555554,5.659505555555555
+1000,57,Washington Heights South,244,10,62.421500000000016,6.242150000000002
+1000,57,Washington Heights South,244,11,70.8934888888889,7.08934888888889
+1000,57,Washington Heights South,244,12,75.58680555555556,7.558680555555555
+1000,57,Washington Heights South,244,13,87.24421111111111,8.724421111111111
+1000,57,Washington Heights South,244,14,96.68804166666666,9.668804166666668
+1000,57,Washington Heights South,244,15,99.58498888888887,9.958498888888888
+1000,57,Washington Heights South,244,16,105.61448055555556,10.561448055555555
+1000,57,Washington Heights South,244,17,108.83059722222222,10.883059722222223
+1000,57,Washington Heights South,244,18,111.24824444444445,11.124824444444444
+1000,57,Washington Heights South,244,19,116.51835277777778,11.651835277777778
+1000,57,Washington Heights South,244,20,118.16710277777777,11.816710277777776
+1000,57,Washington Heights South,244,21,124.7494611111111,12.47494611111111
+1000,57,Washington Heights South,244,22,128.57883611111112,12.857883611111113
+1000,57,Washington Heights South,244,23,137.97339166666666,13.797339166666667
+1000,58,West Chelsea/Hudson Yards,246,8,0.04046944444444509,0.004046944444444509
+1000,58,West Chelsea/Hudson Yards,246,9,19.00293888888889,1.900293888888889
+1000,58,West Chelsea/Hudson Yards,246,10,60.92659444444444,6.092659444444444
+1000,58,West Chelsea/Hudson Yards,246,11,45.151947222222226,4.515194722222223
+1000,58,West Chelsea/Hudson Yards,246,12,3.61006666666667,0.36100666666666703
+1000,58,West Chelsea/Hudson Yards,246,13,0.0021138888888870295,0.00021138888888870295
+1000,58,West Chelsea/Hudson Yards,246,14,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,15,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,16,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,17,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,18,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,19,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,20,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,21,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,22,0.0,0.0
+1000,58,West Chelsea/Hudson Yards,246,23,0.0,0.0
+1000,59,West Village,249,8,0.1458083333333333,0.014580833333333328
+1000,59,West Village,249,9,0.003791666666667071,0.0003791666666667071
+1000,59,West Village,249,10,0.6991777777777761,0.06991777777777762
+1000,59,West Village,249,11,1.7972833333333311,0.17972833333333313
+1000,59,West Village,249,12,0.42093888888889014,0.042093888888889014
+1000,59,West Village,249,13,0.14193333333333308,0.01419333333333331
+1000,59,West Village,249,14,0.2816500000000007,0.02816500000000007
+1000,59,West Village,249,15,0.11599166666666658,0.011599166666666659
+1000,59,West Village,249,16,0.04084999999999935,0.004084999999999935
+1000,59,West Village,249,17,0.030002777777778343,0.0030002777777778343
+1000,59,West Village,249,18,0.013911111111111596,0.0013911111111111595
+1000,59,West Village,249,19,0.0,0.0
+1000,59,West Village,249,20,0.0,0.0
+1000,59,West Village,249,21,0.0,0.0
+1000,59,West Village,249,22,0.0,0.0
+1000,59,West Village,249,23,0.0,0.0
+1000,60,World Trade Center,261,8,12.920675000000001,1.2920675000000001
+1000,60,World Trade Center,261,9,9.735044444444444,0.9735044444444445
+1000,60,World Trade Center,261,10,10.38373611111111,1.038373611111111
+1000,60,World Trade Center,261,11,14.539452777777779,1.453945277777778
+1000,60,World Trade Center,261,12,16.711955555555555,1.6711955555555553
+1000,60,World Trade Center,261,13,12.967319444444447,1.2967319444444447
+1000,60,World Trade Center,261,14,5.767058333333332,0.5767058333333331
+1000,60,World Trade Center,261,15,6.796699999999998,0.6796699999999998
+1000,60,World Trade Center,261,16,5.058038888888888,0.5058038888888888
+1000,60,World Trade Center,261,17,1.825527777777778,0.1825527777777778
+1000,60,World Trade Center,261,18,0.0,0.0
+1000,60,World Trade Center,261,19,0.0,0.0
+1000,60,World Trade Center,261,20,0.0,0.0
+1000,60,World Trade Center,261,21,0.011133333333333818,0.0011133333333333817
+1000,60,World Trade Center,261,22,0.0,0.0
+1000,60,World Trade Center,261,23,0.0,0.0
+1000,61,Yorkville East,262,8,0.0,0.0
+1000,61,Yorkville East,262,9,0.0,0.0
+1000,61,Yorkville East,262,10,0.0,0.0
+1000,61,Yorkville East,262,11,0.0,0.0
+1000,61,Yorkville East,262,12,0.0,0.0
+1000,61,Yorkville East,262,13,0.0,0.0
+1000,61,Yorkville East,262,14,0.013555555555556365,0.0013555555555556365
+1000,61,Yorkville East,262,15,0.013644444444443151,0.0013644444444443151
+1000,61,Yorkville East,262,16,0.0,0.0
+1000,61,Yorkville East,262,17,0.0020833333333333333,0.00020833333333333335
+1000,61,Yorkville East,262,18,0.009686111111113858,0.0009686111111113859
+1000,61,Yorkville East,262,19,0.3320638888888951,0.033206388888889514
+1000,61,Yorkville East,262,20,2.4670305555555547,0.24670305555555544
+1000,61,Yorkville East,262,21,0.4220944444444427,0.04220944444444427
+1000,61,Yorkville East,262,22,1.0803916666666717,0.10803916666666717
+1000,61,Yorkville East,262,23,0.19914444444444396,0.019914444444444394
+1000,62,Yorkville West,263,8,0.0,0.0
+1000,62,Yorkville West,263,9,0.0,0.0
+1000,62,Yorkville West,263,10,0.0,0.0
+1000,62,Yorkville West,263,11,0.0,0.0
+1000,62,Yorkville West,263,12,0.0,0.0
+1000,62,Yorkville West,263,13,0.027863888888888244,0.0027863888888888244
+1000,62,Yorkville West,263,14,0.0,0.0
+1000,62,Yorkville West,263,15,0.0,0.0
+1000,62,Yorkville West,263,16,0.0,0.0
+1000,62,Yorkville West,263,17,0.0,0.0
+1000,62,Yorkville West,263,18,0.00926666666666683,0.0009266666666666829
+1000,62,Yorkville West,263,19,1.0009277777777768,0.10009277777777768
+1000,62,Yorkville West,263,20,1.6500666666666803,0.16500666666666802
+1000,62,Yorkville West,263,21,0.2775638888888878,0.02775638888888878
+1000,62,Yorkville West,263,22,0.2723638888888915,0.02723638888888915
+1000,62,Yorkville West,263,23,0.12298333333333478,0.012298333333333477

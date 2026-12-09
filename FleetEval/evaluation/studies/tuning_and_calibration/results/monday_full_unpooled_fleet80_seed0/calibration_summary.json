@@ -1,0 +1,32 @@
+{
+  "scenario": "monday_full_unpooled_fleet80_seed0",
+  "date": "2018-11-12",
+  "scoring_start": 28800,
+  "scoring_end_exclusive": 86400,
+  "warmup_seconds": 28800,
+  "input_requests": 190522,
+  "excluded_same_node": 0,
+  "eligible_requests": 190522,
+  "requests": 190522,
+  "completed": 6338,
+  "completion_percent": 3.3266499406892645,
+  "rejected": 184184,
+  "other_unfinished": 0,
+  "mean_wait_seconds": 439.9180403912906,
+  "median_wait_seconds": 453.13500000000204,
+  "p95_wait_seconds": 477.6329999999969,
+  "mean_ride_seconds": 623.7515052066899,
+  "percent_served_of_input": 3.3266499406892645,
+  "unserved": 184184,
+  "unserved_percent": 96.67335005931074,
+  "rejected_percent": 96.67335005931074,
+  "max_moving_occupancy": 1.0,
+  "stationary_turnover_legs_with_two_recorded_requests": 1357,
+  "activity_whole_day_including_warmup_and_drain": {
+    "vehicle_km": 28304.26982,
+    "empty_km": 2933.4959129999997,
+    "reposition_km": 0.0,
+    "reposition_legs": 0,
+    "reposition_dispatches": 0
+  }
+}

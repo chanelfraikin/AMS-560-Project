@@ -1,0 +1,64 @@
+zone_id,tlc_location_id,zone_name,node_index,vehicles
+0,4,Alphabet City,4348,12
+1,12,Battery Park,2407,13
+2,13,Battery Park City,99,13
+3,24,Bloomingdale,352,12
+4,41,Central Harlem,3971,13
+5,42,Central Harlem North,3916,12
+6,43,Central Park,1594,13
+7,45,Chinatown,4148,12
+8,48,Clinton East,2577,13
+9,50,Clinton West,4263,13
+10,68,East Chelsea,1477,13
+11,74,East Harlem North,3403,13
+12,75,East Harlem South,516,12
+13,79,East Village,1991,13
+14,87,Financial District North,2384,13
+15,88,Financial District South,3642,13
+16,90,Flatiron,1334,13
+17,100,Garment District,4189,13
+18,107,Gramercy,1127,13
+19,113,Greenwich Village North,1374,13
+20,114,Greenwich Village South,1586,13
+21,116,Hamilton Heights,1134,13
+22,120,Highbridge Park,1120,13
+23,125,Hudson Sq,32,12
+24,127,Inwood,2332,13
+25,128,Inwood Hill Park,3032,13
+26,137,Kips Bay,2746,13
+27,140,Lenox Hill East,2361,12
+28,141,Lenox Hill West,3602,12
+29,142,Lincoln Square East,3020,12
+30,143,Lincoln Square West,3462,13
+31,144,Little Italy/NoLiTa,3086,13
+32,148,Lower East Side,3461,13
+33,151,Manhattan Valley,2624,12
+34,152,Manhattanville,3830,13
+35,158,Meatpacking/West Village West,1660,13
+36,161,Midtown Center,1078,13
+37,162,Midtown East,1559,13
+38,163,Midtown North,3222,13
+39,164,Midtown South,778,13
+40,166,Morningside Heights,150,13
+41,170,Murray Hill,3296,12
+42,186,Penn Station/Madison Sq West,173,13
+43,209,Seaport,1033,13
+44,211,SoHo,1851,12
+45,224,Stuy Town/Peter Cooper Village,1410,13
+46,229,Sutton Place/Turtle Bay North,3668,12
+47,230,Times Sq/Theatre District,2458,13
+48,231,TriBeCa/Civic Center,3615,13
+49,232,Two Bridges/Seward Park,2216,12
+50,233,UN/Turtle Bay South,2014,13
+51,234,Union Sq,2435,13
+52,236,Upper East Side North,1367,13
+53,237,Upper East Side South,1307,12
+54,238,Upper West Side North,3493,13
+55,239,Upper West Side South,2587,13
+56,243,Washington Heights North,2758,13
+57,244,Washington Heights South,2710,12
+58,246,West Chelsea/Hudson Yards,785,12
+59,249,West Village,2557,13
+60,261,World Trade Center,401,12
+61,262,Yorkville East,2381,12
+62,263,Yorkville West,2835,13

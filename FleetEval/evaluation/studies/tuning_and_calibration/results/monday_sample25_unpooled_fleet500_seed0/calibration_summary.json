@@ -1,0 +1,108 @@
+{
+  "demand": 47483,
+  "served": 26596,
+  "served_percent": 56.01162521323421,
+  "rejected": 20887,
+  "rejection_percent": 43.98837478676579,
+  "other_unfinished": 0,
+  "wait_mean_seconds": 396.8672819220936,
+  "wait_median_seconds": 420.11499999999796,
+  "wait_p95_seconds": 475.2925000000014,
+  "wait_over_300_percent": 89.56610016543841,
+  "wait_max_seconds": 480.0500000000029,
+  "ride_mean_seconds": 611.3480538426832,
+  "direct_mean_seconds_served": 581.323166832847,
+  "mean_onboard_minus_direct_seconds": 30.02488700983615,
+  "mean_onboard_direct_ratio": 1.0854175875784033,
+  "direct_zero_count": 0,
+  "unfinished_at_midnight": 232,
+  "completions_after_midnight": 232,
+  "trips_per_vehicle_hour": 3.3245,
+  "trips_per_vehicle_hour_basis": "Completed requests arriving during scoring / fleet \u00d7 16 scoring hours; includes their eventual completions during drain.",
+  "fleet": 500,
+  "scenario": "monday_sample25_unpooled_fleet500_seed0",
+  "activity": {
+    "warmup": {
+      "start_seconds": 0,
+      "end_seconds": 28800,
+      "fleet_hours": 4000.0,
+      "time_seconds": {
+        "carrying": 2930252.0600000005,
+        "empty_driving": 610759.88,
+        "boarding": 262364.74,
+        "other": 0.0,
+        "idle": 10596623.32
+      },
+      "time_percent": {
+        "carrying": 20.348972638888892,
+        "empty_driving": 4.241388055555555,
+        "boarding": 1.8219773611111112,
+        "other": 0.0,
+        "idle": 73.58766194444445
+      },
+      "vehicle_km": 17256.018016713457,
+      "empty_km": 2834.7982079539934,
+      "empty_distance_percent": 16.427881595906577,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    },
+    "scoring": {
+      "start_seconds": 28800,
+      "end_seconds": 86400,
+      "fleet_hours": 8000.0,
+      "time_seconds": {
+        "carrying": 15558405.21,
+        "empty_driving": 2681736.869999999,
+        "boarding": 1541883.56,
+        "other": 0.0,
+        "idle": 9017974.36
+      },
+      "time_percent": {
+        "carrying": 54.0222403125,
+        "empty_driving": 9.311586354166664,
+        "boarding": 5.353762361111111,
+        "other": 0.0,
+        "idle": 31.31241097222222
+      },
+      "vehicle_km": 88848.10048955525,
+      "empty_km": 12526.235850453842,
+      "empty_distance_percent": 14.098484696278222,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    },
+    "drain": {
+      "start_seconds": 86400,
+      "end_seconds": 89399.42,
+      "fleet_hours": 416.5861111111108,
+      "time_seconds": {
+        "carrying": 127054.47999999995,
+        "empty_driving": 6608.030000000013,
+        "boarding": 9101.700000000012,
+        "other": 0.0,
+        "idle": 1356945.789999999
+      },
+      "time_percent": {
+        "carrying": 8.471936574404387,
+        "empty_driving": 0.44062051996719487,
+        "boarding": 0.6068973334844748,
+        "other": 0.0,
+        "idle": 90.48054557214394
+      },
+      "vehicle_km": 649.7344357313226,
+      "empty_km": 29.26699059216517,
+      "empty_distance_percent": 4.504454278958306,
+      "distance_boundary_method": "Distance on a leg crossing a period boundary is allocated in proportion to elapsed leg time."
+    }
+  },
+  "rejection_reasons": {
+    "no_vehicle_available": 20887
+  },
+  "runtime_seconds": {
+    "initialization": 12,
+    "simulation": 505,
+    "evaluation": 9
+  },
+  "scoring_start": 28800,
+  "scoring_end_exclusive": 86400,
+  "warmup_seconds": 28800,
+  "demand_fraction": 0.25,
+  "sample_file": "2018-11-12_sample_25_calibration_seed1.csv"
+}
