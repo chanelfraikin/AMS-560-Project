@@ -187,7 +187,21 @@ file_event_ingestor_config.json --> adjust ingestor settings
 
 "llm_fast_path": false <--True is trusted sources bypass LLM usage
 
-"batch_min": 1 ->  Controls how often EventIngestor wakes up in simulated minutes. Probably raise this to 15 minutes for 15 minute frequency for ingesting "llm_pack_size": 8 -> 8 messages/llm prompt Colab requests into 1 combined request.
-"llm_cache_size": 8192 -> keep at 8192: Caches prior LLM prompt responses in memory so repeated message texts never trigger duplicate remote calls.
 
+
+"batch_min": 1 ->  Controls how often EventIngestor wakes up in simulated minutes. Probably raise this to 15 minutes for 15 minute frequency for ingesting "llm_pack_size": 8 -> 8 messages/llm prompt Colab requests into 1 combined request.
+"llm_cache_size": 8192 -> keep at 8192: Caches prior LLM prompt responses in memory so repeated message texts never trigger duplicate remote calls.'
+
+
+
+TO RUN using GEMINI API KEY:
+
+GEMINI API KEY (choose one):
+    1) Bash/Zsh:   export GEMINI_API_KEY="your-api-key"
+    2) PowerShell: $env:GEMINI_API_KEY="your-api-key"
+to run everything:
+python3 run_everything.py --llm-provider gemini 
+
+
+For gemini api key, the performance is roughly the same. 
 
