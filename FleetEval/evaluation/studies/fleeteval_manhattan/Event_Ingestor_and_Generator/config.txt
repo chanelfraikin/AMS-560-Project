@@ -1,4 +1,18 @@
 {
+  "messages_input_path": "messages_input.csv",
+  "messages_ground_truth_path": "messages_ground_truth.csv",
+  "time_period": {
+    "start": "2026-09-12 10:00",
+    "end": "2026-09-12 12:00"
+  },
+  "num_events": 15,
+  "event_types": {
+    "concert": 40.0,
+    "sports": 25.0,
+    "festival": 20.0,
+    "conference": 15.0
+  },
+  "places": "everywhere",
   "source_types": [
     "News",
     "Social Media",
@@ -6,6 +20,7 @@
     "Official Feeds"
   ],
   "output_rate": 1.0,
+  "messages_per_minute": 1.0,
   "error_distribution": {
     "value_errors": {
       "single_wrong": 5.0,
@@ -24,6 +39,7 @@
     }
   },
   "runtime_limit": 3600.0,
-  "llm_usage_scale": 0.5,
-  "debug": true
+  "llm_usage_scale": 0.0,
+  "debug": true,
+  "seed": 42
 }
