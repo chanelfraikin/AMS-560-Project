@@ -1,5 +1,6 @@
 import ast
 import copy
+import importlib.util
 import json
 import math
 import random
@@ -516,8 +517,10 @@ class DualErrorDistribution(dict):
 
 def _flatten_error_distribution(raw_dist: Optional[Dict[str, Any]]) -> DualErrorDistribution:
     merged = dict(DEFAULT_FLAT_ERROR_RATES)
-    if not raw_dist:
+    if raw_dist is None:
         return DualErrorDistribution(merged)
+    if len(raw_dist) == 0:
+        return DualErrorDistribution({k: 0.0 for k in merged})
     flat_input: Dict[str, Any] = {}
     has_nested = False
     for k, v in raw_dist.items():
@@ -1284,6 +1287,17 @@ class EventTruthDatabase:
 
     get_event = fetch_event
 
+    def replace_events_bulk(self, events: Sequence[Union[StorylineEvent, Dict[str, Any]]]) -> None:
+        with self._lock:
+            self._ensure_schema()
+            conn = self._connect()
+            try:
+                conn.execute("DELETE FROM ground_truth_events")
+                conn.commit()
+            finally:
+                self._close_if_ephemeral(conn)
+        self.upsert_events_bulk(events)
+
     def upsert_events_bulk(self, events: Sequence[Union[StorylineEvent, Dict[str, Any]]]) -> None:
         if not events:
             return
@@ -1794,6 +1808,25 @@ def load_generator_config(config_path: Optional[Union[str, Path]] = None) -> Gen
     if resolved is None or not resolved.exists():
         return GeneratorConfig()
 
+    if resolved.suffix.lower() == ".py":
+        spec = importlib.util.spec_from_file_location(f"cfg_mod_{uuid.uuid4().hex[:8]}", resolved)
+        if spec is not None and spec.loader is not None:
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            for attr_name in ("GENERATOR_CONFIG", "EVENT_GENERATOR_CONFIG", "CONFIG", "config"):
+                candidate = getattr(mod, attr_name, None)
+                if isinstance(candidate, GeneratorConfig):
+                    return candidate
+                if isinstance(candidate, dict):
+                    return GeneratorConfig(**candidate)
+            merged_py: Dict[str, Any] = copy.deepcopy(DEFAULT_CONFIG)
+            for k in DEFAULT_CONFIG:
+                if hasattr(mod, k):
+                    merged_py[k] = getattr(mod, k)
+                elif hasattr(mod, k.upper()):
+                    merged_py[k] = getattr(mod, k.upper())
+            return GeneratorConfig(**merged_py)
+
     raw_text = resolved.read_text(encoding="utf-8").strip()
     if not raw_text:
         return GeneratorConfig()
@@ -1826,8 +1859,9 @@ load_config = load_generator_config
 
 
 class EventStreamGenerator:
-    """Pulls raw input messages from `messages_input.csv` for EventIngestor and attaches
-    ground truth from `messages_ground_truth.csv` for filtering and accuracy evaluation."""
+    """Pulls raw input messages from `messages_input.csv` for EventIngestor, tracks true vs.
+    false/corrupt event ground truths from `messages_ground_truth.csv`, and enforces
+    configured time windows, venues, source types, event types, and error rates."""
 
     def __init__(
         self,
@@ -1903,6 +1937,8 @@ class EventStreamGenerator:
         self.ground_truth_df: pd.DataFrame = pd.DataFrame()
         self.joined_df: pd.DataFrame = pd.DataFrame()
         self.all_db_events: List[TrueEvent] = []
+        self.false_event_ids: Set[str] = set()
+        self.event_truth_map: Dict[str, Dict[str, Any]] = {}
         self.storyline_events: List[TrueEvent] = []
         self.events: List[TrueEvent] = self.storyline_events
         self._schedule: List[GeneratedEventPayload] = []
@@ -1923,6 +1959,7 @@ class EventStreamGenerator:
             "messages_input_rows": len(self.input_df),
             "messages_ground_truth_rows": len(self.ground_truth_df),
             "db_events_available": len(self.all_db_events),
+            "false_events_tracked": len(self.false_event_ids),
             "selected_events": len(self.storyline_events),
             "scheduled_messages": len(self._schedule),
             "emitted_messages": self._cursor,
@@ -1973,9 +2010,6 @@ class EventStreamGenerator:
         merged = self._enrich_joined_df(merged)
         self.joined_df = merged
         self.all_db_events = self._build_events_from_df(merged)
-
-        if self.all_db_events:
-            self.truth_db.upsert_events_bulk(self.all_db_events)
 
     @staticmethod
     def _normalize_input_df(df: pd.DataFrame) -> pd.DataFrame:
@@ -2084,6 +2118,15 @@ class EventStreamGenerator:
         out["category"] = [x[1] for x in inferred]
         return out
 
+    @staticmethod
+    def _first_non_null(grp: pd.DataFrame, col_names: Sequence[str]) -> Any:
+        for col in col_names:
+            if col in grp.columns:
+                non_null = grp[col].dropna()
+                if not non_null.empty:
+                    return non_null.iloc[0]
+        return None
+
     def _build_events_from_df(self, df: pd.DataFrame) -> List[TrueEvent]:
         if df is None or df.empty:
             return []
@@ -2091,30 +2134,30 @@ class EventStreamGenerator:
         venue_hood = {v["name"].lower(): v["hood"] for v in KNOWN_VENUES_META}
 
         for ev_id, grp in df.groupby("event_id", sort=False):
-            first = grp.iloc[0]
+            ev_id_str = str(ev_id)
+            clean_rows = grp[(grp["label"] == "true") & (grp["error_type"] == "none")]
+            ref_grp = clean_rows if not clean_rows.empty else grp
+            first = ref_grp.iloc[0]
+
             ts_series = grp["ts_parsed"].dropna() if "ts_parsed" in grp.columns else pd.Series(dtype="datetime64[ns]")
             post_ts = ts_series.min() if not ts_series.empty else pd.Timestamp("2026-09-12 10:00:00")
 
-            s_ts = (
-                _parse_iso_ts(first.get("true_start_time"))
-                or _parse_iso_ts(first.get("time_start"))
-                or _parse_iso_ts(first.get("start_time"))
-                or _parse_iso_ts(first.get("claimed_start_time"))
-                or post_ts
-            )
-            e_ts = (
-                _parse_iso_ts(first.get("true_end_time"))
-                or _parse_iso_ts(first.get("time_end"))
-                or _parse_iso_ts(first.get("end_time"))
-                or _parse_iso_ts(first.get("claimed_end_time"))
-                or (s_ts + pd.Timedelta(hours=2))
-            )
+            s_raw = self._first_non_null(ref_grp, ("true_start_time", "time_start", "start_time", "claimed_start_time"))
+            e_raw = self._first_non_null(ref_grp, ("true_end_time", "time_end", "end_time", "claimed_end_time"))
+            s_ts = _parse_iso_ts(s_raw) or post_ts
+            e_ts = _parse_iso_ts(e_raw) or (s_ts + pd.Timedelta(hours=2))
             if e_ts <= s_ts:
                 e_ts = s_ts + pd.Timedelta(hours=2)
 
-            mag_raw = first.get("true_magnitude", first.get("magnitude", first.get("attendance")))
+            mag_raw = self._first_non_null(ref_grp, ("true_magnitude", "magnitude", "attendance"))
+            is_fabricated_false = (
+                clean_rows.empty
+                and (grp["label"] == "false").all()
+                and (mag_raw is None or int(float(mag_raw)) <= 0)
+            )
+
             if mag_raw is None or (isinstance(mag_raw, float) and math.isnan(mag_raw)) or int(float(mag_raw)) <= 0:
-                c_mag = first.get("claimed_magnitude")
+                c_mag = self._first_non_null(grp, ("claimed_magnitude",))
                 mag_val = int(float(c_mag)) if (c_mag is not None and not pd.isna(c_mag) and int(float(c_mag)) > 0) else 1000
             else:
                 mag_val = int(float(mag_raw))
@@ -2125,20 +2168,33 @@ class EventStreamGenerator:
             cat = str(first.get("category") or "entertainment")
             hood = venue_hood.get(v_name.lower(), "Manhattan")
 
-            events.append(
-                TrueEvent(
-                    event_id=str(ev_id),
-                    event_type=etype,
-                    location=loc_id,
-                    start_time=s_ts,
-                    end_time=e_ts,
-                    magnitude=mag_val,
-                    venue_name=v_name,
-                    category=cat,
-                    borough=hood,
-                    description=str(first.get("text") or ""),
-                )
+            ev = TrueEvent(
+                event_id=ev_id_str,
+                event_type=etype,
+                location=loc_id,
+                start_time=s_ts,
+                end_time=e_ts,
+                magnitude=mag_val,
+                venue_name=v_name,
+                category=cat,
+                borough=hood,
+                description=str(first.get("text") or ""),
             )
+
+            self.event_truth_map[ev_id_str] = {
+                "event_id": ev_id_str,
+                "is_real_event": not is_fabricated_false,
+                "has_clean_reports": not clean_rows.empty,
+                "clean_message_count": int(len(clean_rows)),
+                "corrupt_message_count": int(len(grp) - len(clean_rows)),
+                "event": ev.to_dict(),
+            }
+
+            if is_fabricated_false:
+                self.false_event_ids.add(ev_id_str)
+            else:
+                events.append(ev)
+
         return events
 
     def _matches_places(self, df: pd.DataFrame) -> pd.DataFrame:
@@ -2246,12 +2302,15 @@ class EventStreamGenerator:
             self._cursor = 0
             return
 
+        # 1. Filter by configured time_period
         df, win_start, win_end = self._filter_by_time_period(df)
         self._window_start = win_start
         self._window_end = win_end
 
+        # 2. Filter by configured places
         df = self._matches_places(df)
 
+        # 3. Filter by configured source_types
         allowed_sources = set(_normalize_source_types(self.config.source_types))
         if "source_group" in df.columns:
             src_sub = df[df["source_group"].isin(allowed_sources)]
@@ -2265,17 +2324,20 @@ class EventStreamGenerator:
             self._cursor = 0
             return
 
+        # 4. Build candidate real events in this filtered slice
         cand_events = self._build_events_from_df(df)
         ev_by_id = {ev.event_id: ev for ev in cand_events}
 
         ev_error_type: Dict[str, str] = {}
         for ev_id, grp in df.groupby("event_id", sort=False):
-            ev_error_type[str(ev_id)] = str(grp.iloc[0].get("error_type", "none"))
+            clean_sub = grp[(grp["label"] == "true") & (grp["error_type"] == "none")]
+            ev_error_type[str(ev_id)] = "none" if not clean_sub.empty else str(grp.iloc[0].get("error_type", "none"))
 
         rng = random.Random(self.config.seed)
         target_n = self.config.num_events if self.config.num_events > 0 else len(cand_events)
         target_n = min(target_n, len(cand_events))
 
+        # 5. Select `num_events` matching `event_types` percentage breakdown & `error_distribution`
         err_dist = dict(self.config.error_distribution)
         total_err_pct = min(100.0, sum(err_dist.values()))
         clean_pct = max(0.0, 100.0 - total_err_pct)
@@ -2339,18 +2401,45 @@ class EventStreamGenerator:
                 selected_events.append(ev)
                 selected_ids.add(ev.event_id)
 
+        # Align selected storyline event dates to configured time_period date if needed
+        req_start, _, _, _ = self.config.resolve_window()
+        if req_start is not None and selected_events:
+            base_day = selected_events[0].time_start.floor("D")
+            req_day = req_start.floor("D")
+            if base_day != req_day:
+                shift = req_day - base_day
+                for ev in selected_events:
+                    ev.time_start = ev.time_start + shift
+                    ev.time_end = ev.time_end + shift
+
         selected_events.sort(key=lambda e: (e.time_start, e.event_id))
         self.storyline_events = selected_events
         self.events = self.storyline_events
 
+        # Persist ONLY the active true storyline events to truth_db
+        self.truth_db.replace_events_bulk(self.storyline_events)
+
+        # 6. Collect messages for selected events (and fabricated false-event distractors if error rates > 0)
         sub_df = df[df["event_id"].isin(selected_ids)].copy()
+
+        allowed_error_types = {"none"} | {k for k, v in err_dist.items() if float(v) > 0.0}
+        filtered_msg_df = sub_df[sub_df["error_type"].isin(allowed_error_types)].copy()
+        if not filtered_msg_df.empty:
+            sub_df = filtered_msg_df
+
+        if self.false_event_ids and total_err_pct > 0.0:
+            false_df = df[df["event_id"].isin(self.false_event_ids) & df["error_type"].isin(allowed_error_types)].copy()
+            if not false_df.empty:
+                max_false_msgs = max(1, int(round(len(sub_df) * (total_err_pct / 100.0))))
+                sub_df = pd.concat([sub_df, false_df.head(max_false_msgs)], ignore_index=True)
+
         if "ts_parsed" in sub_df.columns:
             sub_df = sub_df.sort_values(["ts_parsed", "message_id"], kind="mergesort")
 
         payloads: List[GeneratedEventPayload] = []
         for _, row in sub_df.iterrows():
             ev_id = str(row["event_id"])
-            ev = ev_by_id[ev_id]
+            ev = ev_by_id.get(ev_id)
             msg_id = str(row["message_id"])
             msg_ts = row["ts_parsed"] if pd.notna(row["ts_parsed"]) else win_start
             iso_ts = msg_ts.isoformat()
@@ -2370,13 +2459,19 @@ class EventStreamGenerator:
             claimed_end_ts = _parse_iso_ts(row.get("claimed_end_time"))
 
             true_mag_raw = row.get("true_magnitude", row.get("magnitude", row.get("attendance")))
-            true_mag = int(float(true_mag_raw)) if (true_mag_raw is not None and not pd.isna(true_mag_raw)) else int(ev.magnitude)
+            true_mag = (
+                int(float(true_mag_raw))
+                if (true_mag_raw is not None and not pd.isna(true_mag_raw))
+                else (int(ev.magnitude) if ev is not None else 0)
+            )
             claimed_mag_raw = row.get("claimed_magnitude")
             claimed_mag = (
                 int(float(claimed_mag_raw))
                 if (claimed_mag_raw is not None and not pd.isna(claimed_mag_raw))
                 else None
             )
+
+            ev_cat = ev.category if ev is not None else str(row.get("category") or "entertainment")
 
             payload = {
                 "message_id": msg_id,
@@ -2386,7 +2481,7 @@ class EventStreamGenerator:
                 "source_name": s_group,
                 "author": s_id,
                 "source_id": s_id,
-                "category": ev.category,
+                "category": ev_cat,
                 "text": text,
             }
 
@@ -2404,20 +2499,21 @@ class EventStreamGenerator:
             }
 
             truth_info = {
-                "storyline_event_id": ev.event_id,
-                "event_id": ev.event_id,
-                "event_type": ev.event_type,
-                "size_tier": ev.size_tier,
-                "venue_name": ev.venue_name,
-                "place_mention": ev.venue_name,
-                "location": int(ev.location),
-                "borough": ev.borough,
+                "storyline_event_id": ev.event_id if ev is not None else ev_id,
+                "event_id": ev.event_id if ev is not None else ev_id,
+                "is_real_event": ev is not None,
+                "event_type": ev.event_type if ev is not None else str(row.get("event_type") or "concert"),
+                "size_tier": ev.size_tier if ev is not None else "small",
+                "venue_name": ev.venue_name if ev is not None else str(row.get("venue_name") or "Manhattan"),
+                "place_mention": ev.venue_name if ev is not None else str(row.get("venue_name") or "Manhattan"),
+                "location": int(ev.location) if ev is not None else int(row.get("tlc_zone_id") or 186),
+                "borough": ev.borough if ev is not None else "Manhattan",
                 "time_start": true_start_ts.isoformat() if true_start_ts is not None else None,
                 "start_time": true_start_ts.isoformat() if true_start_ts is not None else None,
                 "time_end": true_end_ts.isoformat() if true_end_ts is not None else None,
                 "end_time": true_end_ts.isoformat() if true_end_ts is not None else None,
                 "magnitude": true_mag,
-                "impact": ev.impact,
+                "impact": ev.impact if ev is not None else "low",
                 "label": label,
                 "error_category": err_cat,
                 "error_type": err_type,
@@ -2487,6 +2583,7 @@ class EventStreamGenerator:
     def add_true_event(self, true_event: Any) -> TrueEvent:
         with self.lock:
             ev = TrueEvent.from_any(true_event, zones=self.zones)
+            self.truth_db.upsert_event(ev)
             for idx, existing in enumerate(self.storyline_events):
                 if existing.event_id == ev.event_id:
                     self.storyline_events[idx] = ev
@@ -2526,16 +2623,23 @@ class EventStreamGenerator:
         with self.lock:
             now_ts = _parse_iso_ts(now, preserve_tz=True) if now is not None else self._window_start
             ev = self.add_true_event(true_event) if true_event is not None else (self.storyline_events[0] if self.storyline_events else None)
-            if ev is None:
+            if ev is None or ev.event_id in self.false_event_ids:
                 return []
 
             db_trusted_row = None
             if not self.joined_df.empty:
                 sub = self.joined_df[
                     (self.joined_df["event_id"].astype(str) == ev.event_id)
+                    & (self.joined_df["label"] == "true")
                     & (self.joined_df["error_type"] == "none")
                     & (self.joined_df["source_group"] == "Official Feeds")
                 ]
+                if sub.empty:
+                    sub = self.joined_df[
+                        (self.joined_df["event_id"].astype(str) == ev.event_id)
+                        & (self.joined_df["label"] == "true")
+                        & (self.joined_df["error_type"] == "none")
+                    ]
                 if not sub.empty:
                     db_trusted_row = sub.iloc[0]
 
@@ -2579,6 +2683,7 @@ class EventStreamGenerator:
                         "truth_info": {
                             "storyline_event_id": ev.event_id,
                             "event_id": ev.event_id,
+                            "is_real_event": True,
                             "venue_name": ev.venue_name,
                             "location": int(ev.location),
                             "time_start": s_ts.isoformat(),
